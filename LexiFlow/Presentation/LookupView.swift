@@ -2,22 +2,54 @@ import SwiftUI
 
 struct LookupView: View {
     let selection: CapturedText
+    let state: LookupViewModel.State
     let close: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label("LexiFlow", systemImage: "book.closed").foregroundStyle(.secondary)
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: selection.text).font(.title2.bold()).lineLimit(2)
                 Spacer()
                 Button(action: close) { Image(systemName: "xmark.circle.fill") }
-                    .buttonStyle(.plain).accessibilityLabel("Close")
+                    .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Đóng")
             }
-            Text(verbatim: selection.text).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-            #if DEBUG
-            Text("\(selection.source) · \(selection.method.rawValue)").font(.caption).foregroundStyle(.secondary)
-            #endif
+            if let sentence = selection.sentence {
+                Text(verbatim: sentence).font(.callout).foregroundStyle(.secondary).lineLimit(4)
+            } else {
+                Text("Không lấy được câu gốc · Tra nghĩa phổ biến").font(.caption).foregroundStyle(.secondary)
+            }
+            Divider()
+            switch state {
+            case .loading:
+                HStack { ProgressView().controlSize(.small); Text("Đang tra trên máy…") }
+            case .empty: Text("Chưa có kết quả. Chọn lại từ để thử lại.")
+            case .failed(let message): Text(verbatim: message).foregroundStyle(.secondary)
+            case .ready(let entry):
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(verbatim: entry.meaningVI).font(.title3.bold()).foregroundStyle(.teal)
+                        Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic) · ≈ \(entry.cefrEstimate)")
+                            .font(.callout).foregroundStyle(.secondary)
+                        Text(verbatim: entry.definitionEN)
+                        line("Cụm từ", entry.collocations)
+                        line("Đồng nghĩa", entry.synonyms)
+                        Divider()
+                        Text("VÍ DỤ IELTS").font(.caption.bold()).foregroundStyle(.secondary)
+                        Text(verbatim: entry.example).italic()
+                        Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
+                        line("Chủ đề", entry.topics)
+                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
+                }.frame(height: 290)
+            }
         }
-        .padding(16).frame(width: 340, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .padding(18).frame(width: 390, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func line(_ label: String, _ values: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(verbatim: values.joined(separator: "  ·  "))
+        }
     }
 }

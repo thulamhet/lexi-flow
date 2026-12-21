@@ -54,6 +54,17 @@ import SwiftUI
         NSWorkspace.shared.frontmostApplication?.processIdentifier == target.pid
     }
 
+    private func display(_ item: CapturedText, target: Target, id: UUID) async {
+        let close = { [weak self] in self?.receive(nil) }
+        panel.show(item, at: target.point, state: .loading) { close() }
+        let result = await lookup.resolve(item)
+        guard current(id, target) else {
+            if active == id { panel.hide() }
+            return
+        }
+        panel.show(item, at: target.point, state: result) { close() }
+    }
+
     func receive(_ target: Target?) {
         pending?.cancel()
         if target != nil { diagnose("Double-click received") }
@@ -81,10 +92,10 @@ import SwiftUI
                     let copied = await clipboard.read(target: target) { self.current(id, target) && self.fallback }
                     guard let copied, current(id, target), fallback else { return }
                     let item = CapturedText(text: copied, source: target.bundle, method: .clipboard)
-                    panel.show(item, at: target.point) { [weak self] in self?.receive(nil) }
+                    await display(item, target: target, id: id)
                 case .found(let text, let sentence):
                     let selection = CapturedText(text: text, source: target.bundle, method: .accessibility, sentence: sentence)
-                    panel.show(selection, at: target.point) { [weak self] in self?.receive(nil) }
+                    await display(selection, target: target, id: id)
                     return
                 }
             }
