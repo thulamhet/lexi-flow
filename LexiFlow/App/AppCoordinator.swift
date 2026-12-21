@@ -12,7 +12,7 @@ import SwiftUI
     private let monitor = GlobalMouseMonitor()
     private var pending: Task<Void, Never>?
     private var active: UUID?
-    private(set) var selection: CapturedText?
+    private let panel = LookupPanelController()
 
     init(capture: CaptureSelectedText) {
         self.capture = capture
@@ -36,7 +36,7 @@ import SwiftUI
     func receive(_ target: Target?) {
         pending?.cancel()
         active = nil
-        selection = nil
+        panel.hide()
         guard let target, enabled, AccessibilityPermission.granted else { return }
         let id = UUID()
         active = id
@@ -51,7 +51,8 @@ import SwiftUI
                 case .unsupported:
                     if attempt == 2 { return }
                 case .found(let text):
-                    selection = CapturedText(text: text, source: target.bundle, method: .accessibility)
+                    let selection = CapturedText(text: text, source: target.bundle, method: .accessibility)
+                    panel.show(selection, at: target.point) { [weak self] in self?.receive(nil) }
                     return
                 }
             }

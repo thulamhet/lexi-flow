@@ -23,3 +23,13 @@ private struct Delayed: TextCaptureService {
     task.cancel()
     guard case .blocked = await task.value else { Issue.record("Published cancelled result"); return }
 }
+
+import Foundation
+@Test func secondaryDisplayEdges() {
+    let frame = CGRect(x: -1440, y: 300, width: 1440, height: 900)
+    let size = CGSize(width: 340, height: 160)
+    for point in [CGPoint(x: -1, y: 301), CGPoint(x: -1440, y: 1199)] {
+        let origin = PanelPositioner.origin(at: point, size: size, frame: frame)
+        #expect(frame.contains(CGRect(origin: origin, size: size)))
+    }
+}
