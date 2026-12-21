@@ -46,12 +46,20 @@ struct CaptureSelectedText {
 }
 
 enum SentenceContext {
-    static func extract(_ word: String, from fragment: String) -> String? {
-        guard fragment.utf16.count <= 8192, let range = fragment.range(of: word),
-              fragment[range.upperBound...].range(of: word) == nil else { return nil }
+    static func extract(_ word: String, from fragment: String, selection: NSRange? = nil) -> String? {
+        guard !word.isEmpty, fragment.utf16.count <= 8192 else { return nil }
+        let range: Range<String.Index>
+        if let selection {
+            guard let exact = Range(selection, in: fragment), fragment[exact] == word else { return nil }
+            range = exact
+        } else {
+            guard let first = fragment.range(of: word),
+                  fragment[first.upperBound...].range(of: word) == nil else { return nil }
+            range = first
+        }
         var sentence: String?
         fragment.enumerateSubstrings(in: fragment.startIndex..., options: .bySentences) { part, bounds, _, stop in
-            guard bounds.contains(range.lowerBound), let part, part.count <= 500,
+            guard bounds.contains(range.lowerBound), bounds.upperBound >= range.upperBound, let part, part.count <= 500,
                   !part.contains("@"), !part.contains("://") else { return }
             let clean = part.trimmingCharacters(in: .whitespacesAndNewlines)
             sentence = clean == word ? nil : clean

@@ -38,3 +38,10 @@ import Foundation
     #expect(SentenceContext.extract("bank", from: "We left. The bank closed. Go home.") == "The bank closed.")
     #expect(SentenceContext.extract("bank", from: "A bank by the river bank.") == nil)
 }
+
+@Test func disambiguateRepeatedWordsByUTF16Offset() {
+    let text = "🏦 The bank closed. We sat on the river bank."
+    let range = (text as NSString).range(of: "bank", options: .backwards)
+    #expect(SentenceContext.extract("bank", from: text, selection: range) == "We sat on the river bank.")
+    #expect(SentenceContext.extract("bank", from: text, selection: NSRange(location: 1, length: 4)) == nil)
+}

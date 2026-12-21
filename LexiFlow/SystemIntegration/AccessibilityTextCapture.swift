@@ -80,8 +80,27 @@ struct AccessibilityTextCapture: TextCaptureService {
     }
 
     private func sentence(_ item: AXUIElement, _ selected: String) -> String? {
-        guard attribute(item, kAXRoleAttribute) as? String == "AXStaticText",
-              let fragment = attribute(item, kAXValueAttribute) as? String else { return nil }
+        let role = attribute(item, kAXRoleAttribute) as? String
+        var range = CFRange()
+        if let value = attribute(item, kAXSelectedTextRangeAttribute), CFGetTypeID(value) == AXValueGetTypeID(),
+           AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0,
+           range.length == selected.utf16.count, range.length <= 150,
+           let count = attribute(item, kAXNumberOfCharactersAttribute) as? Int,
+           count >= range.length, range.location <= count - range.length {
+            let start = max(0, range.location - 500)
+            var window = CFRange(location: start, length: min(count - start, 1000 + range.length))
+            var result: CFTypeRef?
+            if let parameter = AXValueCreate(.cfRange, &window),
+               AXUIElementCopyParameterizedAttributeValue(item, kAXStringForRangeParameterizedAttribute as CFString,
+                                                           parameter, &result) == .success,
+               let fragment = result as? String {
+                let selection = NSRange(location: range.location - start, length: range.length)
+                if let sentence = SentenceContext.extract(selected, from: fragment, selection: selection) {
+                    return sentence
+                }
+            }
+        }
+        guard role == "AXStaticText", let fragment = attribute(item, kAXValueAttribute) as? String else { return nil }
         return SentenceContext.extract(selected, from: fragment)
     }
 }
