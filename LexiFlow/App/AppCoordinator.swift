@@ -25,7 +25,16 @@ import SwiftUI
 
     init(capture: CaptureSelectedText) {
         self.capture = capture
+        diagnose("Accessibility granted: \(trusted)")
         if NSClassFromString("XCTestCase") == nil { updateMonitor() }
+    }
+
+    private func diagnose(_ message: String) {
+        #if DEBUG
+        if CommandLine.arguments.contains("--diagnose") {
+            FileHandle.standardError.write(Data((message + "\n").utf8))
+        }
+        #endif
     }
 
     private func updateMonitor() {
@@ -44,6 +53,7 @@ import SwiftUI
 
     func receive(_ target: Target?) {
         pending?.cancel()
+        if target != nil { diagnose("Double-click received") }
         active = nil
         panel.hide()
         guard let target, !excluded.contains(target.bundle), enabled, AccessibilityPermission.granted else { return }
@@ -55,6 +65,11 @@ import SwiftUI
                 guard current(id, target) else { return }
                 let result = await capture.read(target)
                 guard current(id, target) else { return }
+                switch result {
+                case .found: diagnose("Selection received")
+                case .blocked: diagnose("Selection blocked")
+                default: diagnose("Selection unavailable")
+                }
                 switch result {
                 case .blocked: return
                 case .warmingUp: continue
