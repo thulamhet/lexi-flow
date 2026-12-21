@@ -48,7 +48,8 @@ struct AccessibilityTextCapture: TextCaptureService {
             return .warmingUp
         }
         var candidates = [AXUIElement]()
-        for _ in 0..<7 {
+        // Study4 nests passage text 14 levels deep. Keep both depth and time bounded.
+        for _ in 0..<32 {
             guard ContinuousClock.now < deadline, safe(node) else { return .blocked }
             candidates.append(node)
             if CFEqual(node, focused) || attribute(node, kAXRoleAttribute) as? String == "AXWebArea" { break }
