@@ -2,3 +2,9 @@
 Phase 0 in development.
 
 2026-12-21 — macOS 27.2.1 arm64, Xcode 27.2. Debug launch smoke check and Release build succeeded. Four Swift Testing tests passed (validation, cancellation, synthetic secondary screen geometry, private pasteboard restoration). External AX behavior, real Copy, browser compatibility, macOS 14 runtime and performance remain unverified. No URL or sentence extraction yet. PID checks alone cannot detect all same-browser tab changes. Next step is the manual matrix in CAPTURE_COMPATIBILITY.md.
+
+## Phase 1 · 2026-12-21
+
+Installed Ollama and qwen3:4b locally on M1 16 GB. Debug and Release built with Apple Development signing. Accessibility persisted across rebuilds. All 11 automated tests passed. Edge smoke tests on two synthetic local pages showed the correct sentence, Vietnamese sense, IPA, estimated level, examples and study lists. A repeat hit returned immediately. Study4 capture was separately verified in Phase 0. Full Study4 inference and audible speech still need manual confirmation.
+
+Prompt revision 3 returned 10 validated replies on the 10 synthetic samples. Eight matched a reference substring. This is not a measure of translation accuracy. Responses took 8.25–10.26 seconds, median about 9.0 seconds. Review heavy traffic (congestion is narrower) and charge visitors (the museum collects the fee, it does not pay it). One UI example translated mud as clay. Treat examples as suggestions. Next priorities are latency and semantic quality.

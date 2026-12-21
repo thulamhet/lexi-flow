@@ -12,3 +12,6 @@ Use disposable test data. Record OS, browser version, success count, method show
 6. Test full screen and corners on secondary displays above and left of the primary screen. Measure click-to-panel latency separately for AX and Copy.
 
 All manual cases pending. No Google Chrome installation found locally. 360Chrome is a separate test target. A successful run on Study4 without extensions is required before closing Phase 0.
+
+## Follow-up on Edge
+Study4 exposed 14 levels of AX nodes. A direct AX capture check matched the selected 12 characters after increasing bounded traversal depth. Phase 1 tested double-click through rendered explanation on local HTML in Edge with bank in a loan and a river sentence. Study4 end-to-end translation, Safari and Chrome still need verification.
