@@ -1,13 +1,29 @@
 # LexiFlow
 
-Native Swift 6 menu bar assistant for macOS 14+. Phase 0 displays selected English text locally. Open LexiFlow.xcodeproj, run LexiFlow, then grant Accessibility from its menu. See Docs/CAPTURE_COMPATIBILITY.md.
+Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese and hear the selection. Phase 1 runs locally with Ollama. Explanations and CEFR estimates can be wrong.
 
-Use the book icon in the menu bar. Select Enable Accessibility, authorize this build in System Settings, then select Check Permission. Double-click a word in TextEdit or a supported browser. Click elsewhere to dismiss. Disable automatic capture or exclude individual apps in the menu.
+## Run locally
 
-The committed project builds directly in Xcode. When adding files or changing project settings, update project.yml and run xcodegen generate. Test with:
+1. Install Ollama. On a Mac with Homebrew run `brew install ollama`, then `brew services start ollama`. This starts a login service. To run only in a terminal use `ollama serve` instead.
+2. Run `ollama pull qwen3:4b` (about 2.5 GB). Use a local chat model supporting structured JSON. To switch, use the book menu → Ollama → Refresh Local Models.
+3. Open LexiFlow.xcodeproj in Xcode. Select your Apple Development team for local builds. Run LexiFlow, open the book icon in the menu bar, choose Enable Accessibility and authorize this build in System Settings. Choose Check Permission.
+4. Try “The bank approved her loan.” and “We sat on the river bank.” in TextEdit or a browser. Double-click bank. Check the sentence in the panel. Click the speaker to hear the selection or click elsewhere to dismiss.
+
+Automatic capture applies to Edge, Chrome, Safari, TextEdit, Preview and 360Chrome. Disable it or exclude apps in the menu. Context depends on the source. Without a reliable sentence, the panel indicates that it uses the common meaning. A cold model may take longer to answer.
+
+## Privacy
+
+The app sends the selection and optional sentence to Ollama on 127.0.0.1. Use a trusted local server and local models. It skips cloud tags and HTTP redirects. Up to 100 successful lookups are cached in RAM until eviction or quit. Avoid sensitive pages. Clipboard fallback is off on every launch. It simulates Copy and can affect Universal Clipboard. Restoration is best effort. Concurrent changes, app switches and timeouts can cause clipboard data loss.
+
+## Development
+
+The committed project builds directly. When adding files or changing project settings update project.yml and run `xcodegen generate`. Use `xcodebuild test -scheme LexiFlow -destination 'platform=macOS'` for offline tests.
+
+Run the optional local evaluation from the repository root with a running Ollama instance.
 
 ```sh
-xcodebuild test -scheme LexiFlow -destination 'platform=macOS'
+swiftc -swift-version 6 LexiFlow/Domain/Vocabulary.swift LexiFlow/Data/Ollama.swift Tools/Evaluate.swift -o /tmp/lexiflow-evaluate
+/tmp/lexiflow-evaluate qwen3:4b
 ```
 
-Clipboard fallback is off on every launch. It posts Copy to the active process after an unsupported selection. Use only with disposable clipboard data. Copy may replace existing data and participate in Universal Clipboard. The pasteboard has no atomic compare-and-restore operation. Concurrent writes, timeouts and application switches may cause data loss. Avoid sensitive pages even in supported apps.
+Review results manually against Docs/EVALUATION.json. Keyword matches are a rough check and do not measure translation accuracy.
