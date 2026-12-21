@@ -34,11 +34,19 @@ struct AccessibilityTextCapture: TextCaptureService {
         AXUIElementSetMessagingTimeout(system, 0.2)
         let deadline = ContinuousClock.now + .milliseconds(450)
         let app = AXUIElementCreateApplication(target.pid)
+        // Chromium may expose only the scroll area until a client requests web accessibility.
+        if ["com.microsoft.edgemac", "com.google.Chrome", "net.qihoo.360browser"].contains(target.bundle),
+           attribute(app, "AXManualAccessibility") as? Bool != true {
+            AXUIElementSetAttributeValue(app, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        }
         var hit: AXUIElement?
         guard let focused = element(app, kAXFocusedUIElementAttribute), safe(focused),
               AXUIElementCopyElementAtPosition(app, Float(target.point.x), Float(primaryHeight - target.point.y), &hit) == .success,
               var node = hit else { return .blocked }
 
+        if attribute(node, kAXRoleAttribute) as? String == "AXScrollArea" {
+            return .warmingUp
+        }
         var candidates = [AXUIElement]()
         for _ in 0..<7 {
             guard ContinuousClock.now < deadline, safe(node) else { return .blocked }

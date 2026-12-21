@@ -57,6 +57,7 @@ import SwiftUI
                 guard current(id, target) else { return }
                 switch result {
                 case .blocked: return
+                case .warmingUp: continue
                 case .unsupported:
                     guard attempt == 2, fallback else { continue }
                     let copied = await clipboard.read(target: target) { self.current(id, target) && self.fallback }

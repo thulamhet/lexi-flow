@@ -15,7 +15,7 @@ struct CapturedText: Sendable {
 }
 
 enum Selection: Sendable {
-    case blocked, unsupported, found(String)
+    case blocked, warmingUp, unsupported, found(String)
 }
 
 protocol TextCaptureService: Sendable {
