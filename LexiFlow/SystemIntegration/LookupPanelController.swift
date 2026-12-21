@@ -10,6 +10,7 @@ enum PanelPositioner {
 }
 
 @MainActor final class LookupPanelController {
+    private let pronunciation = Pronunciation()
     private let panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
                                 backing: .buffered, defer: true)
 
@@ -24,7 +25,9 @@ enum PanelPositioner {
 
     func show(_ selection: CapturedText, at point: CGPoint, state: LookupViewModel.State, close: @escaping () -> Void) {
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(point) }) else { return }
-        let view = NSHostingView(rootView: LookupView(selection: selection, state: state, close: close))
+        let view = NSHostingView(rootView: LookupView(selection: selection, state: state, pronounce: { [pronunciation] in
+            pronunciation.play(selection.text)
+        }, close: close))
         let size = view.fittingSize
         let origin = PanelPositioner.origin(at: point, size: size, frame: screen.visibleFrame.insetBy(dx: 6, dy: 6))
         panel.contentView = view
@@ -33,6 +36,7 @@ enum PanelPositioner {
     }
 
     func hide() {
+        pronunciation.stop()
         panel.orderOut(nil)
         panel.contentView = nil
     }

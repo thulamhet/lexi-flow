@@ -3,6 +3,7 @@ import SwiftUI
 struct LookupView: View {
     let selection: CapturedText
     let state: LookupViewModel.State
+    let pronounce: () -> Void
     let close: () -> Void
 
     var body: some View {
@@ -10,6 +11,8 @@ struct LookupView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: selection.text).font(.title2.bold()).lineLimit(2)
                 Spacer()
+                Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill") }
+                    .buttonStyle(.plain).accessibilityLabel("Nghe phát âm").help("Nghe phát âm")
                 Button(action: close) { Image(systemName: "xmark.circle.fill") }
                     .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Đóng")
             }
