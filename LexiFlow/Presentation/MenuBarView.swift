@@ -11,6 +11,8 @@ struct MenuBarView: View {
         }
         Button("Check Permission") { model.refresh() }
         Toggle("Automatic Double-click", isOn: $model.enabled)
+        Toggle("Clipboard Fallback (Session Only)", isOn: $model.fallback)
+        Text("Simulates Copy. Clipboard restoration is best effort.")
         Divider()
         Button("Quit LexiFlow") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }

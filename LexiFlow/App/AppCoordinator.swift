@@ -12,6 +12,8 @@ import SwiftUI
     private let monitor = GlobalMouseMonitor()
     private var pending: Task<Void, Never>?
     private var active: UUID?
+    private let clipboard = ClipboardTextCapture()
+    var fallback = false
     private let panel = LookupPanelController()
 
     init(capture: CaptureSelectedText) {
@@ -49,7 +51,11 @@ import SwiftUI
                 switch result {
                 case .blocked: return
                 case .unsupported:
-                    if attempt == 2 { return }
+                    guard attempt == 2, fallback else { continue }
+                    let copied = await clipboard.read(target: target) { self.current(id, target) && self.fallback }
+                    guard let copied, current(id, target), fallback else { return }
+                    let item = CapturedText(text: copied, source: target.bundle, method: .clipboard)
+                    panel.show(item, at: target.point) { [weak self] in self?.receive(nil) }
                 case .found(let text):
                     let selection = CapturedText(text: text, source: target.bundle, method: .accessibility)
                     panel.show(selection, at: target.point) { [weak self] in self?.receive(nil) }
