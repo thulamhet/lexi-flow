@@ -1,0 +1,393 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C948428434EBCC7979B94A /* LexiFlowApp.swift */; };
+		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		21A1533A7B65B6CE814355A6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67E775D23785A94864C0F5B0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0CF65A896C113864E11B5A44;
+			remoteInfo = LexiFlow;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexiFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3C948428434EBCC7979B94A /* LexiFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		120C12D2819FAD8AEA075F45 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E3C948428434EBCC7979B94A /* LexiFlowApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6D7B88902F0E7269BE00BC0D /* LexiFlowTests */ = {
+			isa = PBXGroup;
+			children = (
+				150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */,
+			);
+			path = LexiFlowTests;
+			sourceTree = "<group>";
+		};
+		710AE73F1C21075CCF70EB22 = {
+			isa = PBXGroup;
+			children = (
+				7CE2271ED65BB4BF7A3182EC /* LexiFlow */,
+				6D7B88902F0E7269BE00BC0D /* LexiFlowTests */,
+				D337F9F49E44072572E88CEB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7CE2271ED65BB4BF7A3182EC /* LexiFlow */ = {
+			isa = PBXGroup;
+			children = (
+				120C12D2819FAD8AEA075F45 /* App */,
+			);
+			path = LexiFlow;
+			sourceTree = "<group>";
+		};
+		D337F9F49E44072572E88CEB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */,
+				B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0CF65A896C113864E11B5A44 /* LexiFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2CA3B953B5C770AD93FE7960 /* Build configuration list for PBXNativeTarget "LexiFlow" */;
+			buildPhases = (
+				F0F8DEE9E987036F5E4CC13F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LexiFlow;
+			packageProductDependencies = (
+			);
+			productName = LexiFlow;
+			productReference = 29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5FB435FA001D5AA0F9C33AE1 /* LexiFlowTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E2CB96ECFA89986239742038 /* Build configuration list for PBXNativeTarget "LexiFlowTests" */;
+			buildPhases = (
+				F96104844FDDA521321A7C30 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D8D16F641F137461AABEB838 /* PBXTargetDependency */,
+			);
+			name = LexiFlowTests;
+			packageProductDependencies = (
+			);
+			productName = LexiFlowTests;
+			productReference = B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		67E775D23785A94864C0F5B0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 50D050D467CC4C7779151B02 /* Build configuration list for PBXProject "LexiFlow" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 710AE73F1C21075CCF70EB22;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D337F9F49E44072572E88CEB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0CF65A896C113864E11B5A44 /* LexiFlow */,
+				5FB435FA001D5AA0F9C33AE1 /* LexiFlowTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F0F8DEE9E987036F5E4CC13F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F96104844FDDA521321A7C30 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D8D16F641F137461AABEB838 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0CF65A896C113864E11B5A44 /* LexiFlow */;
+			targetProxy = 21A1533A7B65B6CE814355A6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1BF0BD2A99480E7C9B5E93B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3A9A2E2BAC576762A14F2BA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4601B5B7D8ECDC86B2B29D10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C710CA5E0E6E926588D0DBC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LexiFlow.app/Contents/MacOS/LexiFlow";
+			};
+			name = Debug;
+		};
+		E9B855A898FAAEB868963E83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LexiFlow.app/Contents/MacOS/LexiFlow";
+			};
+			name = Release;
+		};
+		EDFB8CDCC7D1EBD233474267 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CA3B953B5C770AD93FE7960 /* Build configuration list for PBXNativeTarget "LexiFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4601B5B7D8ECDC86B2B29D10 /* Debug */,
+				EDFB8CDCC7D1EBD233474267 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		50D050D467CC4C7779151B02 /* Build configuration list for PBXProject "LexiFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A9A2E2BAC576762A14F2BA6 /* Debug */,
+				1BF0BD2A99480E7C9B5E93B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2CB96ECFA89986239742038 /* Build configuration list for PBXNativeTarget "LexiFlowTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C710CA5E0E6E926588D0DBC1 /* Debug */,
+				E9B855A898FAAEB868963E83 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 67E775D23785A94864C0F5B0 /* Project object */;
+}

@@ -1,0 +1,31 @@
+name: LexiFlow
+settings:
+  SWIFT_VERSION: "6.0"
+  MACOSX_DEPLOYMENT_TARGET: "14.0"
+  GENERATE_INFOPLIST_FILE: YES
+  CODE_SIGN_IDENTITY: "-"
+targets:
+  LexiFlow:
+    type: application
+    platform: macOS
+    sources: [LexiFlow]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow
+      ENABLE_APP_SANDBOX: NO
+      ENABLE_HARDENED_RUNTIME: YES
+      INFOPLIST_KEY_LSUIElement: YES
+  LexiFlowTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [LexiFlowTests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.tests
+    dependencies:
+      - target: LexiFlow
+schemes:
+  LexiFlow:
+    build:
+      targets:
+        LexiFlow: all
+    test:
+      targets: [LexiFlowTests]
