@@ -19,6 +19,7 @@
 		DC893810D618533FB6771DDC /* AccessibilityPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC8FE0188BFEB9F5A15C8C5 /* AccessibilityPermission.swift */; };
 		E03F1130DEF499153953F033 /* LookupPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26728FA6F236140215F4982B /* LookupPanelController.swift */; };
 		E92F68578A0CE308A17087F7 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E30BDB31B4945030F78804 /* AppCoordinator.swift */; };
+		F9AB13E4679E905ED1D51168 /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA01E88837D5BCE0EE7B56AF /* Vocabulary.swift */; };
 		FEF8848059ABC1CA6AFD1BC7 /* GlobalMouseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D41EA7188B49D8EEF37A46 /* GlobalMouseMonitor.swift */; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 		9C08F3FD2F836FD454CBDF5F /* ClipboardTextCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardTextCapture.swift; sourceTree = "<group>"; };
 		B66F6E6758F9607D51B3D4E0 /* AccessibilityTextCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityTextCapture.swift; sourceTree = "<group>"; };
 		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA01E88837D5BCE0EE7B56AF /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
 		C7E30BDB31B4945030F78804 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		E3C948428434EBCC7979B94A /* LexiFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -55,6 +57,7 @@
 			isa = PBXGroup;
 			children = (
 				823708F43EA18F7A87C26F93 /* CaptureSelectedText.swift */,
+				BA01E88837D5BCE0EE7B56AF /* Vocabulary.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -221,6 +224,7 @@
 				E03F1130DEF499153953F033 /* LookupPanelController.swift in Sources */,
 				9F871DD37ECDBD4B4F38BD28 /* LookupView.swift in Sources */,
 				5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */,
+				F9AB13E4679E905ED1D51168 /* Vocabulary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,0 +1,34 @@
+import Foundation
+
+struct LookupInput: Codable, Hashable, Sendable {
+    let selectedText: String
+    let context: String?
+    var nativeLanguage = "Vietnamese"
+    var targetLanguage = "English"
+    var objective = "IELTS Band 7"
+}
+
+struct Explanation: Codable, Sendable {
+    let lemma, partOfSpeech, meaningVI, definitionEN, phonetic, cefrEstimate: String
+    let collocations, synonyms, topics: [String]
+    let example, exampleTranslation: String
+
+    func validated() throws -> Self {
+        let lists = [collocations, synonyms, topics]
+        let fields = [lemma, partOfSpeech, meaningVI, definitionEN, phonetic, example, exampleTranslation] + lists.flatMap { $0 }
+        guard ["A1","A2","B1","B2","C1","C2"].contains(cefrEstimate),
+              lists.allSatisfy({ (1...6).contains($0.count) }),
+              fields.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.count <= 500 })
+        else { throw LookupFailure.invalid }
+        return self
+    }
+}
+
+enum LookupFailure: Error { case invalid, unavailable, missingModel, timeout, empty }
+
+protocol VocabularyProvider: Sendable {
+    var id: String { get }
+    var promptVersion: Int { get }
+    func models() async throws -> [String]
+    func explain(_ input: LookupInput, model: String) async throws -> Explanation
+}
