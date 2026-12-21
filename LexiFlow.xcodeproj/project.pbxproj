@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C948428434EBCC7979B94A /* LexiFlowApp.swift */; };
+		5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180D187409AAD0E59A929101 /* MenuBarView.swift */; };
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
+		E92F68578A0CE308A17087F7 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E30BDB31B4945030F78804 /* AppCoordinator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -23,8 +25,10 @@
 
 /* Begin PBXFileReference section */
 		150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		180D187409AAD0E59A929101 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexiFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7E30BDB31B4945030F78804 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		E3C948428434EBCC7979B94A /* LexiFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -32,6 +36,7 @@
 		120C12D2819FAD8AEA075F45 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				C7E30BDB31B4945030F78804 /* AppCoordinator.swift */,
 				E3C948428434EBCC7979B94A /* LexiFlowApp.swift */,
 			);
 			path = App;
@@ -58,8 +63,17 @@
 			isa = PBXGroup;
 			children = (
 				120C12D2819FAD8AEA075F45 /* App */,
+				7E817A9551746720E7BCDFFF /* Presentation */,
 			);
 			path = LexiFlow;
+			sourceTree = "<group>";
+		};
+		7E817A9551746720E7BCDFFF /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				180D187409AAD0E59A929101 /* MenuBarView.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		D337F9F49E44072572E88CEB /* Products */ = {
@@ -145,7 +159,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E92F68578A0CE308A17087F7 /* AppCoordinator.swift in Sources */,
 				0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */,
+				5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
