@@ -55,7 +55,7 @@ struct Ollama: Sendable {
 }
 
 extension Ollama: VocabularyProvider {
-    var promptVersion: Int { 2 }
+    var promptVersion: Int { 3 }
 
     func explain(_ input: LookupInput, model: String) async throws -> Explanation {
         guard try await models().contains(model) else { throw LookupFailure.missingModel }
@@ -68,6 +68,7 @@ extension Ollama: VocabularyProvider {
         exampleTranslation phải dịch ví dụ sang tiếng Việt. Các mục còn lại bằng tiếng Anh.
         definitionEN là định nghĩa ngắn. phonetic dùng IPA. Ước lượng CEFR.
         Viết 2 collocations, 2 synonyms, 1 chủ đề IELTS và 1 ví dụ ngắn đúng nghĩa đã chọn.
+        example MUST be a new English sentence, never Vietnamese. exampleTranslation MUST be its Vietnamese translation.
         Chỉ trả JSON.
         """
         let strings = ["lemma","partOfSpeech","meaningVI","definitionEN","phonetic","example","exampleTranslation"]

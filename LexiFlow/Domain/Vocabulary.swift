@@ -16,6 +16,7 @@ struct Explanation: Codable, Sendable {
     func validated() throws -> Self {
         let lists = [collocations, synonyms, topics]
         let fields = [lemma, partOfSpeech, meaningVI, definitionEN, phonetic, example, exampleTranslation] + lists.flatMap { $0 }
+        guard example.lowercased() != exampleTranslation.lowercased() else { throw LookupFailure.invalid }
         guard ["A1","A2","B1","B2","C1","C2"].contains(cefrEstimate),
               lists.allSatisfy({ (1...6).contains($0.count) }),
               fields.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.count <= 500 })

@@ -43,6 +43,9 @@ private actor FakeProvider: VocabularyProvider {
     let json = String(decoding: encoded, as: UTF8.self)
     #expect(try Ollama.decode(reply(json)).meaningVI == "bờ")
     #expect(throws: LookupFailure.invalid) {
+        try Ollama.decode(reply(json.replacingOccurrences(of: entry.example, with: entry.exampleTranslation)))
+    }
+    #expect(throws: LookupFailure.invalid) {
         try Ollama.decode(reply(json.replacingOccurrences(of: "B1", with: "C3")))
     }
     #expect(throws: LookupFailure.invalid) {
