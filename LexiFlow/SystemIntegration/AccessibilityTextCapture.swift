@@ -61,7 +61,7 @@ struct AccessibilityTextCapture: TextCaptureService {
         for item in candidates {
             guard ContinuousClock.now < deadline else { return .blocked }
             if let text = attribute(item, kAXSelectedTextAttribute) as? String, !text.isEmpty {
-                return .found(text)
+                return .found(text, sentence(item, text))
             }
             if let range = attribute(item, kAXSelectedTextRangeAttribute),
                CFGetTypeID(range) == AXValueGetTypeID() {
@@ -70,12 +70,18 @@ struct AccessibilityTextCapture: TextCaptureService {
                 if AXValueGetValue(range as! AXValue, .cfRange, &bounds),
                    (1...150).contains(bounds.length),
                    AXUIElementCopyParameterizedAttributeValue(item, kAXStringForRangeParameterizedAttribute as CFString, range, &result) == .success,
-                   let text = result as? String { return .found(text) }
+                   let text = result as? String { return .found(text, sentence(item, text)) }
             }
         }
         guard let first = candidates.first, CFEqual(node, focused),
               ["AXStaticText", "AXTextArea", "AXWebArea"].contains(attribute(first, kAXRoleAttribute) as? String ?? "")
         else { return .blocked }
         return .unsupported
+    }
+
+    private func sentence(_ item: AXUIElement, _ selected: String) -> String? {
+        guard attribute(item, kAXRoleAttribute) as? String == "AXStaticText",
+              let fragment = attribute(item, kAXValueAttribute) as? String else { return nil }
+        return SentenceContext.extract(selected, from: fragment)
     }
 }

@@ -79,8 +79,8 @@ import SwiftUI
                     guard let copied, current(id, target), fallback else { return }
                     let item = CapturedText(text: copied, source: target.bundle, method: .clipboard)
                     panel.show(item, at: target.point) { [weak self] in self?.receive(nil) }
-                case .found(let text):
-                    let selection = CapturedText(text: text, source: target.bundle, method: .accessibility)
+                case .found(let text, let sentence):
+                    let selection = CapturedText(text: text, source: target.bundle, method: .accessibility, sentence: sentence)
                     panel.show(selection, at: target.point) { [weak self] in self?.receive(nil) }
                     return
                 }

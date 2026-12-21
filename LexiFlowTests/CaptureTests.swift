@@ -33,3 +33,8 @@ import Foundation
         #expect(frame.contains(CGRect(origin: origin, size: size)))
     }
 }
+
+@Test func sentenceIsolation() {
+    #expect(SentenceContext.extract("bank", from: "We left. The bank closed. Go home.") == "The bank closed.")
+    #expect(SentenceContext.extract("bank", from: "A bank by the river bank.") == nil)
+}
