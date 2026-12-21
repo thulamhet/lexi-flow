@@ -11,6 +11,16 @@ struct MenuBarView: View {
         }
         Button("Check Permission") { model.refresh() }
         Toggle("Automatic Double-click", isOn: $model.enabled)
+        Menu("Excluded Applications") {
+            ForEach(model.applications, id: \.self) { bundle in
+                Toggle(bundle, isOn: Binding(
+                    get: { model.excluded.contains(bundle) },
+                    set: { excluded in
+                        if excluded { model.excluded.insert(bundle) }
+                        else { model.excluded.remove(bundle) }
+                    }))
+            }
+        }
         Toggle("Clipboard Fallback (Session Only)", isOn: $model.fallback)
         Text("Simulates Copy. Clipboard restoration is best effort.")
         Divider()

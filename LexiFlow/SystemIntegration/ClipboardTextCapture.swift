@@ -27,7 +27,13 @@ import Carbon.HIToolbox
                 if revision == snapshot.revision { continue }
                 guard revision == snapshot.revision + 1,
                       NSWorkspace.shared.frontmostApplication?.processIdentifier == target.pid,
-                      let text = board.string(forType: .string),
+                      board.string(forType: .string) != nil else {
+                    if NSWorkspace.shared.frontmostApplication?.processIdentifier == target.pid {
+                        _ = snapshot.restore(board, after: revision)
+                    }
+                    return nil
+                }
+                guard let text = board.string(forType: .string),
                       snapshot.restore(board, after: revision) else { return nil }
                 return CaptureSelectedText.validate(text)
             }

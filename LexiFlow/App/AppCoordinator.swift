@@ -14,6 +14,13 @@ import SwiftUI
     private var active: UUID?
     private let clipboard = ClipboardTextCapture()
     var fallback = false
+    var excluded = Set(UserDefaults.standard.stringArray(forKey: "excluded") ?? []) {
+        didSet {
+            UserDefaults.standard.set(Array(excluded), forKey: "excluded")
+            receive(nil)
+        }
+    }
+    var applications: [String] { GlobalMouseMonitor.allowed }
     private let panel = LookupPanelController()
 
     init(capture: CaptureSelectedText) {
@@ -39,10 +46,10 @@ import SwiftUI
         pending?.cancel()
         active = nil
         panel.hide()
-        guard let target, enabled, AccessibilityPermission.granted else { return }
+        guard let target, !excluded.contains(target.bundle), enabled, AccessibilityPermission.granted else { return }
         let id = UUID()
         active = id
-        pending = Task {
+        pending = Task { [self] in
             for attempt in 0...2 {
                 try? await Task.sleep(for: .milliseconds(60))
                 guard current(id, target) else { return }
