@@ -23,7 +23,10 @@ import SwiftUI
     var applications: [String] { GlobalMouseMonitor.allowed }
     private let panel = LookupPanelController()
 
-    init(capture: CaptureSelectedText) {
+    let lookup: LookupViewModel
+
+    init(capture: CaptureSelectedText, lookup: LookupViewModel) {
+        self.lookup = lookup
         self.capture = capture
         diagnose("Accessibility granted: \(trusted)")
         if NSClassFromString("XCTestCase") == nil { updateMonitor() }

@@ -12,6 +12,8 @@ import SwiftUI
 
 @MainActor enum AppContainer {
     static func makeCoordinator() -> AppCoordinator {
-        AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)))
+        let lookup = LookupVocabulary(provider: Ollama(), cache: MemoryCache())
+        return AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)),
+                              lookup: LookupViewModel(lookup: lookup))
     }
 }

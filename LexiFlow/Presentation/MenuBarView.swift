@@ -11,6 +11,16 @@ struct MenuBarView: View {
         }
         Button("Check Permission") { model.refresh() }
         Toggle("Automatic Double-click", isOn: $model.enabled)
+        Menu("Ollama · \(model.lookup.model)") {
+            Text(model.lookup.status)
+            Button("Refresh Local Models") { Task { await model.lookup.refresh() } }
+            ForEach(model.lookup.available, id: \.self) { name in
+                Button(name) {
+                    model.receive(nil)
+                    model.lookup.model = name
+                }
+            }
+        }.task { await model.lookup.refresh() }
         Menu("Excluded Applications") {
             ForEach(model.applications, id: \.self) { bundle in
                 Toggle(bundle, isOn: Binding(
