@@ -8,3 +8,18 @@ import Testing
         #expect(CaptureSelectedText.validate(input) == nil)
     }
 }
+
+private struct Delayed: TextCaptureService {
+    func read(_ target: Target) async -> Selection {
+        try? await Task.sleep(for: .milliseconds(50))
+        return .found("stale")
+    }
+}
+
+@Test func cancelledCaptureCannotPublish() async {
+    let task = Task {
+        await CaptureSelectedText(service: Delayed()).read(Target(pid: 1, bundle: "test", point: .zero))
+    }
+    task.cancel()
+    guard case .blocked = await task.value else { Issue.record("Published cancelled result"); return }
+}

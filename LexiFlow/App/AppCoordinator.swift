@@ -5,6 +5,56 @@ import SwiftUI
     func refresh() { trusted = AccessibilityPermission.granted }
     func request() { AccessibilityPermission.request() }
     var enabled = UserDefaults.standard.object(forKey: "automatic") as? Bool ?? true {
-        didSet { UserDefaults.standard.set(enabled, forKey: "automatic") }
+        didSet { UserDefaults.standard.set(enabled, forKey: "automatic"); updateMonitor() }
+    }
+
+    private let capture: CaptureSelectedText
+    private let monitor = GlobalMouseMonitor()
+    private var pending: Task<Void, Never>?
+    private var active: UUID?
+    private(set) var selection: CapturedText?
+
+    init(capture: CaptureSelectedText) {
+        self.capture = capture
+        if NSClassFromString("XCTestCase") == nil { updateMonitor() }
+    }
+
+    private func updateMonitor() {
+        if enabled {
+            monitor.start { [weak self] in self?.receive($0) }
+        } else {
+            monitor.stop()
+            receive(nil)
+        }
+    }
+
+    private func current(_ id: UUID, _ target: Target) -> Bool {
+        active == id && !Task.isCancelled && enabled && AccessibilityPermission.granted &&
+        NSWorkspace.shared.frontmostApplication?.processIdentifier == target.pid
+    }
+
+    func receive(_ target: Target?) {
+        pending?.cancel()
+        active = nil
+        selection = nil
+        guard let target, enabled, AccessibilityPermission.granted else { return }
+        let id = UUID()
+        active = id
+        pending = Task {
+            for attempt in 0...2 {
+                try? await Task.sleep(for: .milliseconds(60))
+                guard current(id, target) else { return }
+                let result = await capture.read(target)
+                guard current(id, target) else { return }
+                switch result {
+                case .blocked: return
+                case .unsupported:
+                    if attempt == 2 { return }
+                case .found(let text):
+                    selection = CapturedText(text: text, source: target.bundle, method: .accessibility)
+                    return
+                }
+            }
+        }
     }
 }

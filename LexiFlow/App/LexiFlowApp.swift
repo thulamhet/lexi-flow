@@ -12,6 +12,6 @@ import SwiftUI
 
 @MainActor enum AppContainer {
     static func makeCoordinator() -> AppCoordinator {
-        AppCoordinator()
+        AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)))
     }
 }
