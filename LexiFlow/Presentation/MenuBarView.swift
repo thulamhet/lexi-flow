@@ -20,9 +20,7 @@ struct MenuBarView: View {
             get: { model.lookup.offlineOnly },
             set: { model.receive(nil); model.lookup.offlineOnly = $0 }))
         Button("Nguồn từ điển Thích Học…") {
-            if let url = Bundle.main.url(forResource: "DictionaryCredits", withExtension: "txt") {
-                NSWorkspace.shared.open(url)
-            }
+            model.showDictionaryCredits()
         }
         Menu("AI · \(model.lookup.useApple ? model.lookup.appleName : model.lookup.model)") {
             Button {

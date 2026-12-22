@@ -37,6 +37,19 @@ import SwiftUI
 
     private var libraryWindow: NSWindow?
 
+    func showDictionaryCredits() {
+        guard let url = Bundle.main.url(forResource: "DictionaryCredits", withExtension: "txt"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return }
+        receive(nil)
+        let alert = NSAlert()
+        alert.messageText = "Từ điển Anh–Việt Thích Học"
+        alert.informativeText = text.components(separatedBy: "\n\n").first ?? text
+        alert.addButton(withTitle: "Đóng")
+        alert.addButton(withTitle: "Xem toàn bộ giấy phép")
+        NSApp.activate()
+        if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(url) }
+    }
+
     func openLibrary() {
         receive(nil)
         if libraryWindow == nil {
