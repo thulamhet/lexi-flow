@@ -84,7 +84,11 @@ struct WorkspaceView: View {
                             case .topics: topics
                             case .practice: StudyView(items: items)
                             case .review: DailyReviewView(model: app.library, queue: queue)
-                            case .statistics: LibraryStatistics(items: items)
+                            case .statistics:
+                                if let activity = app.library.activity {
+                                    ActivityCalendar(activity: activity, now: now)
+                                }
+                                LibraryStatistics(items: items)
                             case .library, .settings: EmptyView()
                             }
                         }.padding(30).frame(maxWidth: 1000, alignment: .leading).frame(maxWidth: .infinity)

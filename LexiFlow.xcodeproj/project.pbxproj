@@ -25,6 +25,7 @@
 		5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180D187409AAD0E59A929101 /* MenuBarView.swift */; };
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
 		5F25BF892F83BD50C68E48AB /* ClozeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A45F4514F0150F290E88387 /* ClozeTests.swift */; };
+		608ED6667E6DC8F89EBD4C6A /* ActivityCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143A2853E86BC56D5DC0B48F /* ActivityCalendar.swift */; };
 		6918BB473351B9B4379FF67B /* FSRSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D5291C6663D8F674D0B9BE /* FSRSTests.swift */; };
 		6BF48DE422E241116FA200E8 /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB26F07512A71DF143B1C9 /* SQLiteDictionary.swift */; };
 		6E08C7766526D295F67BFF22 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FC9485C7503ADAFB97D90A /* LookupTests.swift */; };
@@ -77,6 +78,7 @@
 		0A45F4514F0150F290E88387 /* ClozeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClozeTests.swift; sourceTree = "<group>"; };
 		0D8B45E235D81EF132A707C6 /* LookupVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupVocabulary.swift; sourceTree = "<group>"; };
 		0F77D5BED2826CAD2821E967 /* LibraryStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStatistics.swift; sourceTree = "<group>"; };
+		143A2853E86BC56D5DC0B48F /* ActivityCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCalendar.swift; sourceTree = "<group>"; };
 		150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
 		180D187409AAD0E59A929101 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		1BA994C0D5DB2B9FA19D4DC6 /* LookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupView.swift; sourceTree = "<group>"; };
@@ -231,6 +233,7 @@
 		7E817A9551746720E7BCDFFF /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				143A2853E86BC56D5DC0B48F /* ActivityCalendar.swift */,
 				56F6078825EFC56AF0706FE4 /* DailyReviewView.swift */,
 				CD8D93AD81F8D5D3D6F5A528 /* GoalViews.swift */,
 				0F77D5BED2826CAD2821E967 /* LibraryStatistics.swift */,
@@ -373,6 +376,7 @@
 			files = (
 				DC893810D618533FB6771DDC /* AccessibilityPermission.swift in Sources */,
 				A0596AD7FB94AA0EE553DC84 /* AccessibilityTextCapture.swift in Sources */,
+				608ED6667E6DC8F89EBD4C6A /* ActivityCalendar.swift in Sources */,
 				E92F68578A0CE308A17087F7 /* AppCoordinator.swift in Sources */,
 				563660767BAD389FA815BBF5 /* AppleVocabulary.swift in Sources */,
 				1F7F55B4164334A9DDD2C2D4 /* CaptureSelectedText.swift in Sources */,
