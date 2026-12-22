@@ -229,6 +229,21 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         return next
     }
 
+    func activity(calendar: Calendar) throws -> StudyActivity {
+        let db = try context()
+        var senses = FetchDescriptor<SenseRecord>()
+        senses.propertiesToFetch = [\.id, \.entryID]
+        var parents = [UUID: UUID]()
+        for row in try db.fetch(senses) { parents[row.id] = row.entryID }
+        var records = FetchDescriptor<ReviewRecord>()
+        records.propertiesToFetch = [\.senseID, \.date]
+        var activity = StudyActivity(calendar: calendar)
+        try db.enumerate(records, batchSize: 500) { row in
+            if let id = parents[row.senseID] { activity.record(entryID: id, at: row.date) }
+        }
+        return activity
+    }
+
     func history(senseID: UUID) throws -> [ReviewEvent] {
         let db = try context()
         let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { $0.senseID == senseID },

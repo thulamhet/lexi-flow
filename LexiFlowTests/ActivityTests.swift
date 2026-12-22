@@ -50,3 +50,34 @@ import Testing
     activity.record(entryID: UUID(), at: midnight)
     #expect(activity.streak(asOf: midnight).current == 2)
 }
+
+@Test func activityRebuildsFromPersistedEventsAndSurvivesRestart() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Daily.store")
+    let repo = LocalVocabulary(url: url)
+    let word = DictionaryEntry(lemma: "bank", part: "noun", ipa: "", meanings: ["bờ", "ngân hàng"], definitions: [])
+    for meaning in word.meanings {
+        try await repo.save(word.card(meaning), selection: CapturedText(text: "bank", source: "test", method: .accessibility))
+    }
+    let calendar = Calendar.current
+    let today = Date()
+    let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
+    let items = try await repo.all()
+    let first = try #require(items.first)
+    let second = try #require(items.last)
+    let empty = try await repo.activity(calendar: calendar)
+    #expect(empty.counts(on: today) == .init())
+    _ = try await repo.submit(senseID: first.id, expectedCount: 0, rating: .good, at: yesterday)
+    _ = try await repo.submit(senseID: second.id, expectedCount: 0, rating: .again, at: today)
+    let reopened = LocalVocabulary(url: url)
+    let history = try await reopened.activity(calendar: calendar)
+    #expect(history.counts(on: yesterday) == .init(newWords: 1, reviews: 1))
+    #expect(history.counts(on: today) == .init(newWords: 0, reviews: 1))
+    #expect(history.streak(asOf: today).current == 2)
+    try await reopened.delete(senseID: first.id)
+    let remaining = try await reopened.activity(calendar: calendar)
+    #expect(remaining.streak(asOf: today).current == 1)
+    #expect(remaining.counts(on: today).newWords == 1)
+}
