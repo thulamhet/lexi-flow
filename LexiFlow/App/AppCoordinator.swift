@@ -55,14 +55,17 @@ import SwiftUI
         if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(credits.url) }
     }
 
-    func openLibrary() {
+    var page = WorkspacePage.overview
+
+    func openLibrary(_ destination: WorkspacePage = .library) {
+        page = destination
         receive(nil)
         if libraryWindow == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: LibraryView(model: library)))
-            window.title = "LexiFlow · Thư viện"
+            let window = NSWindow(contentViewController: NSHostingController(rootView: WorkspaceView(app: self)))
+            window.title = "LexiFlow"
             window.styleMask = [.titled, .closable, .resizable, .miniaturizable]
             window.isReleasedWhenClosed = false
-            window.setContentSize(NSSize(width: 820, height: 570))
+            window.setContentSize(NSSize(width: 1040, height: 680))
             window.center()
             libraryWindow = window
         }

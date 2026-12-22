@@ -1,0 +1,170 @@
+import SwiftUI
+
+enum WorkspacePage: String, CaseIterable {
+    case overview = "Tổng quan"
+    case library = "Từ vựng"
+    case topics = "Chủ đề IELTS"
+
+    var symbol: String {
+        switch self {
+        case .overview: "square.grid.2x2"
+        case .library: "books.vertical"
+        case .topics: "tag"
+        }
+    }
+}
+
+struct WorkspaceView: View {
+    @Bindable var app: AppCoordinator
+    @State private var selected: UUID?
+    @State private var topic: String?
+
+    private var items: [VocabularySense] { app.library.items }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    Image(systemName: "book.pages.fill").font(.title2)
+                        .frame(width: 36, height: 36).foregroundStyle(.white)
+                        .background(.teal.gradient, in: RoundedRectangle(cornerRadius: 10))
+                    Text("LexiFlow").font(.title2.bold())
+                }.padding(.leading, 10).padding(.bottom, 24)
+                ForEach(WorkspacePage.allCases, id: \.self) { page in
+                    Button { navigate(page) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: page.symbol).frame(width: 20)
+                            Text(page.rawValue).fontWeight(.medium)
+                            Spacer()
+                        }
+                        .padding(10).contentShape(Rectangle())
+                        .background(app.page == page ? Color.teal.opacity(0.17) : .clear, in: RoundedRectangle(cornerRadius: 8))
+                    }.buttonStyle(.plain)
+                        .accessibilityAddTraits(app.page == page ? .isSelected : [])
+                }
+                Spacer()
+                Divider()
+                Label("IELTS · Band 7.0", systemImage: "target").foregroundStyle(.secondary).padding(10)
+            }.padding(.horizontal, 14).padding(.vertical, 24)
+                .frame(width: 200).frame(maxHeight: .infinity).background(.regularMaterial)
+            Divider()
+            Group {
+                if app.page == .library {
+                    LibraryView(model: app.library, selected: $selected, topic: $topic)
+                } else if let failure = app.library.failure {
+                    VStack {
+                        Text(failure)
+                        Button("Thử lại") { Task { await app.library.refresh() } }
+                    }
+                } else if app.library.loading && items.isEmpty {
+                    ProgressView()
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 22) {
+                            Text(app.page.rawValue).font(.largeTitle.bold())
+                            if app.page == .overview { overview } else { topics }
+                        }.padding(30).frame(maxWidth: 1000, alignment: .leading).frame(maxWidth: .infinity)
+                    }
+                }
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }.frame(minWidth: 900, minHeight: 530)
+            .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private func navigate(_ page: WorkspacePage, sense: UUID? = nil, filter: String? = nil) {
+        selected = sense
+        topic = filter
+        app.page = page
+    }
+
+    @ViewBuilder private var overview: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("IELTS   /   BAND 7.0").font(.caption.bold()).tracking(1.5).foregroundStyle(.mint)
+                Text(items.isEmpty ? "Lưu từ đầu tiên" : "Tiếp tục học từ vựng").font(.title.bold())
+                if items.isEmpty {
+                    if !app.trusted {
+                        Text("Cấp quyền Trợ năng để đọc từ bạn chọn.")
+                        Button("Cấp quyền Trợ năng") { app.request() }
+                    } else if !app.enabled {
+                        Button("Bật tra từ bằng nhấp đúp") { app.enabled = true }
+                    } else {
+                        Text("Nhấp đúp vào từ tiếng Anh trong trình duyệt, rồi chọn Lưu từ.")
+                    }
+                } else {
+                    Button("Mở thư viện  →") { navigate(.library) }
+                }
+            }.buttonStyle(.borderedProminent).tint(.white).foregroundStyle(.primary)
+            Spacer()
+            Image(systemName: "books.vertical.fill").font(.system(size: 76))
+                .foregroundStyle(.mint, .white, .teal).rotationEffect(.degrees(9)).padding(.horizontal, 18)
+                .accessibilityHidden(true)
+        }.padding(26).foregroundStyle(.white).environment(\.colorScheme, .dark)
+            .background(Color(red: 0.05, green: 0.23, blue: 0.26), in: RoundedRectangle(cornerRadius: 18))
+        HStack(spacing: 14) {
+            metric("Từ đã lưu", "book.closed", .teal, Set(items.map(\.entry.id)).count)
+            metric("Nghĩa", "text.quote", .indigo, items.count)
+            metric("Yêu thích", "star.fill", .orange, Set(items.filter(\.entry.favorite).map(\.entry.id)).count)
+        }
+        HStack {
+            Text("Gần đây").font(.title2.bold())
+            Spacer()
+            Button("Xem tất cả") { navigate(.library) }.buttonStyle(.link)
+        }
+        if items.isEmpty {
+            Label("Từ và nghĩa đã lưu sẽ xuất hiện ở đây.", systemImage: "tray").foregroundStyle(.secondary)
+        } else {
+            VStack(spacing: 0) {
+                ForEach(items.prefix(5)) { item in
+                    Button { navigate(.library, sense: item.id) } label: {
+                        HStack(spacing: 14) {
+                            Text(verbatim: item.entry.lemma).font(.headline).frame(width: 160, alignment: .leading)
+                            Text(verbatim: item.explanation.meaningVI).foregroundStyle(.secondary)
+                            Spacer()
+                            Text(item.explanation.cefrEstimate).font(.caption.bold()).foregroundStyle(.teal)
+                            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        }.lineLimit(1).padding(16).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                    if item.id != items.prefix(5).last?.id { Divider().padding(.horizontal, 16) }
+                }
+            }.surface()
+        }
+    }
+
+    private func metric(_ title: String, _ icon: String, _ color: Color, _ number: Int) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon).font(.title2).foregroundStyle(color)
+                .frame(width: 40, height: 40).background(color.opacity(0.12), in: Circle())
+            VStack(alignment: .leading) {
+                Text(number, format: .number).font(.title.bold())
+                Text(title).foregroundStyle(.secondary)
+            }
+        }.padding(16).frame(maxWidth: .infinity, alignment: .leading).surface()
+    }
+
+    @ViewBuilder private var topics: some View {
+        let counts = Dictionary(grouping: items.flatMap { Set($0.explanation.topics) }, by: { $0 })
+        if counts.isEmpty {
+            ContentUnavailableView("Chưa có chủ đề", systemImage: "tag",
+                description: Text("Lưu phần giải thích AI có chủ đề IELTS để nhóm các nghĩa tại đây."))
+        }
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 190), spacing: 14)], spacing: 14) {
+            ForEach(counts.keys.sorted(), id: \.self) { name in
+                Button { navigate(.library, filter: name) } label: {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Image(systemName: "tag.fill").foregroundStyle(.teal)
+                        Text(name).font(.headline).lineLimit(1)
+                        Text("\(counts[name]?.count ?? 0) nghĩa").foregroundStyle(.secondary)
+                    }.padding(18).frame(maxWidth: .infinity, alignment: .leading).surface()
+                }.buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+extension View {
+    func surface() -> some View {
+        background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
+    }
+}

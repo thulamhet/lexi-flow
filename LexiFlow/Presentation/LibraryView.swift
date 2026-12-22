@@ -5,11 +5,12 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var favorites = false
     @State private var alphabetical = false
-    @State private var selected: UUID?
+    @Binding var selected: UUID?
+    @Binding var topic: String?
     @State private var deleting: VocabularySense?
 
     private var filtered: [VocabularySense] {
-        let result = model.items.filter { (!favorites || $0.entry.favorite) && $0.matches(search) }
+        let result = model.items.filter { (topic == nil || $0.explanation.topics.contains(topic ?? "")) && (!favorites || $0.entry.favorite) && $0.matches(search) }
         return alphabetical ? result.sorted { $0.entry.lemma.localizedStandardCompare($1.entry.lemma) == .orderedAscending } : result
     }
 
@@ -18,6 +19,11 @@ struct LibraryView: View {
         let current = rows.first { $0.id == selected } ?? rows.first
         HSplitView {
             VStack(spacing: 8) {
+                if let topic {
+                    Button { self.topic = nil } label: {
+                        Label(topic, systemImage: "xmark.circle.fill").lineLimit(1)
+                    }.help("Bỏ lọc chủ đề")
+                }
                 TextField("Tìm từ, nghĩa hoặc chủ đề", text: $search)
                 HStack {
                     Toggle("Yêu thích", isOn: $favorites).toggleStyle(.button)

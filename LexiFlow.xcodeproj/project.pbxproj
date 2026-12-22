@@ -20,6 +20,7 @@
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
 		6BF48DE422E241116FA200E8 /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB26F07512A71DF143B1C9 /* SQLiteDictionary.swift */; };
 		6E08C7766526D295F67BFF22 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FC9485C7503ADAFB97D90A /* LookupTests.swift */; };
+		6E9C9DA6C5A0C7442D6D7576 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAFC9F47522040DE7DE5509 /* WorkspaceView.swift */; };
 		9F871DD37ECDBD4B4F38BD28 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA994C0D5DB2B9FA19D4DC6 /* LookupView.swift */; };
 		A0596AD7FB94AA0EE553DC84 /* AccessibilityTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66F6E6758F9607D51B3D4E0 /* AccessibilityTextCapture.swift */; };
 		AC73527CB38B61E29CB91B75 /* Dictionary.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 9E49CAB93BAFC9EB7B26C982 /* Dictionary.sqlite */; };
@@ -78,6 +79,7 @@
 		B66F6E6758F9607D51B3D4E0 /* AccessibilityTextCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityTextCapture.swift; sourceTree = "<group>"; };
 		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA01E88837D5BCE0EE7B56AF /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
+		BEAFC9F47522040DE7DE5509 /* WorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceView.swift; sourceTree = "<group>"; };
 		C7E30BDB31B4945030F78804 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVocabulary.swift; sourceTree = "<group>"; };
 		D39BA5389ADE3C1DA23B9BA9 /* DictionaryCredits.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = DictionaryCredits.txt; sourceTree = "<group>"; };
@@ -172,6 +174,7 @@
 				1BA994C0D5DB2B9FA19D4DC6 /* LookupView.swift */,
 				D9B591DA9A8D3D768D899311 /* LookupViewModel.swift */,
 				180D187409AAD0E59A929101 /* MenuBarView.swift */,
+				BEAFC9F47522040DE7DE5509 /* WorkspaceView.swift */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -317,6 +320,7 @@
 				D0BBA0975F51B1EC111DB71B /* Pronunciation.swift in Sources */,
 				6BF48DE422E241116FA200E8 /* SQLiteDictionary.swift in Sources */,
 				F9AB13E4679E905ED1D51168 /* Vocabulary.swift in Sources */,
+				6E9C9DA6C5A0C7442D6D7576 /* WorkspaceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

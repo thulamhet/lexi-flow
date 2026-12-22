@@ -4,6 +4,9 @@ struct MenuBarView: View {
     @Bindable var model: AppCoordinator
 
     var body: some View {
+        Button { model.openLibrary(.overview) } label: {
+            Label("Mở LexiFlow", systemImage: "house")
+        }.keyboardShortcut("o")
         Button { model.openLibrary() } label: {
             Label("Thư viện từ vựng", systemImage: "books.vertical")
         }.keyboardShortcut("l")
