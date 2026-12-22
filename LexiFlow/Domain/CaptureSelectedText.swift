@@ -48,11 +48,14 @@ struct CaptureSelectedText {
 
 enum SentenceContext {
     static func extract(_ word: String, from fragment: String, selection: NSRange? = nil) -> String? {
+        let word = word.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !word.isEmpty, fragment.utf16.count <= 8192 else { return nil }
         let range: Range<String.Index>
         if let selection {
-            guard let exact = Range(selection, in: fragment), fragment[exact] == word else { return nil }
-            range = exact
+            guard let exact = Range(selection, in: fragment),
+                  fragment[exact].trimmingCharacters(in: .whitespacesAndNewlines) == word,
+                  let match = fragment.range(of: word, range: exact) else { return nil }
+            range = match
         } else {
             guard let first = fragment.range(of: word),
                   fragment[first.upperBound...].range(of: word) == nil else { return nil }
@@ -67,5 +70,33 @@ enum SentenceContext {
             stop = true
         }
         return sentence
+    }
+}
+
+enum SelectionWindow {
+    static func sentence(for text: String, range: NSRange, count: Int?, read: (NSRange) -> String?) -> String? {
+        guard range.location >= 0, range.location < Int.max - 1200,
+              (1...150).contains(range.length), range.length == text.utf16.count else { return nil }
+        let start = max(0, range.location - 500)
+        let local = NSRange(location: range.location - start, length: range.length)
+        let minimum = NSMaxRange(local)
+        let limit = minimum + 500
+        let length = count.flatMap { $0 >= NSMaxRange(range) ? min(limit, $0 - start) : nil } ?? limit
+        var best = read(NSRange(location: start, length: length))
+        if best == nil {
+            var low = minimum
+            var high = length - 1
+            while low <= high {
+                let mid = (low + high) / 2
+                if let value = read(NSRange(location: start, length: mid)) {
+                    best = value
+                    low = mid + 1
+                } else {
+                    high = mid - 1
+                }
+            }
+        }
+        guard let best else { return nil }
+        return SentenceContext.extract(text, from: best, selection: local)
     }
 }

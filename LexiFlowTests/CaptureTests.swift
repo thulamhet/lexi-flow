@@ -55,3 +55,25 @@ import Foundation
     #expect(GlobalMouseMonitor.selectionStart(from: start, to: start, option: true) == nil)
     #expect(GlobalMouseMonitor.selectionStart(from: start, to: other, option: true) == nil)
 }
+
+@Test func zeroCharacterCountAtDocumentEnd() {
+    let passage = String(repeating: "Earlier. ", count: 120) + "The bank closed. We sat by the bank."
+    let range = (passage as NSString).range(of: "bank", options: .backwards)
+    var calls = 0
+    let sentence = SelectionWindow.sentence(for: "bank", range: range, count: 0) { window in
+        calls += 1
+        #expect(window.length <= 1004)
+        guard NSMaxRange(window) <= passage.utf16.count else { return nil }
+        return (passage as NSString).substring(with: window)
+    }
+    #expect(sentence == "We sat by the bank.")
+    #expect(calls <= 10)
+}
+
+@Test func verifySelectionBeforeUsingSurroundingText() {
+    let passage = "Please take into account the cost."
+    let range = (passage as NSString).range(of: "take into account ")
+    #expect(SelectionWindow.sentence(for: "take into account ", range: range, count: nil) { _ in passage } == passage)
+    #expect(SelectionWindow.sentence(for: "bank", range: NSRange(location: 0, length: 4), count: 0) { _ in "The bank closed." } == nil)
+    #expect(SentenceContext.extract("bank", from: "Email bank@example.com now.") == nil)
+}
