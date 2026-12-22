@@ -157,7 +157,7 @@ struct WorkspaceView: View {
                         Text("Lần ôn tiếp theo · " + next.formatted(date: .abbreviated, time: .shortened))
                         Button("Luyện gõ  →") { navigate(.practice) }
                     } else {
-                        Button("Ôn ngay  ·  \(queue.due.count) đến hạn  ·  \(queue.fresh.count) mới") { navigate(.review) }
+                        Button("Ôn ngay  ·  \(queue.due.count) đến hạn  ·  \(queue.fresh.count) thẻ mới") { navigate(.review) }
                     }
                 }
             }.buttonStyle(.borderedProminent).tint(.teal).controlSize(.large)

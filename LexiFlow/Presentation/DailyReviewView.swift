@@ -33,7 +33,7 @@ struct DailyReviewView: View {
         VStack(spacing: 20) {
             HStack {
                 Label("\(queue.due.count) đến hạn", systemImage: "clock")
-                Label("\(queue.fresh.count) mới", systemImage: "sparkles")
+                Label("\(queue.fresh.count) thẻ mới", systemImage: "sparkles")
                 Spacer()
                 Picker("Cách ôn", selection: $useContext) {
                     Text("Thẻ từ").tag(false)

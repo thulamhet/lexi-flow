@@ -19,7 +19,7 @@ struct LibraryStatistics: View {
         let words = Dictionary(grouping: items, by: \.entry.id).values.compactMap { $0.first?.entry }
         let days = Dictionary(grouping: words) { calendar.startOfDay(for: $0.created) }
         VStack(alignment: .leading, spacing: 18) {
-            Text("Từ mới trong 7 ngày qua").font(.title2.bold())
+            Text("Từ đã lưu trong 7 ngày qua").font(.title2.bold())
             Chart(dates, id: \.self) { day in
                 let count = days[day]?.count ?? 0
                 BarMark(x: .value("Ngày", day.formatted(.dateTime.day().month(.twoDigits))),
