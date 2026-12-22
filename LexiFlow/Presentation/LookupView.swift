@@ -1,68 +1,123 @@
 import SwiftUI
 
 struct LookupView: View {
+    let library: LibraryViewModel
     let selection: CapturedText
     let state: LookupViewModel.State
     let pronounce: () -> Void
     let close: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
+        VStack(alignment: .leading, spacing: 11) {
+            HStack(spacing: 10) {
                 Text(verbatim: selection.text).font(.title2.bold()).lineLimit(2)
-                Spacer()
-                Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill") }
+                Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint) }
                     .buttonStyle(.plain).accessibilityLabel("Nghe phát âm").help("Nghe phát âm")
-                Button(action: close) { Image(systemName: "xmark.circle.fill") }
-                    .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Đóng")
+                Spacer()
+                Button(action: close) { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                    .buttonStyle(.plain).accessibilityLabel("Đóng")
             }
-            if let sentence = selection.sentence {
-                Text(verbatim: sentence).font(.callout).foregroundStyle(.secondary).lineLimit(4)
-            } else {
-                Text("Không lấy được câu gốc · Tra nghĩa phổ biến").font(.caption).foregroundStyle(.secondary)
-            }
-            Divider()
             switch state {
-            case .loading:
-                HStack { ProgressView().controlSize(.small); Text("Đang tra trên máy…") }
+            case .loading: progress("Đang tra trên máy…")
             case .meaning(let meaning):
                 meaningText(meaning)
-                HStack(spacing: 6) {
-                    ProgressView().controlSize(.mini)
-                    Text("Đang tải ví dụ và cách dùng…").font(.caption).foregroundStyle(.secondary)
-                }
+                source
+                progress("Đang tải ví dụ và cách dùng…")
             case .empty: Text("Chưa có kết quả. Chọn lại từ để thử lại.")
             case .failed(let message): Text(verbatim: message).foregroundStyle(.secondary)
             case .ready(let entry):
+                meaningText(entry.meaningVI)
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 10) {
-                        meaningText(entry.meaningVI)
-                        Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic) · ≈ \(entry.cefrEstimate)")
-                            .font(.callout).foregroundStyle(.secondary)
-                        Text(verbatim: entry.definitionEN)
-                        line("Cụm từ", entry.collocations)
-                        line("Đồng nghĩa", entry.synonyms)
-                        Divider()
-                        Text("VÍ DỤ IELTS").font(.caption.bold()).foregroundStyle(.secondary)
-                        Text(verbatim: entry.example).italic()
-                        Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
-                        line("Chủ đề", entry.topics)
-                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
-                }.frame(height: 290)
+                    VStack(alignment: .leading, spacing: 12) {
+                        source
+                        ExplanationDetails(entry: entry)
+                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 6)
+                }.frame(height: 275)
+                Divider()
+                SaveButton(library: library, selection: selection, entry: entry)
             }
         }
         .padding(18).frame(width: 390, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(.primary.opacity(0.1)))
+    }
+
+    private var source: some View {
+        Text(verbatim: selection.sentence ?? "Không có câu gốc · Nghĩa phổ biến")
+            .font(.callout).foregroundStyle(.secondary).lineLimit(4)
+            .padding(.leading, 10).overlay(alignment: .leading) { Capsule().fill(.teal).frame(width: 3) }
+    }
+
+    private func progress(_ label: String) -> some View {
+        HStack { ProgressView().controlSize(.small); Text(label).foregroundStyle(.secondary) }
     }
 
     private func meaningText(_ meaning: String) -> some View {
-        Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(.teal)
+        Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(.teal).lineLimit(3)
+    }
+}
+
+private struct SaveButton: View {
+    let library: LibraryViewModel
+    let selection: CapturedText
+    let entry: Explanation
+    enum Status { case idle, saving, saved, failed }
+    @State private var status = Status.idle
+
+    var body: some View {
+        HStack {
+            Text(status == .failed ? "Lưu thất bại" : "Thư viện trên máy").font(.callout).foregroundStyle(.secondary)
+            Spacer()
+            Button {
+                status = .saving
+                Task {
+                    do {
+                        try await library.save(entry, selection: selection)
+                        status = .saved
+                    } catch { status = .failed }
+                }
+            } label: {
+                switch status {
+                case .idle: Label("Lưu từ", systemImage: "bookmark")
+                case .saving: Text("Đang lưu…")
+                case .saved: Label("Đã lưu", systemImage: "checkmark")
+                case .failed: Text("Thử lại")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(status == .saving || status == .saved)
+            .help("Lưu nghĩa, ví dụ, câu gốc và ứng dụng nguồn trên máy")
+        }
+    }
+}
+
+struct ExplanationDetails: View {
+    let entry: Explanation
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic)")
+                Spacer()
+                Text("≈ \(entry.cefrEstimate)").font(.caption.bold()).padding(.horizontal, 7)
+                    .padding(.vertical, 3).background(.teal.opacity(0.12), in: Capsule()).help("CEFR ước lượng")
+            }.foregroundStyle(.secondary)
+            Text(verbatim: entry.definitionEN)
+            Divider()
+            Text("Ví dụ IELTS").font(.headline)
+            Text(verbatim: entry.example).italic()
+            Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
+            Divider()
+            line("Cụm từ", entry.collocations)
+            line("Đồng nghĩa", entry.synonyms)
+            line("Chủ đề", entry.topics)
+        }
     }
 
-    private func line(_ label: String, _ values: [String]) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(verbatim: values.joined(separator: "  ·  "))
+    private func line(_ title: String, _ values: [String]) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).font(.callout).foregroundStyle(.secondary).frame(width: 76, alignment: .leading)
+            Text(verbatim: values.joined(separator: " · "))
         }
     }
 }

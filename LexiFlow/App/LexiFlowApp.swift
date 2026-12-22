@@ -14,6 +14,7 @@ import SwiftUI
     static func makeCoordinator() -> AppCoordinator {
         let lookup = LookupVocabulary(provider: Ollama(), cache: MemoryCache())
         return AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)),
-                              lookup: LookupViewModel(lookup: lookup))
+                              lookup: LookupViewModel(lookup: lookup),
+                              library: LibraryViewModel(repository: LocalVocabulary()))
     }
 }

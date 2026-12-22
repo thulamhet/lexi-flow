@@ -14,7 +14,10 @@ enum PanelPositioner {
     private let panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
                                 backing: .buffered, defer: true)
 
-    init() {
+    private let library: LibraryViewModel
+
+    init(library: LibraryViewModel) {
+        self.library = library
         panel.level = .floating
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.hidesOnDeactivate = false
@@ -25,7 +28,7 @@ enum PanelPositioner {
 
     func show(_ selection: CapturedText, at point: CGPoint, state: LookupViewModel.State, close: @escaping () -> Void) {
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(point) }) else { return }
-        let view = NSHostingView(rootView: LookupView(selection: selection, state: state, pronounce: { [pronunciation] in
+        let view = NSHostingView(rootView: LookupView(library: library, selection: selection, state: state, pronounce: { [pronunciation] in
             pronunciation.play(selection.text)
         }, close: close))
         let size = view.fittingSize

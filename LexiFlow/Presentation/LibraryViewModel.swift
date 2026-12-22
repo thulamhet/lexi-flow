@@ -1,0 +1,45 @@
+import SwiftUI
+
+@MainActor @Observable final class LibraryViewModel {
+    private let repository: any VocabularyRepository
+    private var revision = 0
+    private(set) var items = [VocabularySense]()
+    private(set) var loading = false
+    var failure: String?
+
+    init(repository: any VocabularyRepository) { self.repository = repository }
+
+    func save(_ value: Explanation, selection: CapturedText) async throws {
+        try await SaveVocabulary(repository: repository)(value, selection: selection)
+        if !items.isEmpty || loading { await refresh() }
+    }
+
+    func refresh() async {
+        revision += 1
+        let request = revision
+        loading = true
+        defer { if request == revision { loading = false } }
+        do {
+            let results = try await repository.all()
+            guard request == revision else { return }
+            items = results
+            failure = nil
+        } catch {
+            if request == revision { failure = "Không thể đọc thư viện." }
+        }
+    }
+
+    func toggle(_ entry: VocabularyEntry) async {
+        do {
+            try await repository.setFavorite(!entry.favorite, entryID: entry.id)
+            await refresh()
+        } catch { failure = "Không thể cập nhật mục yêu thích." }
+    }
+
+    func delete(_ sense: VocabularySense) async {
+        do {
+            try await repository.delete(senseID: sense.id)
+            await refresh()
+        } catch { failure = "Không thể xóa nghĩa này." }
+    }
+}

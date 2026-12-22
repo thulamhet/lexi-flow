@@ -21,11 +21,14 @@ import SwiftUI
         }
     }
     var applications: [String] { GlobalMouseMonitor.allowed }
-    private let panel = LookupPanelController()
+    private let panel: LookupPanelController
+    let library: LibraryViewModel
 
     let lookup: LookupViewModel
 
-    init(capture: CaptureSelectedText, lookup: LookupViewModel) {
+    init(capture: CaptureSelectedText, lookup: LookupViewModel, library: LibraryViewModel) {
+        self.library = library
+        panel = LookupPanelController(library: library)
         self.lookup = lookup
         self.capture = capture
         diagnose("Accessibility granted: \(trusted)")
