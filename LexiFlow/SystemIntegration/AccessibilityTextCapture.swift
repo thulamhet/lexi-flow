@@ -45,7 +45,11 @@ struct AccessibilityTextCapture: TextCaptureService {
               var node = hit else { return .blocked }
 
         if attribute(node, kAXRoleAttribute) as? String == "AXScrollArea" {
-            return .warmingUp
+            guard attribute(focused, kAXRoleAttribute) as? String == "AXWebArea",
+                  let parent = element(focused, kAXParentAttribute), CFEqual(parent, node),
+                  let text = attribute(focused, kAXSelectedTextAttribute) as? String,
+                  !text.isEmpty else { return .warmingUp }
+            return .found(text, sentence(focused, text))
         }
         var candidates = [AXUIElement]()
         // Study4 nests passage text 14 levels deep. Keep both depth and time bounded.
@@ -58,6 +62,12 @@ struct AccessibilityTextCapture: TextCaptureService {
         }
         guard candidates.contains(where: { CFEqual($0, focused) }) ||
                 attribute(node, kAXRoleAttribute) as? String == "AXWebArea" else { return .blocked }
+        if target.isDrag, CFEqual(node, focused),
+           attribute(focused, kAXRoleAttribute) as? String == "AXWebArea",
+           let text = attribute(focused, kAXSelectedTextAttribute) as? String, !text.isEmpty {
+            let context = sentence(focused, text) ?? candidates.first.flatMap { sentence($0, text) }
+            return .found(text, context)
+        }
         for item in candidates {
             guard ContinuousClock.now < deadline else { return .blocked }
             if let text = attribute(item, kAXSelectedTextAttribute) as? String, !text.isEmpty {
