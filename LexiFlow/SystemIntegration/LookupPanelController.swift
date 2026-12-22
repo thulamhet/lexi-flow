@@ -14,6 +14,7 @@ enum PanelPositioner {
     private let panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
                                 backing: .buffered, defer: true)
 
+    var openSense: (UUID) -> Void = { _ in }
     private let library: LibraryViewModel
 
     init(library: LibraryViewModel) {
@@ -30,7 +31,7 @@ enum PanelPositioner {
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(point) }) else { return }
         let view = NSHostingView(rootView: LookupView(library: library, selection: selection, state: state, pronounce: { [pronunciation] in
             pronunciation.play(selection.text)
-        }, close: close))
+        }, close: close, openSense: openSense))
         let size = view.fittingSize
         let origin = PanelPositioner.origin(at: point, size: size, frame: screen.visibleFrame.insetBy(dx: 6, dy: 6))
         panel.contentView = view

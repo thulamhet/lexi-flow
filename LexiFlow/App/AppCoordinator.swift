@@ -31,6 +31,7 @@ import SwiftUI
         panel = LookupPanelController(library: library)
         self.lookup = lookup
         self.capture = capture
+        panel.openSense = { [weak self] id in self?.openLibrary(sense: id) }
         diagnose("Accessibility granted: \(trusted)")
         if NSClassFromString("XCTestCase") == nil { updateMonitor() }
     }

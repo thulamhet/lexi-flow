@@ -3,6 +3,12 @@ import SwiftUI
 @MainActor @Observable final class LibraryViewModel {
     private let repository: any VocabularyRepository & ReviewRepository
     private var revision = 0
+    private(set) var savedRevision = 0
+
+    func saved(lemmas: [String]) async throws -> [SavedMeaning] {
+        try await repository.saved(lemmas: lemmas)
+    }
+
     private(set) var items = [VocabularySense]()
     private(set) var loading = false
     var failure: String?
@@ -11,12 +17,12 @@ import SwiftUI
 
     func save(_ value: Explanation, selection: CapturedText) async throws {
         try await SaveVocabulary(repository: repository)(value, selection: selection)
-        if revision > 0 { await refresh() }
+        if revision > 0 { await refresh() } else { savedRevision += 1 }
     }
 
     func saveDictionary(_ entry: DictionaryEntry, meaning: String, selection: CapturedText) async throws {
         try await SaveVocabulary(repository: repository).saveDictionary(entry, meaning: meaning, selection: selection)
-        if revision > 0 { await refresh() }
+        if revision > 0 { await refresh() } else { savedRevision += 1 }
     }
 
     func refresh() async {
@@ -28,6 +34,7 @@ import SwiftUI
             let results = try await repository.all()
             guard request == revision else { return }
             items = results
+            savedRevision += 1
             failure = nil
         } catch {
             if request == revision { failure = "Không thể đọc thư viện." }
@@ -48,6 +55,7 @@ import SwiftUI
                 await refresh()
             } else if let index = items.firstIndex(where: { $0.id == card.id }) {
                 items[index].review = next
+                savedRevision += 1
             }
         } catch {
             await refresh()

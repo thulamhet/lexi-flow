@@ -6,6 +6,26 @@ struct LookupView: View {
     let state: LookupViewModel.State
     let pronounce: () -> Void
     let close: () -> Void
+    let openSense: (UUID) -> Void
+    @State private var saved: [SavedMeaning] = []
+
+    private struct Request: Equatable {
+        let lemmas: [String]
+        let revision: Int
+    }
+
+    private var request: Request {
+        var lemmas = [selection.text]
+        switch state {
+        case .dictionary(let result):
+            lemmas += result.entries.map(\.lemma)
+            if let explanation = result.explanation { lemmas.append(explanation.lemma) }
+        case .ready(let value): lemmas.append(value.lemma)
+        case .credits: lemmas = []
+        default: break
+        }
+        return Request(lemmas: lemmas, revision: library.savedRevision)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -14,6 +34,10 @@ struct LookupView: View {
                 Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint) }
                     .buttonStyle(.plain).accessibilityLabel("Nghe phát âm").help("Nghe phát âm")
                 Spacer()
+                if !saved.isEmpty {
+                    Label("Đã lưu · \(saved.count)", systemImage: "bookmark.fill")
+                        .font(.caption.bold()).foregroundStyle(.teal).fixedSize()
+                }
                 Button(action: close) { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
                     .buttonStyle(.plain).accessibilityLabel("Đóng")
             }
@@ -23,22 +47,27 @@ struct LookupView: View {
             case .dictionary(let result):
                 dictionaryBody(result)
             case .loading:
+                savedRows
                 source
                 progress("Đang tra trên máy…")
             case .meaning(let meaning):
+                savedRows
                 meaningText(meaning)
                 source
                 progress("Đang tải ví dụ và cách dùng…")
             case .empty:
+                savedRows
                 source
                 Text("Chưa có kết quả. Chọn lại từ để thử lại.")
             case .failed(let message):
+                savedRows
                 source
                 Text(verbatim: message).foregroundStyle(.secondary)
             case .ready(let entry):
                 meaningText(entry.meaningVI)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
+                        savedRows
                         source
                         ExplanationDetails(entry: entry)
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 6)
@@ -47,9 +76,40 @@ struct LookupView: View {
                 SaveButton(library: library, selection: selection, entry: entry)
             }
         }
+        .task(id: request) {
+            let query = request
+            let results = try? await library.saved(lemmas: query.lemmas)
+            guard !Task.isCancelled, query == request else { return }
+            saved = results ?? []
+        }
         .padding(18).frame(width: 390, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(.primary.opacity(0.1)))
+    }
+
+    @ViewBuilder private var savedRows: some View {
+        if !saved.isEmpty {
+            VStack(spacing: 6) {
+                ForEach(saved) { item in
+                    Button { openSense(item.id) } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(item.lemma + " · " + item.meaning).font(.headline).lineLimit(2)
+                                if let state = item.review {
+                                    Text("\(state.count) lượt ôn · " + (state.due <= Date() ? "Đến hạn" :
+                                        "Ôn tiếp " + state.due.formatted(date: .abbreviated, time: .shortened)))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                } else {
+                                    Text("Chưa ôn").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.right").foregroundStyle(.teal)
+                        }.padding(9).background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 8))
+                    }.buttonStyle(.plain).help("Mở nghĩa này trong thư viện")
+                }
+            }
+        }
     }
 
     private func dictionaryBody(_ result: DictionaryResult) -> some View {
@@ -64,6 +124,7 @@ struct LookupView: View {
             }.font(.callout.bold())
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    savedRows
                     ForEach(result.entries.indices, id: \.self) { index in
                         let entry = result.entries[index]
                         Text(verbatim: [entry.lemma, entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
