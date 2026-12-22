@@ -17,7 +17,9 @@ import Foundation
         for sample in samples {
             let start = ContinuousClock.now
             do {
-                let result = try await provider.explain(.init(selectedText: sample.word, context: sample.sentence), model: model)
+                let result = try await provider.explain(.init(selectedText: sample.word, context: sample.sentence), model: model) { _ in
+                    print("Preview", sample.word, start.duration(to: .now))
+                }
                 valid += 1
                 let match = sample.expected.contains { result.meaningVI.localizedCaseInsensitiveContains($0) }
                 if match { matches += 1 }

@@ -6,3 +6,7 @@ AppContainer wires a main actor coordinator and SwiftUI panel to a Foundation ca
 AppContainer injects an Ollama provider and a bounded actor cache into LookupVocabulary. AppCoordinator owns the current capture task and checks the application and request ID after asynchronous work. LookupViewModel converts service failures to panel states. The panel owns the speech synthesizer. The cache key includes the entire request, provider, model and prompt revision.
 
 The AX worker requests a bounded range around the selection when supported. The fallback isolates a sentence from the hit static text element only when the selection is unambiguous. Clipboard capture supplies no context. No page URL, application identifier or clipboard snapshot goes to Ollama.
+
+## Progressive display
+
+A single local chat request streams newline-delimited JSON. The ordered schema places meaningVI first. OllamaStream decodes a complete field at a JSON boundary before notifying the UI. The coordinator checks focus and the request ID for previews and final updates. Only a complete validated explanation enters the memory cache. A provider that sends the meaning last still displays the final result. Partial streams and cancellation do not create cache hits.

@@ -22,8 +22,10 @@ The committed project builds directly. When adding files or changing project set
 Run the optional local evaluation from the repository root with a running Ollama instance.
 
 ```sh
-swiftc -swift-version 6 LexiFlow/Domain/Vocabulary.swift LexiFlow/Data/Ollama.swift Tools/Evaluate.swift -o /tmp/lexiflow-evaluate
+swiftc -swift-version 6 LexiFlow/Domain/Vocabulary.swift LexiFlow/Data/Ollama.swift LexiFlow/Data/OllamaStream.swift Tools/Evaluate.swift -o /tmp/lexiflow-evaluate
 /tmp/lexiflow-evaluate qwen3:4b
 ```
 
 Review results manually against Docs/EVALUATION.json. Keyword matches are a rough check and do not measure translation accuracy.
+
+The panel shows the Vietnamese meaning as soon as that field arrives. You can dismiss it before the rest finishes. Only completed results are cached. LexiFlow asks Ollama to keep the model loaded for 15 minutes after use to reduce reload delays. The first lookup after an idle period can take longer. The evaluation tool reports preview and completion times separately.
