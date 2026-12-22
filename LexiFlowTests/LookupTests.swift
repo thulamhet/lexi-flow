@@ -110,3 +110,19 @@ private func chunk(_ text: String, done: Bool = false) throws -> String {
     #expect(quoted["selectedText"] == input.selectedText)
     #expect(String(decoding: body, as: UTF8.self).contains(#""properties":{"meaningVI":"#))
 }
+
+@Test func cacheIsolatesProvidersWithSameModelName() async throws {
+    let cache = MemoryCache()
+    let provider = FakeProvider()
+    let input = LookupInput(selectedText: "bank", context: "The river bank")
+    let lookup = LookupVocabulary(provider: provider, cache: cache)
+    _ = try await lookup(input, model: "local")
+    let otherKey = LookupKey(provider: AppleVocabulary().id, model: "local", version: 1, input: input)
+    #expect(await cache.get(otherKey) == nil)
+}
+
+@Test func appleRefusesUnrecognizedModel() async {
+    await #expect(throws: LookupFailure.unavailable) {
+        try await AppleVocabulary().explain(.init(selectedText: "bank", context: nil), model: "unsupported", preview: { _ in })
+    }
+}
