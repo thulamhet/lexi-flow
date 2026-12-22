@@ -41,6 +41,11 @@ struct SaveVocabulary: Sendable {
         try await repository.save(explanation.validated(), selection: selection)
     }
 
+    func saveDictionary(_ entry: DictionaryEntry, meaning: String, selection: CapturedText) async throws {
+        guard entry.meanings.contains(meaning), !meaning.isEmpty else { throw LookupFailure.invalid }
+        try await repository.save(entry.card(meaning), selection: selection)
+    }
+
     static func key(_ value: String) -> String {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ").lowercased()
             .trimmingCharacters(in: CharacterSet(charactersIn: " .,!？!?"))

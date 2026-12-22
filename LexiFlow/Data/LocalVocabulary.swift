@@ -79,10 +79,14 @@ actor LocalVocabulary: VocabularyRepository {
         if existing == nil { db.insert(sense) }
         let senseID = sense.id
         let sources = try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { $0.senseID == senseID }))
+        if existing != nil, !explanation.example.isEmpty,
+           try JSONDecoder().decode(Explanation.self, from: sense.payload).example.isEmpty {
+            sense.payload = try JSONEncoder().encode(explanation)
+        }
         guard !sources.contains(where: {
             $0.application == selection.source && $0.sentence == selection.sentence &&
             SaveVocabulary.key($0.text) == SaveVocabulary.key(selection.text)
-        }) else { return }
+        }) else { try db.save(); return }
         db.insert(ContextRecord(selection, senseID: senseID))
         entry.updated = Date()
         sense.updated = entry.updated
