@@ -11,7 +11,7 @@ import SwiftUI
 
     func save(_ value: Explanation, selection: CapturedText) async throws {
         try await SaveVocabulary(repository: repository)(value, selection: selection)
-        if !items.isEmpty || loading { await refresh() }
+        if revision > 0 { await refresh() }
     }
 
     func refresh() async {

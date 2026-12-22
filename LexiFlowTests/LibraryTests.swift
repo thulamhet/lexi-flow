@@ -35,3 +35,19 @@ import Testing
     #expect(remaining.first?.entry.favorite == true)
     #expect(remaining.first?.contexts.first?.sentence == "A bank loan")
 }
+
+@MainActor @Test func firstSaveUpdatesAnOpenEmptyLibrary() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let model = LibraryViewModel(repository: LocalVocabulary(url: folder.appendingPathComponent("Test.store")))
+    await model.refresh()
+    #expect(model.items.isEmpty)
+    let value = Explanation(lemma: "charge", partOfSpeech: "verb", meaningVI: "thu phí", definitionEN: "Ask for payment",
+        phonetic: "/tʃɑːdʒ/", cefrEstimate: "B1", collocations: ["charge a fee"], synonyms: ["bill"],
+        topics: ["Finance"], example: "They charge a fee.", exampleTranslation: "Họ thu phí.")
+    try await model.save(value, selection: CapturedText(text: "charged", source: "test", method: .accessibility))
+    #expect(model.items.count == 1)
+    #expect(model.items.first?.matches("charged") == true)
+    #expect(model.items.first?.matches("finance") == true)
+}
