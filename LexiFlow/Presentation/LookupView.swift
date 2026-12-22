@@ -67,7 +67,7 @@ struct LookupView: View {
                         Text(verbatim: [entry.lemma, entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(.callout).foregroundStyle(.secondary)
                         ForEach(entry.meanings.indices, id: \.self) { i in
-                            meaningText(entry.meanings[i])
+                            DictionaryRow(library: library, selection: selection, entry: entry, meaning: entry.meanings[i])
                         }
                     }
                     source
@@ -101,6 +101,39 @@ struct LookupView: View {
 
     private func meaningText(_ meaning: String) -> some View {
         Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(.teal).lineLimit(3)
+    }
+}
+
+private struct DictionaryRow: View {
+    let library: LibraryViewModel
+    let selection: CapturedText
+    let entry: DictionaryEntry
+    let meaning: String
+    @State private var saving = false
+    @State private var saved = false
+    @State private var failed = false
+
+    var body: some View {
+        HStack {
+            Text(verbatim: meaning).font(.headline).foregroundStyle(.teal)
+            Spacer()
+            Button {
+                saving = true
+                Task {
+                    defer { saving = false }
+                    do {
+                        try await library.saveDictionary(entry, meaning: meaning, selection: selection)
+                        saved = true
+                        failed = false
+                    } catch { failed = true }
+                }
+            } label: {
+                Image(systemName: saved ? "checkmark" : failed ? "exclamationmark.arrow.triangle.2.circlepath" : "bookmark")
+            }
+            .disabled(saving || saved)
+            .help(saved ? "Đã lưu" : failed ? "Lưu thất bại, thử lại" : "Lưu nghĩa này ngay")
+            .accessibilityLabel(saved ? "Đã lưu" : "Lưu nghĩa " + meaning)
+        }
     }
 }
 
