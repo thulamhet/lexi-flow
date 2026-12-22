@@ -6,6 +6,7 @@ struct LookupInput: Codable, Hashable, Sendable {
     var nativeLanguage = "Vietnamese"
     var targetLanguage = "English"
     var objective = "IELTS Band 7"
+    var dictionaryHints: [String]? = nil
 }
 
 struct Explanation: Codable, Sendable {
@@ -54,4 +55,15 @@ struct DictionaryEntry: Sendable, Hashable {
 
 protocol DictionaryLookup: Sendable {
     func entries(for text: String) async throws -> [DictionaryEntry]
+}
+
+extension Explanation {
+    func grounded(in entries: [DictionaryEntry]) -> Explanation {
+        guard entries.count == 1, let entry = entries.first, entry.meanings.count == 1,
+              let meaning = entry.meanings.first else { return self }
+        return Explanation(lemma: entry.lemma, partOfSpeech: entry.part, meaningVI: meaning,
+                           definitionEN: definitionEN, phonetic: entry.ipa.isEmpty ? phonetic : entry.ipa,
+                           cefrEstimate: cefrEstimate, collocations: collocations, synonyms: synonyms,
+                           topics: topics, example: example, exampleTranslation: exampleTranslation)
+    }
 }

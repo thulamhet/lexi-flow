@@ -88,6 +88,7 @@ extension Ollama: VocabularyProvider {
         Viết 2 collocations, 2 synonyms, 1 chủ đề IELTS và 1 ví dụ ngắn đúng nghĩa đã chọn.
         example MUST be a new English sentence, never Vietnamese. exampleTranslation MUST be its Vietnamese translation.
         Chỉ trả JSON. Viết meaningVI đầu tiên. Dịch đúng vai trò của chủ thể trong câu.
+        Khi có dictionaryHints, dùng nghĩa phù hợp nhất trong danh sách cho meaningVI và bản dịch ví dụ. Nếu không nghĩa nào phù hợp, dịch theo câu.
         Start with {"meaningVI": then lemma and the remaining fields.
         """
         let encoder = JSONEncoder()
