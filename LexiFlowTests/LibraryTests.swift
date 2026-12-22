@@ -51,3 +51,21 @@ import Testing
     #expect(model.items.first?.matches("charged") == true)
     #expect(model.items.first?.matches("finance") == true)
 }
+
+@Test func savedFormsIncludeEverySenseAndIndependentProgress() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let repo = LocalVocabulary(url: folder.appendingPathComponent("Library.store"))
+    let word = DictionaryEntry(lemma: "mitigate", part: "verb", ipa: "", meanings: ["giảm nhẹ", "giảm thiểu"], definitions: [])
+    for gloss in word.meanings {
+        try await repo.save(word.card(gloss), selection: CapturedText(text: word.lemma, source: "test", method: .accessibility))
+    }
+    let forms = try await SQLiteDictionary().entries(for: "mitigated").map(\.lemma)
+    let first = try #require(try await repo.saved(lemmas: ["MITIGATE"]).first)
+    let state = try await repo.submit(senseID: first.id, expectedCount: 0, rating: .good, at: Date())
+    let matches = try await repo.saved(lemmas: forms + ["mitigated"])
+    #expect(Set(matches.map(\.meaning)) == Set(word.meanings))
+    #expect(matches.compactMap(\.review) == [state])
+    #expect(try await repo.saved(lemmas: ["mit"]).isEmpty)
+}

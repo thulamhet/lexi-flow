@@ -124,6 +124,25 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         try db.save()
     }
 
+    func saved(lemmas: [String]) throws -> [SavedMeaning] {
+        let keys = Array(Set(lemmas.map(SaveVocabulary.key))).filter { !$0.isEmpty }
+        guard !keys.isEmpty else { return [] }
+        let db = try context()
+        let entries = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { keys.contains($0.key) }))
+        guard !entries.isEmpty else { return [] }
+        let ids = entries.map(\.id)
+        let rows = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { ids.contains($0.entryID) },
+            sortBy: [SortDescriptor(\.updated, order: .reverse)]))
+        let senseIDs = rows.map(\.id)
+        let states = try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { senseIDs.contains($0.senseID) }))
+        let progress = Dictionary(grouping: states, by: \.senseID)
+        return try rows.map { row in
+            let value = try JSONDecoder().decode(Explanation.self, from: row.payload)
+            return SavedMeaning(id: row.id, lemma: value.lemma, meaning: value.meaningVI,
+                                review: try progress[row.id]?.first?.decode())
+        }
+    }
+
     func all() throws -> [VocabularySense] {
         let db = try context()
         let progress = Dictionary(grouping: try db.fetch(FetchDescriptor<ProgressRecord>()), by: \.senseID)
