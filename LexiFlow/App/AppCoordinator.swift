@@ -77,6 +77,24 @@ import SwiftUI
 
     private func display(_ item: CapturedText, target: Target, id: UUID) async {
         let close = { [weak self] in self?.receive(nil) }
+        let entries = try? await lookup.dictionary.entries(for: item.text)
+        guard current(id, target) else { return }
+        if let entries, !entries.isEmpty {
+            let result = DictionaryResult(entries: entries, offline: lookup.offlineOnly)
+            panel.show(item, at: target.point, state: .dictionary(result)) { close() }
+            guard !lookup.offlineOnly else { return }
+            let state = await lookup.resolve(item, entries: entries) { [weak self] meaning in
+                await self?.previewDictionary(meaning, result: result, id: id, target: target)
+            }
+            if current(id, target) { result.accept(state) }
+            else if active == id { panel.hide() }
+            return
+        }
+        if lookup.offlineOnly {
+            let message = entries == nil ? "Không mở được từ điển." : "Không tìm thấy trong Thích Học. Có thể bật AI trong menu LexiFlow."
+            panel.show(item, at: target.point, state: .failed(message)) { close() }
+            return
+        }
         panel.show(item, at: target.point, state: .loading) { close() }
         let result = await lookup.resolve(item) { [weak self] meaning in
             await self?.showPreview(meaning, item: item, target: target, id: id)
@@ -86,6 +104,11 @@ import SwiftUI
             return
         }
         panel.show(item, at: target.point, state: result) { close() }
+    }
+
+    private func previewDictionary(_ meaning: String, result: DictionaryResult, id: UUID, target: Target) {
+        guard current(id, target), result.entries.count > 1 || result.entries.first?.meanings.count != 1 else { return }
+        result.preview = meaning
     }
 
     private func showPreview(_ meaning: String, item: CapturedText, target: Target, id: UUID) {

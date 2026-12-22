@@ -16,7 +16,7 @@ import SwiftUI
         let lookup = LookupVocabulary(provider: Ollama(), cache: cache)
         let apple = LookupVocabulary(provider: AppleVocabulary(), cache: cache)
         return AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)),
-                              lookup: LookupViewModel(lookup: lookup, apple: apple, appleName: AppleVocabulary.name,
+                              lookup: LookupViewModel(dictionary: SQLiteDictionary(), lookup: lookup, apple: apple, appleName: AppleVocabulary.name,
                                                       availability: { AppleVocabulary.availability }),
                               library: LibraryViewModel(repository: LocalVocabulary()))
     }

@@ -18,6 +18,8 @@ struct LookupView: View {
                     .buttonStyle(.plain).accessibilityLabel("Đóng")
             }
             switch state {
+            case .dictionary(let result):
+                dictionaryBody(result)
             case .loading:
                 source
                 progress("Đang tra trên máy…")
@@ -46,6 +48,45 @@ struct LookupView: View {
         .padding(18).frame(width: 390, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(.primary.opacity(0.1)))
+    }
+
+    private func dictionaryBody(_ result: DictionaryResult) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label("Thích Học", systemImage: "book.closed").foregroundStyle(.secondary)
+                Spacer()
+                if let value = result.explanation?.meaningVI ?? result.preview,
+                   result.entries.count > 1 || result.entries.first?.meanings.count != 1 {
+                    Text("AI · " + value).foregroundStyle(.teal).lineLimit(2).help(value)
+                }
+            }.font(.callout.bold())
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(result.entries.indices, id: \.self) { index in
+                        let entry = result.entries[index]
+                        Text(verbatim: [entry.lemma, entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.callout).foregroundStyle(.secondary)
+                        ForEach(entry.meanings.indices, id: \.self) { i in
+                            meaningText(entry.meanings[i])
+                        }
+                    }
+                    source
+                    if let value = result.explanation {
+                        Divider()
+                        Label("Giải thích AI", systemImage: "sparkles").font(.headline)
+                        ExplanationDetails(entry: value)
+                    } else if let message = result.failure {
+                        Text(message).font(.caption).foregroundStyle(.secondary)
+                    } else if !result.offline {
+                        progress("Đang tải ví dụ và cách dùng…")
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
+            }.frame(height: result.offline ? 190 : 290)
+            if let value = result.explanation {
+                Divider()
+                SaveButton(library: library, selection: selection, entry: value)
+            }
+        }
     }
 
     private var source: some View {
@@ -102,6 +143,11 @@ struct ExplanationDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if entry.example.isEmpty {
+                Label("Thích Học", systemImage: "book.closed").foregroundStyle(.secondary)
+                Text(verbatim: [entry.partOfSpeech, entry.phonetic].filter { !$0.isEmpty }.joined(separator: " · "))
+                if !entry.definitionEN.isEmpty { Text(verbatim: entry.definitionEN) }
+            } else {
             HStack {
                 Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic)")
                 Spacer()
@@ -117,6 +163,7 @@ struct ExplanationDetails: View {
             line("Cụm từ", entry.collocations)
             line("Đồng nghĩa", entry.synonyms)
             line("Chủ đề", entry.topics)
+            }
         }
     }
 

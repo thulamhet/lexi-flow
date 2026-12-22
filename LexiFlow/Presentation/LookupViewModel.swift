@@ -2,7 +2,12 @@ import SwiftUI
 
 @MainActor @Observable final class LookupViewModel {
     enum State {
+        case dictionary(DictionaryResult)
         case loading, meaning(String), ready(Explanation), empty, failed(String)
+    }
+    let dictionary: any DictionaryLookup
+    var offlineOnly = UserDefaults.standard.bool(forKey: "dictionaryOnly") {
+        didSet { UserDefaults.standard.set(offlineOnly, forKey: "dictionaryOnly") }
     }
     private let lookup: LookupVocabulary
     private let apple: LookupVocabulary
@@ -17,9 +22,10 @@ import SwiftUI
     }
     var available = [String]()
     var status = "Check Ollama"
-    init(lookup: LookupVocabulary, apple: LookupVocabulary, appleName: String, availability: @escaping () -> String?) {
+    init(dictionary: any DictionaryLookup, lookup: LookupVocabulary, apple: LookupVocabulary, appleName: String, availability: @escaping () -> String?) {
         self.appleName = appleName
         self.availability = availability
+        self.dictionary = dictionary
         self.lookup = lookup
         self.apple = apple
         appleStatus = availability()
@@ -37,9 +43,12 @@ import SwiftUI
         }
     }
 
-    func resolve(_ item: CapturedText, preview: MeaningPreview) async -> State {
+    func resolve(_ item: CapturedText, entries: [DictionaryEntry] = [], preview: MeaningPreview) async -> State {
         do {
-            let input = LookupInput(selectedText: item.text, context: item.sentence)
+            var input = LookupInput(selectedText: item.text, context: item.sentence)
+            if !entries.isEmpty {
+                input.dictionaryHints = entries.prefix(6).map { String($0.hint.prefix(220)) }
+            }
             if useApple {
                 if let reason = availability() { return .failed(reason) }
                 return .ready(try await apple(input, model: appleName, preview: preview))
@@ -52,6 +61,27 @@ import SwiftUI
         catch {
             return .failed(useApple ? "Apple Intelligence chưa trả được kết quả. Thử lại hoặc chọn Ollama trong menu AI."
                            : "Không kết nối được với model. Kiểm tra Ollama trong menu LexiFlow.")
+        }
+    }
+}
+
+@MainActor @Observable final class DictionaryResult {
+    let entries: [DictionaryEntry]
+    let offline: Bool
+    var explanation: Explanation?
+    var failure: String?
+    var preview: String?
+
+    init(entries: [DictionaryEntry], offline: Bool) {
+        self.entries = entries
+        self.offline = offline
+    }
+
+    func accept(_ state: LookupViewModel.State) {
+        switch state {
+        case .ready(let value): explanation = value.grounded(in: entries)
+        case .failed(let message): failure = message
+        default: failure = "Chưa có giải thích bổ sung."
         }
     }
 }
