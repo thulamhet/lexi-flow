@@ -1,12 +1,21 @@
 import SwiftUI
 
 @main struct LexiFlowApp: App {
-    @State private var coordinator = AppContainer.makeCoordinator()
+    @NSApplicationDelegateAdaptor(LexiFlowDelegate.self) private var delegate
 
     var body: some Scene {
         MenuBarExtra("LexiFlow", systemImage: "book.closed") {
-            MenuBarView(model: coordinator)
+            MenuBarView(model: delegate.coordinator)
         }
+    }
+}
+
+@MainActor final class LexiFlowDelegate: NSObject, NSApplicationDelegate {
+    let coordinator = AppContainer.makeCoordinator()
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        coordinator.openLibrary(.overview)
+        return false
     }
 }
 
