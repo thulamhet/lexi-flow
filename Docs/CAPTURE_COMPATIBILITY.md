@@ -15,3 +15,7 @@ All manual cases pending. No Google Chrome installation found locally. 360Chrome
 
 ## Follow-up on Edge
 Study4 exposed 14 levels of AX nodes. A direct AX capture check matched the selected 12 characters after increasing bounded traversal depth. Phase 1 tested double-click through rendered explanation on local HTML in Edge with bank in a loan and a river sentence. Study4 end-to-end translation, Safari and Chrome still need verification.
+
+## 2026-12-22 · Edge sentence recovery
+
+Edge reported zero characters on the web area even though AXSelectedTextRange and AXStringForRange worked. LexiFlow now prefers the focused web selection and searches for a supported range within 500 UTF-16 units on either side, checking that the selected text matches. Local HTML verification recovered “Please take into account the cost.” across inline formatting and “We sat on the bank of the river.” for the second, highlighted occurrence of bank. These checks did not use a live Study4 exercise. Clipboard-only selection still lacks context.
