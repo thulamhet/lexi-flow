@@ -7,9 +7,15 @@ import Testing
     #expect(try Ollama.localModels(Data(tags.utf8)) == ["local"])
 }
 
+private func decode(_ text: String) throws -> Explanation {
+    var stream = OllamaStream()
+    _ = try stream.append(chunk(text, done: true))
+    return try stream.finish()
+}
+
 @Test func rejectMalformedAndEmpty() {
-    #expect(throws: LookupFailure.invalid) { try Ollama.decode(Data("{}".utf8)) }
-    #expect(throws: LookupFailure.empty) { try Ollama.decode(Data(#"{"message":{"content":""}}"#.utf8)) }
+    #expect(throws: LookupFailure.invalid) { try decode("{}") }
+    #expect(throws: LookupFailure.empty) { try decode("") }
 }
 
 private actor FakeProvider: VocabularyProvider {
@@ -17,7 +23,7 @@ private actor FakeProvider: VocabularyProvider {
     let promptVersion = 1
     var calls = 0
     func models() async throws -> [String] { ["a","b"] }
-    func explain(_ input: LookupInput, model: String) async throws -> Explanation {
+    func explain(_ input: LookupInput, model: String, preview: MeaningPreview = { _ in }) async throws -> Explanation {
         calls += 1
         return Explanation(lemma:"bank", partOfSpeech:"noun", meaningVI:"bờ", definitionEN:"edge of a river",
                            phonetic:"/bæŋk/", cefrEstimate:"B1", collocations:["river bank"], synonyms:["shore"],
@@ -37,19 +43,16 @@ private actor FakeProvider: VocabularyProvider {
 @Test func decodeStructuredExplanationAndRejectBadFields() async throws {
     let entry = try await FakeProvider().explain(.init(selectedText: "bank", context: nil), model: "a")
     let encoded = try JSONEncoder().encode(entry)
-    func reply(_ content: String) throws -> Data {
-        try JSONSerialization.data(withJSONObject: ["message": ["content": content]])
-    }
     let json = String(decoding: encoded, as: UTF8.self)
-    #expect(try Ollama.decode(reply(json)).meaningVI == "bờ")
+    #expect(try decode(json).meaningVI == "bờ")
     #expect(throws: LookupFailure.invalid) {
-        try Ollama.decode(reply(json.replacingOccurrences(of: entry.example, with: entry.exampleTranslation)))
+        try decode(json.replacingOccurrences(of: entry.example, with: entry.exampleTranslation))
     }
     #expect(throws: LookupFailure.invalid) {
-        try Ollama.decode(reply(json.replacingOccurrences(of: "B1", with: "C3")))
+        try decode(json.replacingOccurrences(of: "B1", with: "C3"))
     }
     #expect(throws: LookupFailure.invalid) {
-        try Ollama.decode(reply(json.replacingOccurrences(of: "shore", with: "  ")))
+        try decode(json.replacingOccurrences(of: "shore", with: "  "))
     }
 }
 
@@ -58,7 +61,7 @@ private actor SuspendedProvider: VocabularyProvider {
     let promptVersion = 1
     var started = false
     func models() async throws -> [String] { ["a"] }
-    func explain(_ input: LookupInput, model: String) async throws -> Explanation {
+    func explain(_ input: LookupInput, model: String, preview: MeaningPreview = { _ in }) async throws -> Explanation {
         started = true
         // Simulate a provider that returns data even after cancellation.
         try? await Task.sleep(for: .seconds(2))

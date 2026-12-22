@@ -16,11 +16,11 @@ struct LookupVocabulary: Sendable {
     let provider: any VocabularyProvider
     let cache: any VocabularyCache
 
-    func callAsFunction(_ input: LookupInput, model: String) async throws -> Explanation {
+    func callAsFunction(_ input: LookupInput, model: String, preview: MeaningPreview = { _ in }) async throws -> Explanation {
         try Task.checkCancellation()
         let key = LookupKey(provider: provider.id, model: model, version: provider.promptVersion, input: input)
         if let value = await cache.get(key) { return value }
-        let value = try await provider.explain(input, model: model).validated()
+        let value = try await provider.explain(input, model: model, preview: preview).validated()
         try Task.checkCancellation()
         await cache.put(value, for: key)
         return value

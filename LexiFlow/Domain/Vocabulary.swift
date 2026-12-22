@@ -27,9 +27,11 @@ struct Explanation: Codable, Sendable {
 
 enum LookupFailure: Error { case invalid, unavailable, missingModel, timeout, empty }
 
+typealias MeaningPreview = @Sendable (String) async -> Void
+
 protocol VocabularyProvider: Sendable {
     var id: String { get }
     var promptVersion: Int { get }
     func models() async throws -> [String]
-    func explain(_ input: LookupInput, model: String) async throws -> Explanation
+    func explain(_ input: LookupInput, model: String, preview: MeaningPreview) async throws -> Explanation
 }
