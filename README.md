@@ -6,6 +6,14 @@ Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese
 
 Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. If the menu icon is hidden, open the running app again from Finder to show the overview. Click a recent meaning or an IELTS topic to browse the library. **Luyện tập** checks typed English against the saved lemma. Each practice session samples up to ten saved meanings and leaves the review schedule unchanged.
 
+## Daily goal and streak
+
+Open **Cài đặt → Mục tiêu hằng ngày** or click the progress ring on **Tổng quan**. This Mac starts with a goal of 10 new words per day, adjustable from 1 to 100. The first FSRS rating for a word counts once across its meanings. Saving a word, revealing an answer or doing typing practice does not add progress. You can continue past the goal.
+
+Any FSRS rating keeps your streak going, including Quên and reviews of older words. Yesterday's streak remains active until the end of today. Missing a whole local day resets it. **Thống kê** shows the current and longest streaks. Hover over a day in the 20-week calendar to see ratings and new words. The seven-day bar chart counts words saved.
+
+Activity is calculated from review history still in the library. Deleting a meaning also deletes its ratings and may change past totals or streaks. Dates follow the Mac's current time zone.
+
 ## Spaced repetition
 
 Xcode resolves [swift-fsrs 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/v6.0.0) through Swift Package Manager. First builds need network access unless the package is cached. Reviews run offline. The app bundles the [MIT license](LexiFlow/Resources/SwiftFSRSLicense.txt).
