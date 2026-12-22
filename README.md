@@ -29,3 +29,7 @@ swiftc -swift-version 6 LexiFlow/Domain/Vocabulary.swift LexiFlow/Data/Ollama.sw
 Review results manually against Docs/EVALUATION.json. Keyword matches are a rough check and do not measure translation accuracy.
 
 The panel shows the Vietnamese meaning as soon as that field arrives. You can dismiss it before the rest finishes. Only completed results are cached. LexiFlow asks Ollama to keep the model loaded for 15 minutes after use to reduce reload delays. The first lookup after an idle period can take longer. The evaluation tool reports preview and completion times separately.
+
+## Look up a phrase
+
+Select a phrase by dragging, then hold Option (⌥) as you release the mouse. Ordinary highlighting stays silent. The menu toggle “Double-click & ⌥ Drag” controls both gestures. Phrase lookup only uses Accessibility and never simulates Copy. A selection spanning formatted text may lack a source sentence.

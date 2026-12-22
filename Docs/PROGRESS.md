@@ -14,3 +14,7 @@ Prompt revision 3 returned 10 validated replies on the 10 synthetic samples. Eig
 Qwen3 4B on M1 16 GB, model resident, prompt 6. All ten synthetic samples produced an early meaning in 0.81–1.07 s (median 0.93 s). Complete responses took 8.87–12.38 s. All passed structural validation. Eight matched reference substrings. Review heavy traffic and bear in mind. This is a small local benchmark, excluding cold loads.
 
 The TextEdit panel showed ngân hàng for “The bank approved her loan.” about 0.99 and 1.11 s after the second mouse-up in two runs. The Edge fixture exposed only AXScrollArea in this run, so browser display timing remains unverified. Debug tests 13/13, Release build passed.
+
+## 2026-12-22 · Phrase lookup
+
+Option on drag release requests the selection. The focused web area can supply the complete phrase across inline nodes or when its direct parent is the hit scroll area. Tested on Edge local HTML. “take into account” displayed “xem xét” with sentence context in plain text and without context across italic text. Double-click on bank showed ngân hàng in 1.18 s and details in 9.70 s. 14 tests passed and Release built. Study4 and the scroll-only fallback remain unverified end to end.
