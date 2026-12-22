@@ -23,6 +23,7 @@ extension ReviewRating {
 struct DailyReviewView: View {
     let model: LibraryViewModel
     let queue: GetDueReviews
+    @AppStorage("reviewWithContext") private var useContext = true
     @State private var active: UUID?
     @State private var failure: String?
 
@@ -34,10 +35,14 @@ struct DailyReviewView: View {
                 Label("\(queue.due.count) đến hạn", systemImage: "clock")
                 Label("\(queue.fresh.count) mới", systemImage: "sparkles")
                 Spacer()
-                Text("FSRS-6  ·  90%").foregroundStyle(.secondary)
+                Picker("Cách ôn", selection: $useContext) {
+                    Text("Thẻ từ").tag(false)
+                    Text("Điền từ").tag(true)
+                }.labelsHidden().pickerStyle(.segmented).fixedSize()
+                    .disabled(model.reviewing)
             }
             if let card = current {
-                ReviewCard(card: card, scheduler: model.scheduler, onRate: { rating in
+                ReviewCard(card: card, useContext: useContext, scheduler: model.scheduler, onRate: { rating in
                     Task {
                         do {
                             try await model.rate(card, rating)
@@ -46,7 +51,7 @@ struct DailyReviewView: View {
                             failure = "Chưa ghi được đánh giá. Hãy kiểm tra thẻ hiện tại và thử lại."
                         }
                     }
-                }).id(card.id).disabled(model.reviewing)
+                }).id(useContext).id(card.id).disabled(model.reviewing)
                     .onAppear { active = card.id }
             } else if let next = queue.next {
                 ContentUnavailableView("Đã ôn hết thẻ đến hạn", systemImage: "checkmark.circle",
@@ -63,19 +68,29 @@ struct DailyReviewView: View {
 
 private struct ReviewCard: View {
     let card: VocabularySense
+    let useContext: Bool
     let scheduler: any ReviewScheduler
     let onRate: (ReviewRating) -> Void
     @State private var revealed = false
 
     var body: some View {
         let now = Date()
+        let exercise = useContext ? ClozeExercise(contexts: card.contexts) : nil
         VStack(spacing: 18) {
             Text(card.review == nil ? "THẺ MỚI" : "ĐẾN HẠN").font(.caption.bold()).tracking(1.4).foregroundStyle(.teal)
-            Text(verbatim: card.entry.lemma).font(.system(size: 32, weight: .bold, design: .rounded))
-            if let sentence = card.contexts.first?.sentence {
-                Text(verbatim: sentence).font(.title3).foregroundStyle(.secondary)
-            } else if !card.explanation.example.isEmpty {
-                Text(verbatim: card.explanation.example).font(.title3).foregroundStyle(.secondary)
+            if let exercise {
+                ClozePrompt(exercise: exercise, revealed: $revealed)
+            } else {
+                if useContext {
+                    Label("Chưa có câu gốc phù hợp. Ôn bằng thẻ từ.", systemImage: "info.circle")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                Text(verbatim: card.entry.lemma).font(.system(size: 32, weight: .bold, design: .rounded))
+                if let sentence = card.contexts.first?.sentence {
+                    Text(verbatim: sentence).font(.title3).foregroundStyle(.secondary)
+                } else if !card.explanation.example.isEmpty {
+                    Text(verbatim: card.explanation.example).font(.title3).foregroundStyle(.secondary)
+                }
             }
             if revealed {
                 Divider()
@@ -99,9 +114,9 @@ private struct ReviewCard: View {
                         .keyboardShortcut(KeyEquivalent(Character(String(rating.rawValue))), modifiers: [])
                 }
             }
-            Text("Chọn mức độ ghi nhớ bằng phím 1–4. Thời gian bên dưới là khoảng ôn tiếp theo.")
+            Text("Chọn mức độ ghi nhớ bằng phím 1–4 để lưu lịch ôn FSRS.")
                 .foregroundStyle(.secondary)
-        } else {
+        } else if exercise == nil {
             Button("Xem nghĩa") { revealed = true }.keyboardShortcut(.defaultAction)
                 .buttonStyle(.borderedProminent).controlSize(.large)
         }
@@ -111,5 +126,48 @@ private struct ReviewCard: View {
         if seconds >= 86400 { return "\(Int(seconds / 86400)) ngày" }
         let extra = Int(seconds) % 60
         return "\(Int(seconds / 60)) phút" + (extra == 0 ? "" : " \(extra) giây")
+    }
+}
+
+private struct ClozePrompt: View {
+    let exercise: ClozeExercise
+    @Binding var revealed: Bool
+    @State private var response = ""
+    @FocusState private var focused: Bool
+
+    private var empty: Bool {
+        response.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        if revealed {
+            if empty {
+                Text("Đáp án").foregroundStyle(.secondary)
+            } else if exercise.matches(response) {
+                Label("Chính xác", systemImage: "checkmark.circle.fill").foregroundStyle(.teal)
+            } else {
+                Label("Bạn nhập “\(response)”. Câu gốc dùng", systemImage: "arrow.counterclockwise.circle")
+                    .foregroundStyle(.secondary)
+            }
+            Text(verbatim: exercise.answer).font(.title.bold())
+            Text(verbatim: exercise.sentence).font(.title3).lineSpacing(4)
+        } else {
+            Text(verbatim: exercise.prompt).font(.title2).lineSpacing(5)
+            TextField("Điền từ hoặc cụm từ trong câu gốc", text: $response)
+                .textFieldStyle(.roundedBorder).controlSize(.large)
+                .frame(maxWidth: 380).focused($focused)
+                .autocorrectionDisabled()
+                .onSubmit { if !empty { revealed = true } }
+                .onAppear { focused = true }
+            HStack(spacing: 16) {
+                Button("Xem đáp án") {
+                    response = ""
+                    revealed = true
+                }.buttonStyle(.link)
+                Button("Kiểm tra") { revealed = true }
+                    .buttonStyle(.borderedProminent).controlSize(.large)
+                    .keyboardShortcut(.defaultAction).disabled(empty)
+            }
+        }
     }
 }
