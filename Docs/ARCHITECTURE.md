@@ -30,3 +30,5 @@ GetDueReviews orders due senses by deadline and separates unseen senses. Workspa
 The scheduler accepts explicit dates. ReviewRecord stores fractional scheduled days to retain minute steps. ReviewScheduler.reconcile can rebuild states by sorting immutable events by timestamp and UUID and ignoring repeated event IDs. Future sync must union events and recompute snapshots after imports. No CloudKit importer runs today.
 
 SwiftFSRSScheduler is the only adapter that imports FSRS. The repository exposes its scheduler through the domain contract so previews and writes use the same configuration. Card conversion is transient. Stored ReviewState and ReviewEvent values retain their original formats. Existing due dates remain untouched until a rating is submitted.
+
+ClozeExercise searches saved contexts in repository order for a sentence containing the selected surface form as a whole word or phrase. It masks every matching occurrence and skips prompts with no remaining letters. DailyReviewView uses the same sense queue and rating action in both modes. Typed responses stay in view state and are discarded when the card or mode changes.

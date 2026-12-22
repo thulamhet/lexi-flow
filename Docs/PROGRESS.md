@@ -49,3 +49,7 @@ Added local scheduling, per-sense history, due and new queues, four ratings, int
 ## 2026-12-22 · swift-fsrs migration
 
 Replaced the custom memory formulas with swift-fsrs 6.0.0. A temporary comparison walked every rating path through six on-time reviews starting one second before UTC midnight. All 5,460 transitions matched the old due dates, phases and counts. Maximum absolute stability difference was 0.000507 days and difficulty difference was below 0.00000004. Debug passed 31 tests and Release built with the locked dependency. An isolated UI smoke test previewed ten minutes for Nhớ and recorded one rating. Reopening the installed app kept the two existing meanings and zero ratings. Legacy progress compatibility was verified with a serialized fixture.
+
+## 2026-12-22 · Contextual fill-in review
+
+Debug passed 35 tests and Release built. A temporary macOS library used the supplied jellyfish sentence to verify the masked prompt, correct and incorrect responses, one explicit FSRS rating and fallback for a missing sentence. Checking an incorrect answer without rating recorded zero events. Opened the installed app in Điền từ mode and confirmed the two saved meanings and zero review events remained unchanged. Live Study4 capture was outside this check.
