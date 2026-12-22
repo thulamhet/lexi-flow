@@ -4,6 +4,14 @@ import SwiftUI
 struct LibraryStatistics: View {
     let items: [VocabularySense]
 
+    private func statistic(_ label: String, value: String) -> some View {
+        HStack {
+            Text(label).foregroundStyle(.secondary)
+            Spacer()
+            Text(value).bold().monospacedDigit()
+        }.accessibilityElement(children: .combine)
+    }
+
     var body: some View {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
@@ -23,13 +31,13 @@ struct LibraryStatistics: View {
         }.padding(24).surface()
         VStack(alignment: .leading, spacing: 16) {
             Text("Thư viện hiện tại").font(.title2.bold())
-            LabeledContent("Từ khác nhau", value: "\(words.count)")
+            statistic("Từ khác nhau", value: "\(words.count)")
             Divider()
-            LabeledContent("Nghĩa đã lưu", value: "\(items.count)")
+            statistic("Nghĩa đã lưu", value: "\(items.count)")
             Divider()
-            LabeledContent("Ngữ cảnh đã lưu", value: "\(items.reduce(0) { $0 + $1.contexts.count })")
+            statistic("Ngữ cảnh đã lưu", value: "\(items.reduce(0) { $0 + $1.contexts.count })")
             Divider()
-            LabeledContent("Nghĩa có chủ đề IELTS", value: "\(items.filter { !$0.explanation.topics.isEmpty }.count)")
+            statistic("Nghĩa có chủ đề IELTS", value: "\(items.filter { !$0.explanation.topics.isEmpty }.count)")
         }.padding(24).surface()
     }
 }

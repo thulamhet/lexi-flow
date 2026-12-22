@@ -3,9 +3,8 @@ import SwiftUI
 enum WorkspacePage: String, CaseIterable {
     case overview = "Tổng quan"
     case library = "Từ vựng"
-    case review = "Ôn tập hằng ngày"
+    case review = "Ôn tập"
     case topics = "Chủ đề IELTS"
-
     case practice = "Luyện tập"
     case statistics = "Thống kê"
     case settings = "Cài đặt"
@@ -44,7 +43,7 @@ struct WorkspaceView: View {
                     Button { navigate(page) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: page.symbol).frame(width: 20)
-                            Text(page.rawValue).fontWeight(.medium)
+                            Text(page.rawValue).fontWeight(app.page == page ? .semibold : .regular)
                             Spacer()
                         }
                         .padding(10).contentShape(Rectangle())
@@ -52,7 +51,6 @@ struct WorkspaceView: View {
                     }.buttonStyle(.plain)
                         .accessibilityAddTraits(app.page == page ? .isSelected : [])
                 }
-
             }.padding(.horizontal, 14).padding(.vertical, 24)
                 .frame(width: 200).frame(maxHeight: .infinity).background(.regularMaterial)
             Divider()
@@ -108,12 +106,13 @@ struct WorkspaceView: View {
                     } else if !app.enabled {
                         Button("Bật tra từ bằng nhấp đúp") { app.enabled = true }
                     } else {
-                        Text("Nhấp đúp vào từ tiếng Anh trong trình duyệt, rồi chọn Lưu từ.")
+                        Text("Nhấp đúp vào từ tiếng Anh trong trình duyệt, rồi bấm biểu tượng lưu bên cạnh nghĩa tiếng Việt.")
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
                     Button("Ôn ngay  →") { navigate(.review) }
                 }
-            }.buttonStyle(.borderedProminent).tint(.white).foregroundStyle(.primary)
+            }.buttonStyle(.borderedProminent).tint(.teal).controlSize(.large)
             Spacer()
             Image(systemName: "books.vertical.fill").font(.system(size: 76))
                 .foregroundStyle(.mint, .white, .teal).rotationEffect(.degrees(9)).padding(.horizontal, 18)
