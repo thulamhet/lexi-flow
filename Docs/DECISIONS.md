@@ -24,3 +24,5 @@ The package rounds intermediate values to eight decimals. Test exact deadlines a
 Use saved source sentences for cloze prompts. Accept the captured inflection, even if it differs from the dictionary lemma. An alternative answer can fit the sentence, so only the learner's explicit rating updates FSRS. Missing or unusable context falls back to recognition to keep every due card accessible.
 
 Keep the original sense UUID when editing. Reject collisions on normalized lemma, part of speech and gloss instead of merging independent review histories. An optional manuallyEdited flag prevents automatic enrichment from replacing user edits. Existing records without this flag retain the previous enrichment behavior.
+
+Credit a new word on the first recorded FSRS rating for its entry. Further ratings and other senses still count toward daily activity. One rating maintains the streak so learners can focus on older cards. Changing the target never changes the streak or limits the FSRS queue. Compute streaks using local calendar days, including daylight saving transitions. Reuse retained events so deletions also remove their contribution to past activity.

@@ -57,3 +57,7 @@ Debug passed 35 tests and Release built. A temporary macOS library used the supp
 ## 2026-12-22 · Saved lookup and editing
 
 38 tests passed and Release built. Verified two senses and a rating after opening a pre-edit test store. An isolated macOS panel displayed both meanings of mitigate for mitigated, opened the reviewed sense, saved a corrected gloss and retained its progress. The installed library exposed the edit button and retained three senses, three contexts and zero reviews. No edits were made to the user's vocabulary.
+
+## 2026-12-22 · Daily goals and streaks
+
+Debug passed 44 tests and Release built. Tests cover repeated ratings and multiple senses, stale submissions, restart, deletion, local midnight, daylight saving and streak gaps. Verified light and dark layouts, 5/10 progress, 5/5 completion, a six-day streak and the activity grid using an isolated test store. The installed app showed a target of ten with zero ratings and retained three senses and three contexts.

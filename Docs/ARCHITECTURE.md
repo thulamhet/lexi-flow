@@ -36,3 +36,7 @@ ClozeExercise searches saved contexts in repository order for a sentence contain
 ## Saved lookup and editing
 
 LookupView runs a cancellable task keyed by selected form, resolved lemmas and library revision. LocalVocabulary fetches matching entries, senses and progress without loading source contexts. Clicking a saved row opens a fresh library view focused on its UUID. SenseEdit applies validated fields to the current payload inside the repository actor.
+
+## Daily activity
+
+LocalVocabulary projects entry and sense IDs, then enumerates rating dates and sense IDs in batches of 500. StudyActivity retains per-day counts and the earliest local day per entry. LibraryViewModel updates that summary only after successful rating writes and rebuilds it on deletion or time zone changes. The workspace observes calendar day changes and app activation without polling. The dailyNewWordTarget preference lives in local AppStorage.
