@@ -40,3 +40,30 @@ import Testing
     #expect(result[id]?.count == 2)
     #expect(result == FSRS().reconcile([second, first]))
 }
+
+@Test func learningAcrossUTCMidnightKeepsElapsedDayAndHardIntervals() throws {
+    let id = UUID()
+    let start = Date(timeIntervalSince1970: 86399)
+    let scheduler = FSRS()
+    let first = scheduler.schedule(id, previous: nil, rating: .good, at: start)
+    #expect(first.phase == .secondStep)
+    let hard = scheduler.schedule(id, previous: first, rating: .hard, at: first.due)
+    #expect(hard.due.timeIntervalSince(first.due) == 600)
+    #expect(hard.phase == .secondStep)
+    #expect(abs(hard.stability - first.stability) < 1e-8)
+    let again = scheduler.schedule(id, previous: hard, rating: .again, at: hard.due)
+    #expect(again.phase == .learning)
+    #expect(again.due.timeIntervalSince(hard.due) == 60)
+}
+
+@Test func legacySnapshotCanContinueWithoutReplayingPriorEvents() throws {
+    let payload = """
+    {"senseID":"B1A5A88A-DA88-4225-9370-A16A517CD161","lastReview":0,"due":86400,
+    "stability":0.2842063592758949,"difficulty":7.579470463972833,"phase":"review","count":4}
+    """
+    let old = try JSONDecoder().decode(ReviewState.self, from: Data(payload.utf8))
+    let next = FSRS().schedule(old.senseID, previous: old, rating: .easy, at: old.due)
+    #expect(next.count == 5)
+    #expect(next.phase == .review)
+    #expect(next.due.timeIntervalSince(old.due) == 259200)
+}
