@@ -11,4 +11,6 @@ Apple Intelligence is optional on macOS 26 and newer. Check device availability 
 
 Dictionary lookup precedes local AI. A sole Vietnamese gloss takes precedence for the displayed and saved meaning. With multiple senses AI can propose a different contextual gloss. Dictionary rows stay available independently. A dictionary may omit senses, and the model may still generate incorrect examples. Offline-only mode skips inference even on a miss. This supersedes the earlier full-response requirement for dictionary saves.
 
-Statistics count distinct entry IDs by local creation day. A second meaning of the same word gets its own flashcard. Session results stay ephemeral until review event reconciliation and scheduling are implemented.
+Statistics count distinct entry IDs by local creation day. A second meaning of the same word gets its own flashcard. Typed practice stays ephemeral. Explicit recall ratings update FSRS.
+
+Use FSRS-6 with fixed 90% desired retention, no random interval fuzz, 1 and 10 minute learning steps, a 10 minute relearning step and a 36,500 day cap. At 90% retention the unrounded review interval in days equals stability. Elapsed days are complete 24-hour periods. Compare against [py-fsrs 6.3.4](https://pypi.org/project/fsrs/6.3.4/) with fuzz disabled. Python is only used to generate reference values outside the app. Preserve this parameter set for event replay if future schedules use different versions.

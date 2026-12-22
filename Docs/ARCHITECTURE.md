@@ -21,4 +21,10 @@ SQLiteDictionary opens the bundled file read-only on its actor. The forms primar
 
 ## Workspace
 
-AppCoordinator retains one NSWindow hosting WorkspaceView. The menu and settings share LookupOptions. The overview, topic filters, library and seven-day chart read the same LibraryViewModel. StudySession holds a temporary snapshot of senses for recognition and typed recall. No practice results are written to SwiftData.
+AppCoordinator retains one NSWindow hosting WorkspaceView. The menu and settings share LookupOptions. The overview, topic filters, library and seven-day chart read the same LibraryViewModel. StudySession holds a temporary snapshot of senses for typed recall. No practice results are written to SwiftData.
+
+## Scheduled reviews
+
+GetDueReviews orders due senses by deadline and separates unseen senses. WorkspaceView sleeps until the next deadline and refreshes its clock on activation. DailyReviewView pins the prompt while the learner answers. SubmitReview sends the expected review count to LocalVocabulary. This actor checks the deadline and count, inserts a ReviewRecord, updates the ProgressRecord snapshot and saves both in one SwiftData context. A new or previously unreviewed sense has no snapshot.
+
+The scheduler accepts explicit dates. ReviewRecord stores fractional scheduled days to retain minute steps. FSRS.reconcile can rebuild states by sorting immutable events by timestamp and UUID and ignoring repeated event IDs. Future sync must union events and recompute snapshots after imports. No CloudKit importer runs today.

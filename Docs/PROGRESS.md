@@ -41,3 +41,7 @@ Apple's first preview took 6.73 s. It distinguished both senses of bank and addr
 ## 2026-12-22 · Main window
 
 Added overview, library navigation, topic filters, flashcards, typed recall, seven-day statistics and settings. Debug passed 25/25 tests and Release built. Checked light and dark layouts with an isolated sample library. Opened the installed Debug app from the menu and verified all seven sidebar destinations through Accessibility. Session scoring is temporary. Full keyboard interaction and review persistence remain unverified.
+
+## 2026-12-22 · FSRS-6
+
+Added local scheduling, per-sense history, due and new queues, four ratings, interval previews and review totals. The 29 tests passed, including a ten-review comparison against py-fsrs 6.3.4, old-schema migration, duplicate submission rejection, deletion and disk reload. A temporary macOS UI harness revealed an answer and pressed Nhớ, producing one event with a ten-minute interval. The installed app reopened from Finder and displayed Ôn tập after migrating both existing senses without adding review events. The menu extra was not available through Accessibility during the first launch check. Multi-device sync and physical keyboard shortcuts remain unverified.

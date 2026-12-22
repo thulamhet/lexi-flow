@@ -4,7 +4,13 @@ Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese
 
 ## Main window
 
-Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. Click a recent meaning or an IELTS topic to browse the library. **Ôn tập** shows flashcards. **Luyện tập** checks typed English against the saved lemma. Press Return to reveal and advance, or 1 after revealing a flashcard to mark it for another pass. Each session samples up to ten saved meanings. Switching sections ends the session. Statistics show saved words by creation date, without review history or FSRS scheduling.
+Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. If the menu icon is hidden, open the running app again from Finder to show the overview. Click a recent meaning or an IELTS topic to browse the library. **Luyện tập** checks typed English against the saved lemma. Each practice session samples up to ten saved meanings and leaves the review schedule unchanged.
+
+## Spaced repetition
+
+Choose **Ôn tập**. Due meanings appear before new meanings. Press Return to see the answer, then rate recall with 1 (Quên), 2 (Khó), 3 (Nhớ) or 4 (Dễ). Use Khó for a correct but difficult recall and Quên if you needed the answer. Each button previews the next interval. For a new card the defaults are 1 minute, 5 minutes 30 seconds, 10 minutes and 8 days respectively. A card returns automatically when due while the workspace is open.
+
+Open **Từ vựng** and select a reviewed meaning to inspect its next due date and expand **Lịch sử**. **Thống kê** counts reviews for meanings still in the library. Deleting a meaning removes its history. Schedules and events persist locally. Earlier manual sessions had no saved ratings and start as new cards.
 
 ## Offline dictionary
 

@@ -10,4 +10,4 @@ Phase 1 implemented. See PROGRESS.md for measured local inference results and re
 
 Phase 2 local saves and browsing implemented. Editing, private CloudKit synchronization, conflict reconciliation and two-device verification remain open.
 
-The main window includes manual flashcards and typed recall. Next, persist per-sense review events and connect deterministic FSRS scheduling to the daily queue.
+Phase 3 local FSRS scheduling, per-sense events, review history and counts are implemented. Next, validate event import and replay with private CloudKit on two Macs. Daily reminders remain optional.
