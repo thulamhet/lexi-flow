@@ -6,11 +6,18 @@ settings:
   CODE_SIGN_IDENTITY: "Apple Development"
   CODE_SIGN_STYLE: Automatic
   DEVELOPMENT_TEAM: A2W6HSA4R8
+packages:
+  swift-fsrs:
+    url: https://github.com/open-spaced-repetition/swift-fsrs.git
+    exactVersion: 6.0.0
 targets:
   LexiFlow:
     type: application
     platform: macOS
     sources: [LexiFlow]
+    dependencies:
+      - package: swift-fsrs
+        product: FSRS
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow
       ENABLE_APP_SANDBOX: NO

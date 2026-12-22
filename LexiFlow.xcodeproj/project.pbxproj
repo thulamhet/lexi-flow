@@ -26,6 +26,8 @@
 		6BF48DE422E241116FA200E8 /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB26F07512A71DF143B1C9 /* SQLiteDictionary.swift */; };
 		6E08C7766526D295F67BFF22 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FC9485C7503ADAFB97D90A /* LookupTests.swift */; };
 		6E9C9DA6C5A0C7442D6D7576 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAFC9F47522040DE7DE5509 /* WorkspaceView.swift */; };
+		79F9051AE9680716550A111B /* SwiftFSRSLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = FDE9CA96642DCF7CF2166DC6 /* SwiftFSRSLicense.txt */; };
+		8A55C764D6259DC95842C4E3 /* FSRS in Frameworks */ = {isa = PBXBuildFile; productRef = 0322F5E3A4AC0A02693AAB2C /* FSRS */; };
 		96AB9DF258A0C07A17DCB165 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45209A0413DC9916F9516E8 /* StudyView.swift */; };
 		9A0EFCB62039FE48C495987B /* WorkspaceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE99E0A1AC3221B1C66DFA36 /* WorkspaceSettings.swift */; };
 		9F871DD37ECDBD4B4F38BD28 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA994C0D5DB2B9FA19D4DC6 /* LookupView.swift */; };
@@ -104,7 +106,19 @@
 		DE99E0A1AC3221B1C66DFA36 /* WorkspaceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSettings.swift; sourceTree = "<group>"; };
 		E3C948428434EBCC7979B94A /* LexiFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowApp.swift; sourceTree = "<group>"; };
 		E3FC9485C7503ADAFB97D90A /* LookupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupTests.swift; sourceTree = "<group>"; };
+		FDE9CA96642DCF7CF2166DC6 /* SwiftFSRSLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SwiftFSRSLicense.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F5E8074E16544ABFDC497C65 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A55C764D6259DC95842C4E3 /* FSRS in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		00DF43E88210210AC10A7B40 /* Domain */ = {
@@ -134,6 +148,7 @@
 			children = (
 				9E49CAB93BAFC9EB7B26C982 /* Dictionary.sqlite */,
 				D39BA5389ADE3C1DA23B9BA9 /* DictionaryCredits.txt */,
+				FDE9CA96642DCF7CF2166DC6 /* SwiftFSRSLicense.txt */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -237,6 +252,7 @@
 			buildPhases = (
 				F0F8DEE9E987036F5E4CC13F /* Sources */,
 				020332B35006FF822774B7B0 /* Resources */,
+				F5E8074E16544ABFDC497C65 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -244,6 +260,7 @@
 			);
 			name = LexiFlow;
 			packageProductDependencies = (
+				0322F5E3A4AC0A02693AAB2C /* FSRS */,
 			);
 			productName = LexiFlow;
 			productReference = 29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */;
@@ -295,6 +312,9 @@
 			);
 			mainGroup = 710AE73F1C21075CCF70EB22;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E8AD4C41BDBC1158315E7120 /* XCRemoteSwiftPackageReference "swift-fsrs" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D337F9F49E44072572E88CEB /* Products */;
 			projectDirPath = "";
@@ -313,6 +333,7 @@
 			files = (
 				AC73527CB38B61E29CB91B75 /* Dictionary.sqlite in Resources */,
 				AD94612C04E2879A6900FE99 /* DictionaryCredits.txt in Resources */,
+				79F9051AE9680716550A111B /* SwiftFSRSLicense.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -607,6 +628,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E8AD4C41BDBC1158315E7120 /* XCRemoteSwiftPackageReference "swift-fsrs" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/open-spaced-repetition/swift-fsrs.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0322F5E3A4AC0A02693AAB2C /* FSRS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E8AD4C41BDBC1158315E7120 /* XCRemoteSwiftPackageReference "swift-fsrs" */;
+			productName = FSRS;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 67E775D23785A94864C0F5B0 /* Project object */;
 }
