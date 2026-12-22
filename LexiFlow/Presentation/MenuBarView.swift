@@ -16,12 +16,21 @@ struct MenuBarView: View {
         Button("Check Permission") { model.refresh() }
         Toggle("Double-click & ⌥ Drag", isOn: $model.enabled)
         Text("Hold ⌥ when releasing a selection to look up a phrase.")
-        Menu("Ollama · \(model.lookup.model)") {
+        Menu("AI · \(model.lookup.useApple ? model.lookup.appleName : model.lookup.model)") {
+            Button {
+                model.receive(nil)
+                model.lookup.useApple = true
+            } label: {
+                Label(model.lookup.appleName, systemImage: model.lookup.useApple ? "checkmark" : "apple.logo")
+            }.disabled(model.lookup.appleStatus != nil)
+            if let reason = model.lookup.appleStatus { Text(reason) }
+            Divider()
             Text(model.lookup.status)
             Button("Refresh Local Models") { Task { await model.lookup.refresh() } }
             ForEach(model.lookup.available, id: \.self) { name in
                 Button(name) {
                     model.receive(nil)
+                    model.lookup.useApple = false
                     model.lookup.model = name
                 }
             }

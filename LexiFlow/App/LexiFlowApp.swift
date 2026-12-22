@@ -12,9 +12,12 @@ import SwiftUI
 
 @MainActor enum AppContainer {
     static func makeCoordinator() -> AppCoordinator {
-        let lookup = LookupVocabulary(provider: Ollama(), cache: MemoryCache())
+        let cache = MemoryCache()
+        let lookup = LookupVocabulary(provider: Ollama(), cache: cache)
+        let apple = LookupVocabulary(provider: AppleVocabulary(), cache: cache)
         return AppCoordinator(capture: CaptureSelectedText(service: AccessibilityTextCapture(primaryHeight: CGDisplayBounds(CGMainDisplayID()).height)),
-                              lookup: LookupViewModel(lookup: lookup),
+                              lookup: LookupViewModel(lookup: lookup, apple: apple, appleName: AppleVocabulary.name,
+                                                      availability: { AppleVocabulary.availability }),
                               library: LibraryViewModel(repository: LocalVocabulary()))
     }
 }
