@@ -22,3 +22,14 @@ Option on drag release requests the selection. The focused web area can supply t
 ## 2026-12-22 · Local vocabulary library
 
 Debug and Release passed, including 17 tests. An isolated macOS UI run pressed Lưu từ and verified the saved meaning and source section. The installed app retained Accessibility permission. The first-save refresh fix has a separate integration test. No user library was seeded.
+
+## 2026-12-22 · Apple Intelligence comparison
+
+On this M1 16 GB Mac the default on-device Apple model reported available and supported vi-VN. The CLI used the ten synthetic requests from EVALUATION.json once per provider without the app cache. The Qwen3 4B reference is the earlier warm run with prompt 6. A fresh Ollama run had a discovery timeout and the retry was interrupted during unusually slow concurrent requests. The measurements below are from different sessions, so they are directional.
+
+| Provider | Median first meaning | Median full response | Valid responses | Keyword matches |
+| --- | ---: | ---: | ---: | ---: |
+| Apple on device | 2.43 s | 7.92 s | 10/10 | 7/10 |
+| Qwen3 4B | 0.93 s | 9.96 s | 10/10 | 8/10 |
+
+Apple's first preview took 6.73 s. It distinguished both senses of bank and address, but translated issue permits as xuất phát and gave /bɛə/ for the whole phrase bear in mind. The keyword count is not a quality score. No comparable peak memory or formal IPA accuracy measurement was obtained. Ollama reported a 2.7 GB model allocation. Keep Qwen as the default for preview speed. Apple Intelligence is opt-in.

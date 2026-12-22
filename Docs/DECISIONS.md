@@ -6,3 +6,5 @@ Local unsandboxed development with hardened runtime. Apple lists assistive AX ac
 Keep Apple Development signing stable across generated projects. Use local Qwen3 4B by default on the 16 GB test Mac. Require installed model discovery before inference. Reject redirects and cloud aliases identified by the server. Use a JSON schema and validate each response before caching. A single retry is allowed on connection loss or HTTP 503. Model selection persists locally. Vocabulary persistence remains in Phase 2.
 
 Local saves require the full validated result and an explicit click. This keeps incomplete inferences out of the library. Conservative gloss matching can separate paraphrases. CloudKit is disabled until signing entitlements and cross-device reconciliation are ready.
+
+Apple Intelligence is optional on macOS 26 and newer. Check device availability and Vietnamese support before use. The provider uses a fresh on-device session per lookup, typed generation and shared output validation. No automatic failover. Provider choice is device-local.
