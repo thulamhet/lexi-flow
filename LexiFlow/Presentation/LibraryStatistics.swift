@@ -31,6 +31,10 @@ struct LibraryStatistics: View {
         }.padding(24).surface()
         VStack(alignment: .leading, spacing: 16) {
             Text("Thư viện hiện tại").font(.title2.bold())
+            statistic("Lượt ôn FSRS", value: "\(items.reduce(0) { $0 + ($1.review?.count ?? 0) })")
+            Divider()
+            statistic("Nghĩa đã ôn", value: "\(items.filter { $0.review != nil }.count) / \(items.count)")
+            Divider()
             statistic("Từ khác nhau", value: "\(words.count)")
             Divider()
             statistic("Nghĩa đã lưu", value: "\(items.count)")

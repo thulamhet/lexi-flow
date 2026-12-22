@@ -82,6 +82,9 @@ struct LibraryView: View {
                     Button { deleting = item } label: { Image(systemName: "trash") }.accessibilityLabel("Xóa nghĩa")
                 }
                 Text(verbatim: item.explanation.meaningVI).font(.title2.bold()).foregroundStyle(.teal)
+                if let state = item.review {
+                    ReviewHistoryView(model: model, state: state)
+                }
                 ExplanationDetails(entry: item.explanation)
                 Divider()
                 Text("Nguồn đã lưu").font(.headline)
@@ -95,5 +98,45 @@ struct LibraryView: View {
                 }
             }.padding(24).textSelection(.enabled)
         }
+    }
+}
+
+private struct ReviewHistoryView: View {
+    let model: LibraryViewModel
+    let state: ReviewState
+    @State private var expanded = false
+    @State private var events: [ReviewEvent]?
+    @State private var failed = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Lịch ôn · " + state.due.formatted(date: .abbreviated, time: .shortened), systemImage: "calendar")
+                .font(.headline)
+            DisclosureGroup("Lịch sử · \(state.count) lượt", isExpanded: $expanded) {
+                LazyVStack(spacing: 10) {
+                    if let events {
+                        ForEach(events) { event in
+                            HStack {
+                                Text(event.date.formatted(date: .abbreviated, time: .shortened))
+                                Spacer()
+                                Text(event.rating.title).foregroundStyle(event.rating.color)
+                            }
+                        }
+                    } else if failed {
+                        Button("Thử tải lại") { Task { await load() } }
+                    } else {
+                        ProgressView().controlSize(.small)
+                    }
+                }.padding(.top, 8)
+            }.task(id: expanded) {
+                if expanded { await load() }
+            }
+        }.padding(14).background(.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    private func load() async {
+        failed = false
+        do { events = try await model.history(state.senseID) }
+        catch { failed = true }
     }
 }

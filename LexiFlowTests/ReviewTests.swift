@@ -53,3 +53,24 @@ private func seedOldStore(_ url: URL) throws {
     #expect(try await reopened.history(senseID: card.id).isEmpty)
     #expect(try await reopened.all().count == 1)
 }
+
+@MainActor @Test func ratingMovesCardOutOfQueueWithoutLosingOtherMeanings() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Library.store")
+    try seedOldStore(url)
+    let model = LibraryViewModel(repository: LocalVocabulary(url: url))
+    await model.refresh()
+    let card = try #require(model.items.first)
+    try await model.rate(card, .again)
+    let queue = GetDueReviews(model.items, at: Date())
+    #expect(queue.fresh.count == 1)
+    #expect(queue.due.isEmpty)
+    let next = try #require(queue.next)
+    let history = try await model.history(card.id)
+    #expect(history.first?.date.addingTimeInterval(60) == next)
+    #expect(GetDueReviews(model.items, at: next).due.first?.id == card.id)
+    await model.refresh()
+    #expect(model.items.first?.review?.due == next)
+}
