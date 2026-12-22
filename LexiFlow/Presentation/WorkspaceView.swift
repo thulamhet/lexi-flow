@@ -3,12 +3,17 @@ import SwiftUI
 enum WorkspacePage: String, CaseIterable {
     case overview = "Tổng quan"
     case library = "Từ vựng"
+    case review = "Ôn tập hằng ngày"
     case topics = "Chủ đề IELTS"
+
+    case practice = "Luyện tập"
 
     var symbol: String {
         switch self {
         case .overview: "square.grid.2x2"
         case .library: "books.vertical"
+        case .review: "rectangle.stack"
+        case .practice: "pencil.line"
         case .topics: "tag"
         }
     }
@@ -62,7 +67,13 @@ struct WorkspaceView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 22) {
                             Text(app.page.rawValue).font(.largeTitle.bold())
-                            if app.page == .overview { overview } else { topics }
+                            switch app.page {
+                            case .overview: overview
+                            case .topics: topics
+                            case .practice, .review:
+                                StudyView(items: items, typing: app.page == .practice).id(app.page)
+                            case .library: EmptyView()
+                            }
                         }.padding(30).frame(maxWidth: 1000, alignment: .leading).frame(maxWidth: .infinity)
                     }
                 }
@@ -92,7 +103,7 @@ struct WorkspaceView: View {
                         Text("Nhấp đúp vào từ tiếng Anh trong trình duyệt, rồi chọn Lưu từ.")
                     }
                 } else {
-                    Button("Mở thư viện  →") { navigate(.library) }
+                    Button("Ôn ngay  →") { navigate(.review) }
                 }
             }.buttonStyle(.borderedProminent).tint(.white).foregroundStyle(.primary)
             Spacer()
