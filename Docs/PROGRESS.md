@@ -8,3 +8,9 @@ Phase 0 in development.
 Installed Ollama and qwen3:4b locally on M1 16 GB. Debug and Release built with Apple Development signing. Accessibility persisted across rebuilds. All 11 automated tests passed. Edge smoke tests on two synthetic local pages showed the correct sentence, Vietnamese sense, IPA, estimated level, examples and study lists. A repeat hit returned immediately. Study4 capture was separately verified in Phase 0. Full Study4 inference and audible speech still need manual confirmation.
 
 Prompt revision 3 returned 10 validated replies on the 10 synthetic samples. Eight matched a reference substring. This is not a measure of translation accuracy. Responses took 8.25–10.26 seconds, median about 9.0 seconds. Review heavy traffic (congestion is narrower) and charge visitors (the museum collects the fee, it does not pay it). One UI example translated mud as clay. Treat examples as suggestions. Next priorities are latency and semantic quality.
+
+## 2026-12-22 · Time to first meaning
+
+Qwen3 4B on M1 16 GB, model resident, prompt 6. All ten synthetic samples produced an early meaning in 0.81–1.07 s (median 0.93 s). Complete responses took 8.87–12.38 s. All passed structural validation. Eight matched reference substrings. Review heavy traffic and bear in mind. This is a small local benchmark, excluding cold loads.
+
+The TextEdit panel showed ngân hàng for “The bank approved her loan.” about 0.99 and 1.11 s after the second mouse-up in two runs. The Edge fixture exposed only AXScrollArea in this run, so browser display timing remains unverified. Debug tests 13/13, Release build passed.
