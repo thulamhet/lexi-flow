@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor @Observable final class LookupViewModel {
     enum State {
-        case dictionary(DictionaryResult)
+        case dictionary(DictionaryResult), credits(String)
         case loading, meaning(String), ready(Explanation), empty, failed(String)
     }
     let dictionary: any DictionaryLookup

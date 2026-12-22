@@ -37,17 +37,22 @@ import SwiftUI
 
     private var libraryWindow: NSWindow?
 
-    func showDictionaryCredits() {
+    private var dictionaryCredits: (url: URL, summary: String)? {
         guard let url = Bundle.main.url(forResource: "DictionaryCredits", withExtension: "txt"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return }
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }
+        return (url, text.components(separatedBy: "\n\n").first ?? text)
+    }
+
+    func showDictionaryCredits() {
+        guard let credits = dictionaryCredits else { return }
         receive(nil)
         let alert = NSAlert()
         alert.messageText = "Từ điển Anh–Việt Thích Học"
-        alert.informativeText = text.components(separatedBy: "\n\n").first ?? text
+        alert.informativeText = credits.summary
         alert.addButton(withTitle: "Đóng")
         alert.addButton(withTitle: "Xem toàn bộ giấy phép")
         NSApp.activate()
-        if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(url) }
+        if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(credits.url) }
     }
 
     func openLibrary() {
@@ -90,6 +95,10 @@ import SwiftUI
 
     private func display(_ item: CapturedText, target: Target, id: UUID) async {
         let close = { [weak self] in self?.receive(nil) }
+        if item.text.lowercased() == "thichhoc", let credits = dictionaryCredits {
+            panel.show(item, at: target.point, state: .credits(credits.summary)) { close() }
+            return
+        }
         let entries = try? await lookup.dictionary.entries(for: item.text)
         guard current(id, target) else { return }
         if let entries, !entries.isEmpty {

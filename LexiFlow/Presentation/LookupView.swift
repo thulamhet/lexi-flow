@@ -18,6 +18,8 @@ struct LookupView: View {
                     .buttonStyle(.plain).accessibilityLabel("Đóng")
             }
             switch state {
+            case .credits(let text):
+                Text(verbatim: text).font(.callout).fixedSize(horizontal: false, vertical: true)
             case .dictionary(let result):
                 dictionaryBody(result)
             case .loading:
