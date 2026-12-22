@@ -35,3 +35,23 @@ protocol VocabularyProvider: Sendable {
     func models() async throws -> [String]
     func explain(_ input: LookupInput, model: String, preview: MeaningPreview) async throws -> Explanation
 }
+
+struct DictionaryEntry: Sendable, Hashable {
+    let lemma, part, ipa: String
+    let meanings: [String]
+    let definitions: [String]
+
+    var hint: String {
+        "\(lemma) (\(part)): " + meanings.joined(separator: " / ")
+    }
+
+    func card(_ meaning: String) -> Explanation {
+        Explanation(lemma: lemma, partOfSpeech: part, meaningVI: meaning,
+                    definitionEN: definitions.joined(separator: " · "), phonetic: ipa,
+                    cefrEstimate: "", collocations: [], synonyms: [], topics: [], example: "", exampleTranslation: "")
+    }
+}
+
+protocol DictionaryLookup: Sendable {
+    func entries(for text: String) async throws -> [DictionaryEntry]
+}
