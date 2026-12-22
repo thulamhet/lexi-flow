@@ -7,9 +7,13 @@ enum WorkspacePage: String, CaseIterable {
     case topics = "Chủ đề IELTS"
 
     case practice = "Luyện tập"
+    case statistics = "Thống kê"
+    case settings = "Cài đặt"
 
     var symbol: String {
         switch self {
+        case .statistics: "chart.bar"
+        case .settings: "gearshape"
         case .overview: "square.grid.2x2"
         case .library: "books.vertical"
         case .review: "rectangle.stack"
@@ -36,6 +40,7 @@ struct WorkspaceView: View {
                     Text("LexiFlow").font(.title2.bold())
                 }.padding(.leading, 10).padding(.bottom, 24)
                 ForEach(WorkspacePage.allCases, id: \.self) { page in
+                    if page == .settings { Spacer(); Divider() }
                     Button { navigate(page) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: page.symbol).frame(width: 20)
@@ -47,15 +52,15 @@ struct WorkspaceView: View {
                     }.buttonStyle(.plain)
                         .accessibilityAddTraits(app.page == page ? .isSelected : [])
                 }
-                Spacer()
-                Divider()
-                Label("IELTS · Band 7.0", systemImage: "target").foregroundStyle(.secondary).padding(10)
+
             }.padding(.horizontal, 14).padding(.vertical, 24)
                 .frame(width: 200).frame(maxHeight: .infinity).background(.regularMaterial)
             Divider()
             Group {
                 if app.page == .library {
                     LibraryView(model: app.library, selected: $selected, topic: $topic)
+                } else if app.page == .settings {
+                    WorkspaceSettings(model: app)
                 } else if let failure = app.library.failure {
                     VStack {
                         Text(failure)
@@ -72,12 +77,15 @@ struct WorkspaceView: View {
                             case .topics: topics
                             case .practice, .review:
                                 StudyView(items: items, typing: app.page == .practice).id(app.page)
-                            case .library: EmptyView()
+                            case .statistics: LibraryStatistics(items: items)
+                            case .library, .settings: EmptyView()
                             }
                         }.padding(30).frame(maxWidth: 1000, alignment: .leading).frame(maxWidth: .infinity)
                     }
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }.onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            app.refresh()
         }.frame(minWidth: 900, minHeight: 530)
             .background(Color(nsColor: .windowBackgroundColor))
     }
@@ -132,7 +140,7 @@ struct WorkspaceView: View {
                             Text(verbatim: item.entry.lemma).font(.headline).frame(width: 160, alignment: .leading)
                             Text(verbatim: item.explanation.meaningVI).foregroundStyle(.secondary)
                             Spacer()
-                            Text(item.explanation.cefrEstimate).font(.caption.bold()).foregroundStyle(.teal)
+                            Text(item.explanation.cefrEstimate.isEmpty ? "" : "≈ " + item.explanation.cefrEstimate).font(.caption.bold()).foregroundStyle(.teal)
                             Image(systemName: "chevron.right").foregroundStyle(.tertiary)
                         }.lineLimit(1).padding(16).contentShape(Rectangle())
                     }.buttonStyle(.plain)
