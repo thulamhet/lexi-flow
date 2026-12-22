@@ -77,7 +77,7 @@ import SwiftData
 }
 
 actor LocalVocabulary: VocabularyRepository, ReviewRepository {
-    private let scheduler: any ReviewScheduler = FSRS()
+    nonisolated let scheduler: any ReviewScheduler = SwiftFSRSScheduler()
 
     private let url: URL?
     private var container: ModelContainer?
@@ -178,7 +178,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let previous = try row?.decode()
         guard (previous?.count ?? 0) == expectedCount, previous?.due ?? .distantPast <= date
         else { throw ReviewError.stale }
-        let next = scheduler.schedule(senseID, previous: previous, rating: rating, at: date)
+        let next = try scheduler.schedule(senseID, previous: previous, rating: rating, at: date)
         let progress = row ?? ProgressRecord(senseID)
         progress.payload = try JSONEncoder().encode(next)
         if row == nil { db.insert(progress) }

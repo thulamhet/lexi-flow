@@ -37,7 +37,7 @@ struct DailyReviewView: View {
                 Text("FSRS-6  ·  90%").foregroundStyle(.secondary)
             }
             if let card = current {
-                ReviewCard(card: card, onRate: { rating in
+                ReviewCard(card: card, scheduler: model.scheduler, onRate: { rating in
                     Task {
                         do {
                             try await model.rate(card, rating)
@@ -63,6 +63,7 @@ struct DailyReviewView: View {
 
 private struct ReviewCard: View {
     let card: VocabularySense
+    let scheduler: any ReviewScheduler
     let onRate: (ReviewRating) -> Void
     @State private var revealed = false
 
@@ -86,15 +87,15 @@ private struct ReviewCard: View {
         if revealed {
             HStack(spacing: 12) {
                 ForEach(ReviewRating.allCases, id: \.self) { rating in
-                    let preview = FSRS().schedule(card.id, previous: card.review, rating: rating, at: now)
+                    let preview = try? scheduler.schedule(card.id, previous: card.review, rating: rating, at: now)
                     Button { onRate(rating) } label: {
                         VStack(spacing: 6) {
                             Text("\(rating.rawValue) · \(rating.title)").bold()
-                            Text(interval(preview.due.timeIntervalSince(now))).font(.callout)
+                            Text(preview.map { interval($0.due.timeIntervalSince(now)) } ?? "Không khả dụng").font(.callout)
                         }.padding(.vertical, 12).frame(maxWidth: .infinity)
                             .background(rating.color.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
                             .contentShape(Rectangle())
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).disabled(preview == nil)
                         .keyboardShortcut(KeyEquivalent(Character(String(rating.rawValue))), modifiers: [])
                 }
             }

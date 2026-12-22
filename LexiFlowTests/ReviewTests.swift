@@ -48,7 +48,7 @@ private func seedOldStore(_ url: URL) throws {
     let history = try await reopened.history(senseID: card.id)
     #expect(history.count == 2)
     #expect(history.first?.scheduledDays == 2)
-    #expect(FSRS().reconcile(history)[card.id] == result)
+    #expect(try SwiftFSRSScheduler().reconcile(history)[card.id] == result)
     try await reopened.delete(senseID: card.id)
     #expect(try await reopened.history(senseID: card.id).isEmpty)
     #expect(try await reopened.all().count == 1)

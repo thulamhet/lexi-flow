@@ -34,6 +34,8 @@ import SwiftUI
         }
     }
 
+    var scheduler: any ReviewScheduler { repository.scheduler }
+
     private(set) var reviewing = false
 
     func rate(_ card: VocabularySense, _ rating: ReviewRating) async throws {

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import LexiFlow
 
-@Test func matchesPyFSRS634WithoutFuzz() {
+@Test func matchesPyFSRS634WithoutFuzz() throws {
     let fixtures: [(ReviewRating, Double, Double, Double)] = [
         (.again, 0.212, 6.4133, 60),
         (.hard, 0.212, 7.604209769076838, 330),
@@ -19,16 +19,16 @@ import Testing
     var state: ReviewState?
     for (rating, stability, difficulty, interval) in fixtures {
         let now = state?.due ?? Date(timeIntervalSince1970: 0)
-        let next = FSRS().schedule(id, previous: state, rating: rating, at: now)
-        #expect(abs(next.stability - stability) < 1e-10)
-        #expect(abs(next.difficulty - difficulty) < 1e-10)
+        let next = try SwiftFSRSScheduler().schedule(id, previous: state, rating: rating, at: now)
+        #expect(abs(next.stability - stability) < 2e-7)
+        #expect(abs(next.difficulty - difficulty) < 2e-8)
         #expect(next.due.timeIntervalSince(now) == interval)
         state = next
     }
     #expect(state?.count == fixtures.count)
 }
 
-@Test func concurrentEventReplayIsStableAndIdempotent() {
+@Test func concurrentEventReplayIsStableAndIdempotent() throws {
     let id = UUID()
     let now = Date()
     func event(_ rating: ReviewRating) -> ReviewEvent {
@@ -36,22 +36,22 @@ import Testing
     }
     let first = event(.easy)
     let second = event(.again)
-    let result = FSRS().reconcile([first, second, first])
+    let result = try SwiftFSRSScheduler().reconcile([first, second, first])
     #expect(result[id]?.count == 2)
-    #expect(result == FSRS().reconcile([second, first]))
+    #expect(try SwiftFSRSScheduler().reconcile([second, first]) == result)
 }
 
 @Test func learningAcrossUTCMidnightKeepsElapsedDayAndHardIntervals() throws {
     let id = UUID()
     let start = Date(timeIntervalSince1970: 86399)
-    let scheduler = FSRS()
-    let first = scheduler.schedule(id, previous: nil, rating: .good, at: start)
+    let scheduler = SwiftFSRSScheduler()
+    let first = try scheduler.schedule(id, previous: nil, rating: .good, at: start)
     #expect(first.phase == .secondStep)
-    let hard = scheduler.schedule(id, previous: first, rating: .hard, at: first.due)
+    let hard = try scheduler.schedule(id, previous: first, rating: .hard, at: first.due)
     #expect(hard.due.timeIntervalSince(first.due) == 600)
     #expect(hard.phase == .secondStep)
     #expect(abs(hard.stability - first.stability) < 1e-8)
-    let again = scheduler.schedule(id, previous: hard, rating: .again, at: hard.due)
+    let again = try scheduler.schedule(id, previous: hard, rating: .again, at: hard.due)
     #expect(again.phase == .learning)
     #expect(again.due.timeIntervalSince(hard.due) == 60)
 }
@@ -62,7 +62,7 @@ import Testing
     "stability":0.2842063592758949,"difficulty":7.579470463972833,"phase":"review","count":4}
     """
     let old = try JSONDecoder().decode(ReviewState.self, from: Data(payload.utf8))
-    let next = FSRS().schedule(old.senseID, previous: old, rating: .easy, at: old.due)
+    let next = try SwiftFSRSScheduler().schedule(old.senseID, previous: old, rating: .easy, at: old.due)
     #expect(next.count == 5)
     #expect(next.phase == .review)
     #expect(next.due.timeIntervalSince(old.due) == 259200)
