@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor @Observable final class LookupViewModel {
     enum State {
-        case loading, ready(Explanation), empty, failed(String)
+        case loading, meaning(String), ready(Explanation), empty, failed(String)
     }
     private let lookup: LookupVocabulary
     var model = UserDefaults.standard.string(forKey: "localModel") ?? "qwen3:4b" {
@@ -23,10 +23,10 @@ import SwiftUI
         }
     }
 
-    func resolve(_ item: CapturedText) async -> State {
+    func resolve(_ item: CapturedText, preview: MeaningPreview) async -> State {
         do {
             let input = LookupInput(selectedText: item.text, context: item.sentence)
-            return .ready(try await lookup(input, model: model))
+            return .ready(try await lookup(input, model: model, preview: preview))
         } catch LookupFailure.empty { return .empty }
         catch LookupFailure.missingModel { return .failed("Chọn model đã tải trong menu LexiFlow → Ollama.") }
         catch LookupFailure.invalid { return .failed("Phản hồi không đúng định dạng. Hãy thử lại hoặc đổi model.") }

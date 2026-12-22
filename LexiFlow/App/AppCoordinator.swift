@@ -57,12 +57,19 @@ import SwiftUI
     private func display(_ item: CapturedText, target: Target, id: UUID) async {
         let close = { [weak self] in self?.receive(nil) }
         panel.show(item, at: target.point, state: .loading) { close() }
-        let result = await lookup.resolve(item)
+        let result = await lookup.resolve(item) { [weak self] meaning in
+            await self?.showPreview(meaning, item: item, target: target, id: id)
+        }
         guard current(id, target) else {
             if active == id { panel.hide() }
             return
         }
         panel.show(item, at: target.point, state: result) { close() }
+    }
+
+    private func showPreview(_ meaning: String, item: CapturedText, target: Target, id: UUID) {
+        guard current(id, target) else { return }
+        panel.show(item, at: target.point, state: .meaning(meaning)) { [weak self] in self?.receive(nil) }
     }
 
     func receive(_ target: Target?) {

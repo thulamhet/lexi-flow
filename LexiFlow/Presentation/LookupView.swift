@@ -25,12 +25,18 @@ struct LookupView: View {
             switch state {
             case .loading:
                 HStack { ProgressView().controlSize(.small); Text("Đang tra trên máy…") }
+            case .meaning(let meaning):
+                meaningText(meaning)
+                HStack(spacing: 6) {
+                    ProgressView().controlSize(.mini)
+                    Text("Đang tải ví dụ và cách dùng…").font(.caption).foregroundStyle(.secondary)
+                }
             case .empty: Text("Chưa có kết quả. Chọn lại từ để thử lại.")
             case .failed(let message): Text(verbatim: message).foregroundStyle(.secondary)
             case .ready(let entry):
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(verbatim: entry.meaningVI).font(.title3.bold()).foregroundStyle(.teal)
+                        meaningText(entry.meaningVI)
                         Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic) · ≈ \(entry.cefrEstimate)")
                             .font(.callout).foregroundStyle(.secondary)
                         Text(verbatim: entry.definitionEN)
@@ -47,6 +53,10 @@ struct LookupView: View {
         }
         .padding(18).frame(width: 390, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func meaningText(_ meaning: String) -> some View {
+        Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(.teal)
     }
 
     private func line(_ label: String, _ values: [String]) -> some View {
