@@ -12,6 +12,7 @@
 		1F7F55B4164334A9DDD2C2D4 /* CaptureSelectedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 823708F43EA18F7A87C26F93 /* CaptureSelectedText.swift */; };
 		1FB6AB8F19055153EC62F59B /* OllamaStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C3F35A2AD316F4B2EFB3B1 /* OllamaStream.swift */; };
 		292023170AB18821E23E98AC /* ClipboardTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C08F3FD2F836FD454CBDF5F /* ClipboardTextCapture.swift */; };
+		2B4189FA0BDB2514B8304A82 /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */; };
 		332E86CC801F31A1F266F316 /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B591DA9A8D3D768D899311 /* LookupViewModel.swift */; };
 		5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180D187409AAD0E59A929101 /* MenuBarView.swift */; };
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
@@ -65,6 +66,7 @@
 		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA01E88837D5BCE0EE7B56AF /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
 		C7E30BDB31B4945030F78804 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVocabulary.swift; sourceTree = "<group>"; };
 		D9B591DA9A8D3D768D899311 /* LookupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupViewModel.swift; sourceTree = "<group>"; };
 		E3C948428434EBCC7979B94A /* LexiFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowApp.swift; sourceTree = "<group>"; };
 		E3FC9485C7503ADAFB97D90A /* LookupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupTests.swift; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 		ED714AB712A99356D5D15845 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */,
 				2533BDDB8410250EF3B57198 /* MemoryCache.swift */,
 				B3B08374C0C0E1148941B859 /* Ollama.swift */,
 				71C3F35A2AD316F4B2EFB3B1 /* OllamaStream.swift */,
@@ -257,6 +260,7 @@
 				FEF8848059ABC1CA6AFD1BC7 /* GlobalMouseMonitor.swift in Sources */,
 				0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */,
 				C909CA29A5B530B7144840AA /* Library.swift in Sources */,
+				2B4189FA0BDB2514B8304A82 /* LocalVocabulary.swift in Sources */,
 				E03F1130DEF499153953F033 /* LookupPanelController.swift in Sources */,
 				9F871DD37ECDBD4B4F38BD28 /* LookupView.swift in Sources */,
 				332E86CC801F31A1F266F316 /* LookupViewModel.swift in Sources */,

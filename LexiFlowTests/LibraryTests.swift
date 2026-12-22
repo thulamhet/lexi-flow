@@ -6,3 +6,32 @@ import Testing
     #expect(SaveVocabulary.key("  Take   into ACCOUNT. ") == "take into account")
     #expect(SaveVocabulary.key("bờ") != SaveVocabulary.key("bơ"))
 }
+
+@Test func diskRoundTripAndIndependentSenses() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Test.store")
+    let save = SaveVocabulary(repository: LocalVocabulary(url: url))
+    func add(_ meaning: String, _ sentence: String) async throws {
+        let value = Explanation(lemma: "bank", partOfSpeech: "noun", meaningVI: meaning, definitionEN: "bank",
+            phonetic: "/bæŋk/", cefrEstimate: "B1", collocations: ["river bank"], synonyms: ["shore"],
+            topics: ["Nature"], example: "A bank", exampleTranslation: "Một bờ sông")
+        try await save(value, selection: CapturedText(text: "bank", source: "test", method: .accessibility, sentence: sentence))
+    }
+    try await add("bờ sông", "River bank")
+    try await add("Bờ sông.", "River bank")
+    try await add("bờ sông", "On the bank")
+    try await add("ngân hàng", "A bank loan")
+    let repo = LocalVocabulary(url: url)
+    let items = try await repo.all()
+    #expect(items.count == 2)
+    let river = try #require(items.first { $0.matches("bờ") })
+    #expect(river.contexts.count == 2)
+    try await repo.setFavorite(true, entryID: river.entry.id)
+    try await repo.delete(senseID: river.id)
+    let remaining = try await repo.all()
+    #expect(remaining.count == 1)
+    #expect(remaining.first?.entry.favorite == true)
+    #expect(remaining.first?.contexts.first?.sentence == "A bank loan")
+}
