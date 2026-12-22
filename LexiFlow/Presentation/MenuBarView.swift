@@ -16,6 +16,14 @@ struct MenuBarView: View {
         Button("Check Permission") { model.refresh() }
         Toggle("Double-click & ⌥ Drag", isOn: $model.enabled)
         Text("Hold ⌥ when releasing a selection to look up a phrase.")
+        Toggle("Chỉ tra từ điển · Không dùng AI", isOn: Binding(
+            get: { model.lookup.offlineOnly },
+            set: { model.receive(nil); model.lookup.offlineOnly = $0 }))
+        Button("Nguồn từ điển Thích Học…") {
+            if let url = Bundle.main.url(forResource: "DictionaryCredits", withExtension: "txt") {
+                NSWorkspace.shared.open(url)
+            }
+        }
         Menu("AI · \(model.lookup.useApple ? model.lookup.appleName : model.lookup.model)") {
             Button {
                 model.receive(nil)
@@ -34,7 +42,7 @@ struct MenuBarView: View {
                     model.lookup.model = name
                 }
             }
-        }.task { await model.lookup.refresh() }
+        }.disabled(model.lookup.offlineOnly).task { if !model.lookup.offlineOnly { await model.lookup.refresh() } }
         Menu("Excluded Applications") {
             ForEach(model.applications, id: \.self) { bundle in
                 Toggle(bundle, isOn: Binding(
