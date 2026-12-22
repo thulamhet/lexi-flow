@@ -49,7 +49,7 @@ struct AccessibilityTextCapture: TextCaptureService {
                   let parent = element(focused, kAXParentAttribute), CFEqual(parent, node),
                   let text = attribute(focused, kAXSelectedTextAttribute) as? String,
                   !text.isEmpty else { return .warmingUp }
-            return .found(text, sentence(focused, text))
+            return .found(text, sentence(focused, text, deadline))
         }
         var candidates = [AXUIElement]()
         // Study4 nests passage text 14 levels deep. Keep both depth and time bounded.
@@ -62,16 +62,16 @@ struct AccessibilityTextCapture: TextCaptureService {
         }
         guard candidates.contains(where: { CFEqual($0, focused) }) ||
                 attribute(node, kAXRoleAttribute) as? String == "AXWebArea" else { return .blocked }
-        if target.isDrag, CFEqual(node, focused),
+        if CFEqual(node, focused),
            attribute(focused, kAXRoleAttribute) as? String == "AXWebArea",
            let text = attribute(focused, kAXSelectedTextAttribute) as? String, !text.isEmpty {
-            let context = sentence(focused, text) ?? candidates.first.flatMap { sentence($0, text) }
+            let context = sentence(focused, text, deadline) ?? candidates.first.flatMap { sentence($0, text, deadline) }
             return .found(text, context)
         }
         for item in candidates {
             guard ContinuousClock.now < deadline else { return .blocked }
             if let text = attribute(item, kAXSelectedTextAttribute) as? String, !text.isEmpty {
-                return .found(text, sentence(item, text))
+                return .found(text, sentence(item, text, deadline))
             }
             if let range = attribute(item, kAXSelectedTextRangeAttribute),
                CFGetTypeID(range) == AXValueGetTypeID() {
@@ -80,7 +80,7 @@ struct AccessibilityTextCapture: TextCaptureService {
                 if AXValueGetValue(range as! AXValue, .cfRange, &bounds),
                    (1...150).contains(bounds.length),
                    AXUIElementCopyParameterizedAttributeValue(item, kAXStringForRangeParameterizedAttribute as CFString, range, &result) == .success,
-                   let text = result as? String { return .found(text, sentence(item, text)) }
+                   let text = result as? String { return .found(text, sentence(item, text, deadline)) }
             }
         }
         guard let first = candidates.first, CFEqual(node, focused),
@@ -89,26 +89,23 @@ struct AccessibilityTextCapture: TextCaptureService {
         return .unsupported
     }
 
-    private func sentence(_ item: AXUIElement, _ selected: String) -> String? {
+    private func sentence(_ item: AXUIElement, _ selected: String, _ deadline: ContinuousClock.Instant) -> String? {
+        guard ContinuousClock.now < deadline, CaptureSelectedText.validate(selected) != nil else { return nil }
         let role = attribute(item, kAXRoleAttribute) as? String
         var range = CFRange()
         if let value = attribute(item, kAXSelectedTextRangeAttribute), CFGetTypeID(value) == AXValueGetTypeID(),
-           AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0,
-           range.length == selected.utf16.count, range.length <= 150,
-           let count = attribute(item, kAXNumberOfCharactersAttribute) as? Int,
-           count >= range.length, range.location <= count - range.length {
-            let start = max(0, range.location - 500)
-            var window = CFRange(location: start, length: min(count - start, 1000 + range.length))
-            var result: CFTypeRef?
-            if let parameter = AXValueCreate(.cfRange, &window),
-               AXUIElementCopyParameterizedAttributeValue(item, kAXStringForRangeParameterizedAttribute as CFString,
-                                                           parameter, &result) == .success,
-               let fragment = result as? String {
-                let selection = NSRange(location: range.location - start, length: range.length)
-                if let sentence = SentenceContext.extract(selected, from: fragment, selection: selection) {
-                    return sentence
-                }
+           AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0, range.length > 0 {
+            let count = attribute(item, kAXNumberOfCharactersAttribute) as? Int
+            let selection = NSRange(location: range.location, length: range.length)
+            let context = SelectionWindow.sentence(for: selected, range: selection, count: count) { window in
+                var bounds = CFRange(location: window.location, length: window.length)
+                var result: CFTypeRef?
+                guard ContinuousClock.now < deadline, let parameter = AXValueCreate(.cfRange, &bounds),
+                      AXUIElementCopyParameterizedAttributeValue(item, kAXStringForRangeParameterizedAttribute as CFString,
+                                                                 parameter, &result) == .success else { return nil }
+                return result as? String
             }
+            if let context { return context }
         }
         guard role == "AXStaticText", let fragment = attribute(item, kAXValueAttribute) as? String else { return nil }
         return SentenceContext.extract(selected, from: fragment)
