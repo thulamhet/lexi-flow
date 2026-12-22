@@ -7,6 +7,7 @@ struct LibraryView: View {
     @State private var alphabetical = false
     @Binding var selected: UUID?
     @Binding var topic: String?
+    @State private var editing: VocabularySense?
     @State private var deleting: VocabularySense?
 
     private var filtered: [VocabularySense] {
@@ -63,6 +64,9 @@ struct LibraryView: View {
             }.frame(minWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(minHeight: 450)
+        .sheet(item: $editing) { item in
+            SenseEditor(item: item, model: model)
+        }
         .alert("Xóa nghĩa này và các câu gốc?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                presenting: deleting) { item in
             Button("Xóa", role: .destructive) { Task { await model.delete(item) } }
@@ -79,6 +83,12 @@ struct LibraryView: View {
                     Button { Task { await model.toggle(item.entry) } } label: {
                         Image(systemName: item.entry.favorite ? "star.fill" : "star")
                     }.accessibilityLabel(item.entry.favorite ? "Bỏ yêu thích" : "Yêu thích")
+                    Button {
+                        selected = item.id
+                        editing = item
+                    } label: { Image(systemName: "pencil") }
+                    .accessibilityLabel("Chỉnh sửa nghĩa").help("Chỉnh sửa nghĩa và ví dụ")
+                    .keyboardShortcut("e")
                     Button { deleting = item } label: { Image(systemName: "trash") }.accessibilityLabel("Xóa nghĩa")
                 }
                 Text(verbatim: item.explanation.meaningVI).font(.title2.bold()).foregroundStyle(.teal)

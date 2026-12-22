@@ -67,6 +67,11 @@ import SwiftUI
         try await repository.history(senseID: id)
     }
 
+    func edit(_ id: UUID, changes: SenseEdit) async throws {
+        try await repository.edit(senseID: id, changes: changes)
+        await refresh()
+    }
+
     func toggle(_ entry: VocabularyEntry) async {
         do {
             try await repository.setFavorite(!entry.favorite, entryID: entry.id)
