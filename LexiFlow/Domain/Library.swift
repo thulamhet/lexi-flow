@@ -19,6 +19,7 @@ struct VocabularySense: Identifiable, Sendable {
     let entry: VocabularyEntry
     let explanation: Explanation
     let contexts: [SourceContext]
+    var review: ReviewState? = nil
 
     func matches(_ term: String) -> Bool {
         let values = [entry.lemma, explanation.meaningVI, explanation.definitionEN] + explanation.topics

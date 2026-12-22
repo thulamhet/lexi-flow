@@ -48,7 +48,37 @@ import SwiftData
     }
 }
 
-actor LocalVocabulary: VocabularyRepository {
+@Model final class ReviewRecord {
+    var id = UUID()
+    var senseID = UUID()
+    var date = Date()
+    var rating = 0
+    var elapsedDays = 0
+    var scheduledDays = 0.0
+
+    init(_ state: ReviewState, previous: ReviewState?, rating: ReviewRating) {
+        senseID = state.senseID
+        date = state.lastReview
+        self.rating = rating.rawValue
+        elapsedDays = Int(date.timeIntervalSince(previous?.lastReview ?? date) / 86400)
+        scheduledDays = state.due.timeIntervalSince(date) / 86400
+    }
+}
+
+@Model final class ProgressRecord {
+    var senseID = UUID()
+    var payload = Data()
+
+    init(_ id: UUID) { senseID = id }
+
+    func decode() throws -> ReviewState {
+        try JSONDecoder().decode(ReviewState.self, from: payload)
+    }
+}
+
+actor LocalVocabulary: VocabularyRepository, ReviewRepository {
+    private let scheduler: any ReviewScheduler = FSRS()
+
     private let url: URL?
     private var container: ModelContainer?
 
@@ -58,7 +88,8 @@ actor LocalVocabulary: VocabularyRepository {
         if let container { return ModelContext(container) }
         let config = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }
             ?? ModelConfiguration("LexiFlow", cloudKitDatabase: .none)
-        let store = try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self, configurations: config)
+        let store = try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,
+                                       ReviewRecord.self, ProgressRecord.self, configurations: config)
         container = store
         return ModelContext(store)
     }
@@ -95,6 +126,7 @@ actor LocalVocabulary: VocabularyRepository {
 
     func all() throws -> [VocabularySense] {
         let db = try context()
+        let progress = Dictionary(grouping: try db.fetch(FetchDescriptor<ProgressRecord>()), by: \.senseID)
         let entries = Dictionary(grouping: try db.fetch(FetchDescriptor<EntryRecord>()), by: \.id)
         let contexts = Dictionary(grouping: try db.fetch(FetchDescriptor<ContextRecord>(
             sortBy: [SortDescriptor(\.capturedAt, order: .reverse)])), by: \.senseID)
@@ -106,7 +138,8 @@ actor LocalVocabulary: VocabularyRepository {
             }
             return VocabularySense(id: row.id, entry: VocabularyEntry(id: entry.id, lemma: entry.lemma,
                 favorite: entry.favorite, created: entry.created, updated: entry.updated),
-                explanation: try JSONDecoder().decode(Explanation.self, from: row.payload), contexts: sources)
+                explanation: try JSONDecoder().decode(Explanation.self, from: row.payload), contexts: sources,
+                review: try progress[row.id]?.first?.decode())
         }
     }
 
@@ -131,7 +164,37 @@ actor LocalVocabulary: VocabularyRepository {
                 db.delete(entry)
             }
         }
+        try db.delete(model: ReviewRecord.self, where: #Predicate { $0.senseID == senseID })
+        try db.delete(model: ProgressRecord.self, where: #Predicate { $0.senseID == senseID })
         db.delete(row)
         try db.save()
+    }
+
+    func submit(senseID: UUID, expectedCount: Int, rating: ReviewRating, at date: Date) throws -> ReviewState {
+        let db = try context()
+        guard try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })) == 1
+        else { throw ReviewError.stale }
+        let row = try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { $0.senseID == senseID })).first
+        let previous = try row?.decode()
+        guard (previous?.count ?? 0) == expectedCount, previous?.due ?? .distantPast <= date
+        else { throw ReviewError.stale }
+        let next = scheduler.schedule(senseID, previous: previous, rating: rating, at: date)
+        let progress = row ?? ProgressRecord(senseID)
+        progress.payload = try JSONEncoder().encode(next)
+        if row == nil { db.insert(progress) }
+        db.insert(ReviewRecord(next, previous: previous, rating: rating))
+        try db.save()
+        return next
+    }
+
+    func history(senseID: UUID) throws -> [ReviewEvent] {
+        let db = try context()
+        let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { $0.senseID == senseID },
+                                                    sortBy: [SortDescriptor(\.date, order: .reverse)])
+        return try db.fetch(request).map { row in
+            guard let rating = ReviewRating(rawValue: row.rating) else { throw ReviewError.corrupt }
+            return ReviewEvent(id: row.id, senseID: row.senseID, date: row.date, rating: rating,
+                               elapsedDays: row.elapsedDays, scheduledDays: row.scheduledDays)
+        }
     }
 }
