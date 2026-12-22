@@ -78,3 +78,18 @@ private actor SuspendedProvider: VocabularyProvider {
     let key = LookupKey(provider: provider.id, model: "a", version: 1, input: input)
     #expect(await cache.get(key) == nil)
 }
+
+private func chunk(_ text: String, done: Bool = false) throws -> String {
+    let data = try JSONSerialization.data(withJSONObject: ["message": ["content": text], "done": done])
+    return String(decoding: data, as: UTF8.self)
+}
+
+@Test func previewOnlyAfterCompleteEscapedMeaning() throws {
+    var stream = OllamaStream()
+    #expect(try stream.append(chunk(#"{"meaningVI":"bờ,"#)) == nil)
+    #expect(try stream.append(chunk(#" \"bờ sông\"""#)) == nil)
+    #expect(try stream.append(chunk(#","lemma":"bank","#)) == "bờ, \"bờ sông\"")
+    #expect(try stream.append(chunk(#""partOfSpeech":"noun","#)) == nil)
+    #expect(throws: LookupFailure.invalid) { try stream.finish() }
+    #expect(throws: LookupFailure.invalid) { try stream.append(#"{"error":"offline"}"#) }
+}
