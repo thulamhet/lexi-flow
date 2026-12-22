@@ -27,4 +27,6 @@ AppCoordinator retains one NSWindow hosting WorkspaceView. The menu and settings
 
 GetDueReviews orders due senses by deadline and separates unseen senses. WorkspaceView sleeps until the next deadline and refreshes its clock on activation. DailyReviewView pins the prompt while the learner answers. SubmitReview sends the expected review count to LocalVocabulary. This actor checks the deadline and count, inserts a ReviewRecord, updates the ProgressRecord snapshot and saves both in one SwiftData context. A new or previously unreviewed sense has no snapshot.
 
-The scheduler accepts explicit dates. ReviewRecord stores fractional scheduled days to retain minute steps. FSRS.reconcile can rebuild states by sorting immutable events by timestamp and UUID and ignoring repeated event IDs. Future sync must union events and recompute snapshots after imports. No CloudKit importer runs today.
+The scheduler accepts explicit dates. ReviewRecord stores fractional scheduled days to retain minute steps. ReviewScheduler.reconcile can rebuild states by sorting immutable events by timestamp and UUID and ignoring repeated event IDs. Future sync must union events and recompute snapshots after imports. No CloudKit importer runs today.
+
+SwiftFSRSScheduler is the only adapter that imports FSRS. The repository exposes its scheduler through the domain contract so previews and writes use the same configuration. Card conversion is transient. Stored ReviewState and ReviewEvent values retain their original formats. Existing due dates remain untouched until a rating is submitted.

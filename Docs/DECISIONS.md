@@ -14,3 +14,9 @@ Dictionary lookup precedes local AI. A sole Vietnamese gloss takes precedence fo
 Statistics count distinct entry IDs by local creation day. A second meaning of the same word gets its own flashcard. Typed practice stays ephemeral. Explicit recall ratings update FSRS.
 
 Use FSRS-6 with fixed 90% desired retention, no random interval fuzz, 1 and 10 minute learning steps, a 10 minute relearning step and a 36,500 day cap. At 90% retention the unrounded review interval in days equals stability. Elapsed days are complete 24-hour periods. Compare against [py-fsrs 6.3.4](https://pypi.org/project/fsrs/6.3.4/) with fuzz disabled. Python is only used to generate reference values outside the app. Preserve this parameter set for event replay if future schedules use different versions.
+
+## Swift scheduler dependency
+
+Pin swift-fsrs 6.0.0 in project.yml and commit Package.resolved. Select defaultWv6 explicitly because the default constructor uses FSRS-5. The package computes stability, difficulty and learning transitions. The adapter passes a synthetic last review exactly the number of completed 24-hour periods before the rating to avoid a UTC midnight increment. It retains the 330 and 600 second Hard intervals for the two learning steps. At 90% retention it rounds stability to the nearest even day on ties and caps at 36,500 days, preserving the previous policy when rating intervals coincide. Revisit this conversion before changing retention.
+
+The package rounds intermediate values to eight decimals. Test exact deadlines and allow small errors in the ten-rating reference sequence. Future very long sequences can diverge near rounding thresholds. Avoid rebuilding existing snapshots on upgrade.

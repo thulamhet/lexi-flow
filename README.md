@@ -8,6 +8,8 @@ Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ 
 
 ## Spaced repetition
 
+Xcode resolves [swift-fsrs 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/v6.0.0) through Swift Package Manager. First builds need network access unless the package is cached. Reviews run offline. The app bundles the [MIT license](LexiFlow/Resources/SwiftFSRSLicense.txt).
+
 Choose **Ôn tập**. Due meanings appear before new meanings. Press Return to see the answer, then rate recall with 1 (Quên), 2 (Khó), 3 (Nhớ) or 4 (Dễ). Use Khó for a correct but difficult recall and Quên if you needed the answer. Each button previews the next interval. For a new card the defaults are 1 minute, 5 minutes 30 seconds, 10 minutes and 8 days respectively. A card returns automatically when due while the workspace is open.
 
 Open **Từ vựng** and select a reviewed meaning to inspect its next due date and expand **Lịch sử**. **Thống kê** counts reviews for meanings still in the library. Deleting a meaning removes its history. Schedules and events persist locally. Earlier manual sessions had no saved ratings and start as new cards.

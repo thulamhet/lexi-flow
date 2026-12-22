@@ -45,3 +45,7 @@ Added overview, library navigation, topic filters, flashcards, typed recall, sev
 ## 2026-12-22 · FSRS-6
 
 Added local scheduling, per-sense history, due and new queues, four ratings, interval previews and review totals. The 29 tests passed, including a ten-review comparison against py-fsrs 6.3.4, old-schema migration, duplicate submission rejection, deletion and disk reload. A temporary macOS UI harness revealed an answer and pressed Nhớ, producing one event with a ten-minute interval. The installed app reopened from Finder and displayed Ôn tập after migrating both existing senses without adding review events. The menu extra was not available through Accessibility during the first launch check. Multi-device sync and physical keyboard shortcuts remain unverified.
+
+## 2026-12-22 · swift-fsrs migration
+
+Replaced the custom memory formulas with swift-fsrs 6.0.0. A temporary comparison walked every rating path through six on-time reviews starting one second before UTC midnight. All 5,460 transitions matched the old due dates, phases and counts. Maximum absolute stability difference was 0.000507 days and difficulty difference was below 0.00000004. Debug passed 31 tests and Release built with the locked dependency. An isolated UI smoke test previewed ten minutes for Nhớ and recorded one rating. Reopening the installed app kept the two existing meanings and zero ratings. Legacy progress compatibility was verified with a serialized fixture.
