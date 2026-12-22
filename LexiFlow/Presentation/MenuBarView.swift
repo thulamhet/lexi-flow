@@ -4,6 +4,10 @@ struct MenuBarView: View {
     @Bindable var model: AppCoordinator
 
     var body: some View {
+        Button { model.openLibrary() } label: {
+            Label("Thư viện từ vựng", systemImage: "books.vertical")
+        }.keyboardShortcut("l")
+        Divider()
         Text(model.trusted ? "Accessibility granted" : "Accessibility required").onAppear { model.refresh() }
         if !model.trusted {
             Text("Allow LexiFlow to read selected words locally.")

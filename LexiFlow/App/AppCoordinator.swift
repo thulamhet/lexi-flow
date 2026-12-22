@@ -35,6 +35,24 @@ import SwiftUI
         if NSClassFromString("XCTestCase") == nil { updateMonitor() }
     }
 
+    private var libraryWindow: NSWindow?
+
+    func openLibrary() {
+        receive(nil)
+        if libraryWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: LibraryView(model: library)))
+            window.title = "LexiFlow · Thư viện"
+            window.styleMask = [.titled, .closable, .resizable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.setContentSize(NSSize(width: 820, height: 570))
+            window.center()
+            libraryWindow = window
+        }
+        Task { await library.refresh() }
+        NSApp.activate()
+        libraryWindow?.makeKeyAndOrderFront(nil)
+    }
+
     private func diagnose(_ message: String) {
         #if DEBUG
         if CommandLine.arguments.contains("--diagnose") {
