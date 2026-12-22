@@ -26,7 +26,6 @@ struct StudySession {
 
 struct StudyView: View {
     let items: [VocabularySense]
-    let typing: Bool
     @State private var session = StudySession([])
     @State private var revealed = false
     @State private var answer = ""
@@ -45,25 +44,19 @@ struct StudyView: View {
                 }
                 ProgressView(value: Double(session.index), total: Double(session.cards.count)).tint(.teal)
                 VStack(spacing: 20) {
-                    Text(typing ? "Nhập từ hoặc cụm từ tiếng Anh" : "Từ này có nghĩa gì?").foregroundStyle(.secondary)
-                    Text(verbatim: typing ? card.explanation.meaningVI : card.entry.lemma)
+                    Text("Nhập từ hoặc cụm từ tiếng Anh").foregroundStyle(.secondary)
+                    Text(verbatim: card.explanation.meaningVI)
                         .font(.system(size: 32, weight: .bold, design: .rounded))
-                    if typing {
-                        TextField("Câu trả lời", text: $answer)
-                            .textFieldStyle(.roundedBorder).frame(maxWidth: 360).focused($focused)
-                            .disabled(revealed).onSubmit { revealed = true }
-                    }
-                    if !typing || revealed {
+                    TextField("Câu trả lời", text: $answer)
+                        .textFieldStyle(.roundedBorder).frame(maxWidth: 360).focused($focused)
+                        .disabled(revealed).onSubmit { revealed = true }
+                    if revealed {
                         if let context = card.contexts.first?.sentence ?? (card.explanation.example.isEmpty ? nil : card.explanation.example) {
                             Text(verbatim: context).font(.title3).foregroundStyle(.secondary)
                         }
-                    }
-                    if revealed {
                         Divider()
-                        if typing {
-                            Text(session.matches(answer) ? "Chính xác" : "Đáp án đã lưu").font(.headline)
-                        }
-                        Text(verbatim: typing ? card.entry.lemma : card.explanation.meaningVI)
+                        Text(session.matches(answer) ? "Chính xác" : "Đáp án đã lưu").font(.headline)
+                        Text(verbatim: card.entry.lemma)
                             .font(.title2.bold()).foregroundStyle(.teal)
                         if !card.explanation.definitionEN.isEmpty { Text(verbatim: card.explanation.definitionEN) }
                     }
@@ -71,17 +64,13 @@ struct StudyView: View {
                     .frame(maxWidth: .infinity, minHeight: 260).surface()
                 HStack(spacing: 14) {
                     if !revealed {
-                        Button(typing ? "Kiểm tra" : "Xem nghĩa") { revealed = true }
+                        Button("Kiểm tra") { revealed = true }
                             .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
-                    } else if typing {
-                        Button("Tiếp tục") { advance(session.matches(answer)) }.keyboardShortcut(.defaultAction)
                     } else {
-                        Button("Chưa nhớ") { advance(false) }.keyboardShortcut("1", modifiers: [])
-                        Button("Đã nhớ") { advance(true) }.keyboardShortcut(.defaultAction)
+                        Button("Tiếp tục") { advance(session.matches(answer)) }.keyboardShortcut(.defaultAction)
                     }
                 }.controlSize(.large)
-                Text(typing ? "Đối chiếu với từ gốc trong thư viện. Từ đồng nghĩa có thể có cách viết khác." :
-                        "Tối đa 10 thẻ ngẫu nhiên. Kết quả chỉ tính trong phiên này.")
+                Text("Luyện gõ đối chiếu với từ gốc đã lưu và không thay đổi lịch ôn FSRS.")
                     .font(.callout).foregroundStyle(.secondary)
             } else {
                 VStack(spacing: 18) {
@@ -110,6 +99,6 @@ struct StudyView: View {
     private func resetAnswer() {
         revealed = false
         answer = ""
-        focused = typing
+        focused = true
     }
 }

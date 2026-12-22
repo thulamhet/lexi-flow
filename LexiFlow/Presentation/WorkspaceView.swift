@@ -26,10 +26,12 @@ struct WorkspaceView: View {
     @Bindable var app: AppCoordinator
     @State private var selected: UUID?
     @State private var topic: String?
+    @State private var now = Date()
 
     private var items: [VocabularySense] { app.library.items }
 
     var body: some View {
+        let queue = GetDueReviews(items, at: now)
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 10) {
@@ -71,10 +73,10 @@ struct WorkspaceView: View {
                         VStack(alignment: .leading, spacing: 22) {
                             Text(app.page.rawValue).font(.largeTitle.bold())
                             switch app.page {
-                            case .overview: overview
+                            case .overview: overview(queue)
                             case .topics: topics
-                            case .practice, .review:
-                                StudyView(items: items, typing: app.page == .practice).id(app.page)
+                            case .practice: StudyView(items: items)
+                            case .review: DailyReviewView(model: app.library, queue: queue)
                             case .statistics: LibraryStatistics(items: items)
                             case .library, .settings: EmptyView()
                             }
@@ -84,6 +86,14 @@ struct WorkspaceView: View {
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
         }.onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             app.refresh()
+            now = Date()
+        }.task(id: queue.next) {
+            guard let next = queue.next else { return }
+            do {
+                try await Task.sleep(for: .seconds(max(0, next.timeIntervalSinceNow)))
+                now = Date()
+            } catch {}
+        }.onChange(of: app.page) { now = Date()
         }.frame(minWidth: 900, minHeight: 530)
             .background(Color(nsColor: .windowBackgroundColor))
     }
@@ -94,7 +104,7 @@ struct WorkspaceView: View {
         app.page = page
     }
 
-    @ViewBuilder private var overview: some View {
+    @ViewBuilder private func overview(_ queue: GetDueReviews) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 10) {
                 Text("IELTS   /   BAND 7.0").font(.caption.bold()).tracking(1.5).foregroundStyle(.mint)
@@ -110,7 +120,12 @@ struct WorkspaceView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
-                    Button("Ôn ngay  →") { navigate(.review) }
+                    if queue.due.isEmpty && queue.fresh.isEmpty, let next = queue.next {
+                        Text("Lần ôn tiếp theo · " + next.formatted(date: .abbreviated, time: .shortened))
+                        Button("Luyện gõ  →") { navigate(.practice) }
+                    } else {
+                        Button("Ôn ngay  ·  \(queue.due.count) đến hạn  ·  \(queue.fresh.count) mới") { navigate(.review) }
+                    }
                 }
             }.buttonStyle(.borderedProminent).tint(.teal).controlSize(.large)
             Spacer()

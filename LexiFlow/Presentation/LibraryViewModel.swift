@@ -1,13 +1,13 @@
 import SwiftUI
 
 @MainActor @Observable final class LibraryViewModel {
-    private let repository: any VocabularyRepository
+    private let repository: any VocabularyRepository & ReviewRepository
     private var revision = 0
     private(set) var items = [VocabularySense]()
     private(set) var loading = false
     var failure: String?
 
-    init(repository: any VocabularyRepository) { self.repository = repository }
+    init(repository: any VocabularyRepository & ReviewRepository) { self.repository = repository }
 
     func save(_ value: Explanation, selection: CapturedText) async throws {
         try await SaveVocabulary(repository: repository)(value, selection: selection)
@@ -32,6 +32,29 @@ import SwiftUI
         } catch {
             if request == revision { failure = "Không thể đọc thư viện." }
         }
+    }
+
+    private(set) var reviewing = false
+
+    func rate(_ card: VocabularySense, _ rating: ReviewRating) async throws {
+        guard !reviewing else { throw ReviewError.stale }
+        reviewing = true
+        defer { reviewing = false }
+        do {
+            let next = try await SubmitReview(repository: repository)(card, rating: rating, at: Date())
+            if loading {
+                await refresh()
+            } else if let index = items.firstIndex(where: { $0.id == card.id }) {
+                items[index].review = next
+            }
+        } catch {
+            await refresh()
+            throw error
+        }
+    }
+
+    func history(_ id: UUID) async throws -> [ReviewEvent] {
+        try await repository.history(senseID: id)
     }
 
     func toggle(_ entry: VocabularyEntry) async {

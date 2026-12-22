@@ -18,6 +18,7 @@
 		332E86CC801F31A1F266F316 /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B591DA9A8D3D768D899311 /* LookupViewModel.swift */; };
 		36FBC58544B3FE0DAE3F5F24 /* ReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527BEE5995BDF69A1E7D9870 /* ReviewTests.swift */; };
 		3B85348485B8850823C41658 /* StudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5771C8219ED9C10BC6CAA2D1 /* StudyTests.swift */; };
+		507A87F78BF33071DF3E45F9 /* DailyReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F6078825EFC56AF0706FE4 /* DailyReviewView.swift */; };
 		563660767BAD389FA815BBF5 /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086F728E80CC23AA6B3A915C /* AppleVocabulary.swift */; };
 		5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180D187409AAD0E59A929101 /* MenuBarView.swift */; };
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
@@ -73,6 +74,7 @@
 		29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexiFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3058E433DFD3634BF79001B9 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		527BEE5995BDF69A1E7D9870 /* ReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTests.swift; sourceTree = "<group>"; };
+		56F6078825EFC56AF0706FE4 /* DailyReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReviewView.swift; sourceTree = "<group>"; };
 		5771C8219ED9C10BC6CAA2D1 /* StudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTests.swift; sourceTree = "<group>"; };
 		5D9A355E4FE233592CEB65DD /* ClipboardSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardSnapshot.swift; sourceTree = "<group>"; };
 		6481D57317214A1EDDD309E0 /* Pronunciation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pronunciation.swift; sourceTree = "<group>"; };
@@ -190,6 +192,7 @@
 		7E817A9551746720E7BCDFFF /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				56F6078825EFC56AF0706FE4 /* DailyReviewView.swift */,
 				0F77D5BED2826CAD2821E967 /* LibraryStatistics.swift */,
 				94DC9907F7B3B0592CA53138 /* LibraryView.swift */,
 				8F1545302D93874833C32663 /* LibraryViewModel.swift */,
@@ -327,6 +330,7 @@
 				1F7F55B4164334A9DDD2C2D4 /* CaptureSelectedText.swift in Sources */,
 				D08CB8272D64B969CE131102 /* ClipboardSnapshot.swift in Sources */,
 				292023170AB18821E23E98AC /* ClipboardTextCapture.swift in Sources */,
+				507A87F78BF33071DF3E45F9 /* DailyReviewView.swift in Sources */,
 				10D666285911644491B72091 /* FSRS.swift in Sources */,
 				FEF8848059ABC1CA6AFD1BC7 /* GlobalMouseMonitor.swift in Sources */,
 				0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */,
