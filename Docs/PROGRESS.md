@@ -18,3 +18,7 @@ The TextEdit panel showed ngân hàng for “The bank approved her loan.” abou
 ## 2026-12-22 · Phrase lookup
 
 Option on drag release requests the selection. The focused web area can supply the complete phrase across inline nodes or when its direct parent is the hit scroll area. Tested on Edge local HTML. “take into account” displayed “xem xét” with sentence context in plain text and without context across italic text. Double-click on bank showed ngân hàng in 1.18 s and details in 9.70 s. 14 tests passed and Release built. Study4 and the scroll-only fallback remain unverified end to end.
+
+## 2026-12-22 · Local vocabulary library
+
+Debug and Release passed, including 17 tests. An isolated macOS UI run pressed Lưu từ and verified the saved meaning and source section. The installed app retained Accessibility permission. The first-save refresh fix has a separate integration test. No user library was seeded.

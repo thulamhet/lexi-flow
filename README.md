@@ -33,3 +33,9 @@ The panel shows the Vietnamese meaning as soon as that field arrives. You can di
 ## Look up a phrase
 
 Select a phrase by dragging, then hold Option (⌥) as you release the mouse. Ordinary highlighting stays silent. The menu toggle “Double-click & ⌥ Drag” controls both gestures. Phrase lookup only uses Accessibility and never simulates Copy. A selection spanning formatted text may lack a source sentence.
+
+## Saved vocabulary
+
+After the full explanation appears, choose **Lưu từ**. The book menu opens **Thư viện từ vựng**. Search by word, selected form, meaning, definition or topic. Sort by newest or A–Z. Stars apply to all meanings of a lemma. Deleting a meaning removes its saved sources after confirmation.
+
+Saved explanations, selection, source app identifier, optional sentence and timestamp persist locally in SwiftData. No iCloud sync or source URL capture yet. Check AI output before saving.

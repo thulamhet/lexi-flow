@@ -7,3 +7,5 @@
 5. Distribution and refinement.
 
 Phase 1 implemented. See PROGRESS.md for measured local inference results and remaining browser checks. Phase 2 storage and sync have not started.
+
+Phase 2 local saves and browsing implemented. Editing, private CloudKit synchronization, conflict reconciliation and two-device verification remain open.

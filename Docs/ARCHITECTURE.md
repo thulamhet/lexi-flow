@@ -10,3 +10,7 @@ The AX worker requests a bounded range around the selection when supported. The 
 ## Progressive display
 
 A single local chat request streams newline-delimited JSON. The ordered schema places meaningVI first. OllamaStream decodes a complete field at a JSON boundary before notifying the UI. The coordinator checks focus and the request ID for previews and final updates. Only a complete validated explanation enters the memory cache. A provider that sends the meaning last still displays the final result. Partial streams and cancellation do not create cache hits.
+
+## Local library
+
+AppContainer injects LocalVocabulary through LibraryViewModel. A dedicated actor opens SwiftData lazily and uses one context per operation. EntryRecord, SenseRecord and ContextRecord reference parent UUIDs. Explicit saves match lemma, part of speech and Vietnamese gloss after normalization. Repeated selections with the same sentence and app are ignored. A different source adds a context. The first explanation is retained. The library loads into memory for search on opening.
