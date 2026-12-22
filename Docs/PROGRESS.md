@@ -33,3 +33,7 @@ On this M1 16 GB Mac the default on-device Apple model reported available and su
 | Qwen3 4B | 0.93 s | 9.96 s | 10/10 | 8/10 |
 
 Apple's first preview took 6.73 s. It distinguished both senses of bank and address, but translated issue permits as xuất phát and gave /bɛə/ for the whole phrase bear in mind. The keyword count is not a quality score. No comparable peak memory or formal IPA accuracy measurement was obtained. Ollama reported a 2.7 GB model allocation. Keep Qwen as the default for preview speed. Apple Intelligence is opt-in.
+
+## 2026-12-22 · Thích Học SQLite
+
+155,139 entries, 147,192 distinct headwords and 285,412 distinct normalized search forms. SQLite integrity check passed. On the development Mac, 100 indexed reads across five queries measured median 0.27 ms and p95 0.89 ms excluding UI and capture. TextEdit showed sứa after 0.43 s on a successful retry following a blocked selection. With the original bottle sentence, raw previews were sứa (Qwen3 4B) and sứa biển (Apple). Both final grounded meanings were sứa. Debug tests passed 24/24 including offline disk persistence and enrichment. Release built. Browser timings remain unverified.

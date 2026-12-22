@@ -8,3 +8,5 @@ Keep Apple Development signing stable across generated projects. Use local Qwen3
 Local saves require the full validated result and an explicit click. This keeps incomplete inferences out of the library. Conservative gloss matching can separate paraphrases. CloudKit is disabled until signing entitlements and cross-device reconciliation are ready.
 
 Apple Intelligence is optional on macOS 26 and newer. Check device availability and Vietnamese support before use. The provider uses a fresh on-device session per lookup, typed generation and shared output validation. No automatic failover. Provider choice is device-local.
+
+Dictionary lookup precedes local AI. A sole Vietnamese gloss takes precedence for the displayed and saved meaning. With multiple senses AI can propose a different contextual gloss. Dictionary rows stay available independently. A dictionary may omit senses, and the model may still generate incorrect examples. Offline-only mode skips inference even on a miss. This supersedes the earlier full-response requirement for dictionary saves.

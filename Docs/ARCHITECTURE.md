@@ -14,3 +14,7 @@ A single local chat request streams newline-delimited JSON. The ordered schema p
 ## Local library
 
 AppContainer injects LocalVocabulary through LibraryViewModel. A dedicated actor opens SwiftData lazily and uses one context per operation. EntryRecord, SenseRecord and ContextRecord reference parent UUIDs. Explicit saves match lemma, part of speech and Vietnamese gloss after normalization. Repeated selections with the same sentence and app are ignored. A different source adds a context. The first explanation is retained. The library loads into memory for search on opening.
+
+## Offline dictionary
+
+SQLiteDictionary opens the bundled file read-only on its actor. The forms primary key indexes normalized surface forms, ranking exact matches before inflections. A dictionary card can be saved before inference. A later explicit save of the same lemma, part and meaning can fill in the AI details. The SwiftData store stays separate. The provider cache includes the optional dictionary hints. The standalone model evaluation tool measures providers without dictionary hints.
