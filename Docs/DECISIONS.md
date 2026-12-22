@@ -22,3 +22,5 @@ Pin swift-fsrs 6.0.0 in project.yml and commit Package.resolved. Select defaultW
 The package rounds intermediate values to eight decimals. Test exact deadlines and allow small errors in the ten-rating reference sequence. Future very long sequences can diverge near rounding thresholds. Avoid rebuilding existing snapshots on upgrade.
 
 Use saved source sentences for cloze prompts. Accept the captured inflection, even if it differs from the dictionary lemma. An alternative answer can fit the sentence, so only the learner's explicit rating updates FSRS. Missing or unusable context falls back to recognition to keep every due card accessible.
+
+Keep the original sense UUID when editing. Reject collisions on normalized lemma, part of speech and gloss instead of merging independent review histories. An optional manuallyEdited flag prevents automatic enrichment from replacing user edits. Existing records without this flag retain the previous enrichment behavior.

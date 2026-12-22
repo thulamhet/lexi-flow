@@ -53,3 +53,7 @@ Replaced the custom memory formulas with swift-fsrs 6.0.0. A temporary compariso
 ## 2026-12-22 · Contextual fill-in review
 
 Debug passed 35 tests and Release built. A temporary macOS library used the supplied jellyfish sentence to verify the masked prompt, correct and incorrect responses, one explicit FSRS rating and fallback for a missing sentence. Checking an incorrect answer without rating recorded zero events. Opened the installed app in Điền từ mode and confirmed the two saved meanings and zero review events remained unchanged. Live Study4 capture was outside this check.
+
+## 2026-12-22 · Saved lookup and editing
+
+38 tests passed and Release built. Verified two senses and a rating after opening a pre-edit test store. An isolated macOS panel displayed both meanings of mitigate for mitigated, opened the reviewed sense, saved a corrected gloss and retained its progress. The installed library exposed the edit button and retained three senses, three contexts and zero reviews. No edits were made to the user's vocabulary.

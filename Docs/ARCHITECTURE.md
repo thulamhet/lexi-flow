@@ -32,3 +32,7 @@ The scheduler accepts explicit dates. ReviewRecord stores fractional scheduled d
 SwiftFSRSScheduler is the only adapter that imports FSRS. The repository exposes its scheduler through the domain contract so previews and writes use the same configuration. Card conversion is transient. Stored ReviewState and ReviewEvent values retain their original formats. Existing due dates remain untouched until a rating is submitted.
 
 ClozeExercise searches saved contexts in repository order for a sentence containing the selected surface form as a whole word or phrase. It masks every matching occurrence and skips prompts with no remaining letters. DailyReviewView uses the same sense queue and rating action in both modes. Typed responses stay in view state and are discarded when the card or mode changes.
+
+## Saved lookup and editing
+
+LookupView runs a cancellable task keyed by selected form, resolved lemmas and library revision. LocalVocabulary fetches matching entries, senses and progress without loading source contexts. Clicking a saved row opens a fresh library view focused on its UUID. SenseEdit applies validated fields to the current payload inside the repository actor.
