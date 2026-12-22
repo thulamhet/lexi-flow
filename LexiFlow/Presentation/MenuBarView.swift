@@ -10,7 +10,8 @@ struct MenuBarView: View {
             Button("Enable Accessibility…") { model.request() }
         }
         Button("Check Permission") { model.refresh() }
-        Toggle("Automatic Double-click", isOn: $model.enabled)
+        Toggle("Double-click & ⌥ Drag", isOn: $model.enabled)
+        Text("Hold ⌥ when releasing a selection to look up a phrase.")
         Menu("Ollama · \(model.lookup.model)") {
             Text(model.lookup.status)
             Button("Refresh Local Models") { Task { await model.lookup.refresh() } }

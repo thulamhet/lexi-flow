@@ -4,6 +4,7 @@ struct Target: Sendable, Equatable {
     let pid: Int32
     let bundle: String
     let point: CGPoint
+    var isDrag = false
 }
 
 struct CapturedText: Sendable {

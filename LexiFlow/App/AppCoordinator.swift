@@ -74,7 +74,7 @@ import SwiftUI
 
     func receive(_ target: Target?) {
         pending?.cancel()
-        if target != nil { diagnose("Double-click received") }
+        if target != nil { diagnose("Lookup gesture received") }
         active = nil
         panel.hide()
         guard let target, !excluded.contains(target.bundle), enabled, AccessibilityPermission.granted else { return }
@@ -95,7 +95,7 @@ import SwiftUI
                 case .blocked: return
                 case .warmingUp: continue
                 case .unsupported:
-                    guard attempt == 2, fallback else { continue }
+                    guard attempt == 2, fallback, !target.isDrag else { continue }
                     let copied = await clipboard.read(target: target) { self.current(id, target) && self.fallback }
                     guard let copied, current(id, target), fallback else { return }
                     let item = CapturedText(text: copied, source: target.bundle, method: .clipboard)

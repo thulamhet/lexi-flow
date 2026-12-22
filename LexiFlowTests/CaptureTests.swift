@@ -45,3 +45,13 @@ import Foundation
     #expect(SentenceContext.extract("bank", from: text, selection: range) == "We sat on the river bank.")
     #expect(SentenceContext.extract("bank", from: text, selection: NSRange(location: 1, length: 4)) == nil)
 }
+
+@MainActor @Test func phraseGestureRequiresIntentAndSameProcess() {
+    let start = Target(pid: 1, bundle: "app", point: .zero)
+    let end = Target(pid: 1, bundle: "app", point: CGPoint(x: 100, y: 2))
+    let other = Target(pid: 2, bundle: "app", point: end.point)
+    #expect(GlobalMouseMonitor.selectionStart(from: start, to: end, option: true)?.isDrag == true)
+    #expect(GlobalMouseMonitor.selectionStart(from: start, to: end, option: false) == nil)
+    #expect(GlobalMouseMonitor.selectionStart(from: start, to: start, option: true) == nil)
+    #expect(GlobalMouseMonitor.selectionStart(from: start, to: other, option: true) == nil)
+}
