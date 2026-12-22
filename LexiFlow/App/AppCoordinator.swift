@@ -57,7 +57,16 @@ import SwiftUI
 
     var page = WorkspacePage.overview
 
-    func openLibrary(_ destination: WorkspacePage = .library) {
+    var selectedSense: UUID?
+    var topicFilter: String?
+    private(set) var librarySession = UUID()
+
+    func openLibrary(_ destination: WorkspacePage = .library, sense: UUID? = nil) {
+        if let sense {
+            selectedSense = sense
+            topicFilter = nil
+            librarySession = UUID()
+        }
         page = destination
         receive(nil)
         if libraryWindow == nil {

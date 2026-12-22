@@ -24,8 +24,6 @@ enum WorkspacePage: String, CaseIterable {
 
 struct WorkspaceView: View {
     @Bindable var app: AppCoordinator
-    @State private var selected: UUID?
-    @State private var topic: String?
     @State private var now = Date()
 
     private var items: [VocabularySense] { app.library.items }
@@ -58,7 +56,8 @@ struct WorkspaceView: View {
             Divider()
             Group {
                 if app.page == .library {
-                    LibraryView(model: app.library, selected: $selected, topic: $topic)
+                    LibraryView(model: app.library, selected: $app.selectedSense, topic: $app.topicFilter)
+                        .id(app.librarySession)
                 } else if app.page == .settings {
                     WorkspaceSettings(model: app)
                 } else if let failure = app.library.failure {
@@ -99,8 +98,8 @@ struct WorkspaceView: View {
     }
 
     private func navigate(_ page: WorkspacePage, sense: UUID? = nil, filter: String? = nil) {
-        selected = sense
-        topic = filter
+        app.selectedSense = sense
+        app.topicFilter = filter
         app.page = page
     }
 
