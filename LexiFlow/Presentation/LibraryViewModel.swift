@@ -14,6 +14,11 @@ import SwiftUI
         if revision > 0 { await refresh() }
     }
 
+    func saveDictionary(_ entry: DictionaryEntry, meaning: String, selection: CapturedText) async throws {
+        try await SaveVocabulary(repository: repository).saveDictionary(entry, meaning: meaning, selection: selection)
+        if revision > 0 { await refresh() }
+    }
+
     func refresh() async {
         revision += 1
         let request = revision
