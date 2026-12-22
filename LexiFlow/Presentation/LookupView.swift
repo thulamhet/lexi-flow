@@ -243,27 +243,27 @@ struct ExplanationDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if entry.example.isEmpty {
-                Label("Thích Học", systemImage: "book.closed").foregroundStyle(.secondary)
-                Text(verbatim: [entry.partOfSpeech, entry.phonetic].filter { !$0.isEmpty }.joined(separator: " · "))
-                if !entry.definitionEN.isEmpty { Text(verbatim: entry.definitionEN) }
-            } else {
-                HStack {
-                    Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic)")
-                    Spacer()
+            HStack {
+                Text(verbatim: [entry.lemma, entry.partOfSpeech, entry.phonetic]
+                    .filter { !$0.isEmpty }.joined(separator: " · "))
+                Spacer()
+                if !entry.cefrEstimate.isEmpty {
                     Text("≈ \(entry.cefrEstimate)").font(.caption.bold()).padding(.horizontal, 7)
                         .padding(.vertical, 3).background(.teal.opacity(0.12), in: Capsule()).help("CEFR ước lượng")
-                }.foregroundStyle(.secondary)
-                Text(verbatim: entry.definitionEN)
+                } else {
+                    Label("Thích Học", systemImage: "book.closed")
+                }
+            }.foregroundStyle(.secondary)
+            if !entry.definitionEN.isEmpty { Text(verbatim: entry.definitionEN) }
+            if !entry.example.isEmpty {
                 Divider()
-                Text("Ví dụ IELTS").font(.headline)
+                Text("Ví dụ").font(.headline)
                 Text(verbatim: entry.example).italic()
-                Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
-                Divider()
-                line("Cụm từ", entry.collocations)
-                line("Đồng nghĩa", entry.synonyms)
-                line("Chủ đề", entry.topics)
+                if !entry.exampleTranslation.isEmpty { Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary) }
             }
+            if !entry.collocations.isEmpty { line("Cụm từ", entry.collocations) }
+            if !entry.synonyms.isEmpty { line("Đồng nghĩa", entry.synonyms) }
+            if !entry.topics.isEmpty { line("Chủ đề", entry.topics) }
         }
     }
 
