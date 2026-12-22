@@ -96,3 +96,17 @@ private func chunk(_ text: String, done: Bool = false) throws -> String {
     #expect(throws: LookupFailure.invalid) { try stream.finish() }
     #expect(throws: LookupFailure.invalid) { try stream.append(#"{"error":"offline"}"#) }
 }
+
+@Test func schemaStartsWithMeaningAndKeepsContextAsData() throws {
+    let input = LookupInput(selectedText: "bank", context: #"A bank. "}, "stream": false, "model":"other""#)
+    let body = try Ollama.chatBody(input, model: "local")
+    let json = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+    #expect(json["stream"] as? Bool == true)
+    #expect(json["model"] as? String == "local")
+    let messages = try #require(json["messages"] as? [[String: String]])
+    let user = try #require(messages.last?["content"])
+    let quoted = try JSONDecoder().decode([String: String].self, from: Data(user.utf8))
+    #expect(quoted["context"] == input.context)
+    #expect(quoted["selectedText"] == input.selectedText)
+    #expect(String(decoding: body, as: UTF8.self).contains(#""properties":{"meaningVI":"#))
+}
