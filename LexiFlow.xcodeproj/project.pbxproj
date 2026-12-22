@@ -43,6 +43,7 @@
 		B3E12466BF2EB497A0B21357 /* SwiftFSRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B28C273F9D2935096627AE /* SwiftFSRSScheduler.swift */; };
 		B5546973889E126193D281DF /* DictionaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699058F30EBF8CC49DA950E5 /* DictionaryTests.swift */; };
 		B686D1065AED6EADC265BC26 /* LibraryStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77D5BED2826CAD2821E967 /* LibraryStatistics.swift */; };
+		BCEA60F8F8844C53F0CD30A0 /* GoalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D93AD81F8D5D3D6F5A528 /* GoalViews.swift */; };
 		BD537B14CBB2F3175B50E02A /* SenseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5FD81C9F8E6275A4EA5CC6D /* SenseEditor.swift */; };
 		C59A0509254B9BB682800792 /* SenseEditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E210E7049F8E7991E3C2F3B /* SenseEditTests.swift */; };
 		C6424D9648CC41079CBFAC4E /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FFC8F45ED47AE4E5A867C3 /* Review.swift */; };
@@ -114,6 +115,7 @@
 		C45209A0413DC9916F9516E8 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
 		C7E30BDB31B4945030F78804 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVocabulary.swift; sourceTree = "<group>"; };
+		CD8D93AD81F8D5D3D6F5A528 /* GoalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalViews.swift; sourceTree = "<group>"; };
 		D39BA5389ADE3C1DA23B9BA9 /* DictionaryCredits.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = DictionaryCredits.txt; sourceTree = "<group>"; };
 		D422F733D63518481C093D76 /* SenseEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SenseEdit.swift; sourceTree = "<group>"; };
 		D508D84917213AB24CD2CFB9 /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
@@ -230,6 +232,7 @@
 			isa = PBXGroup;
 			children = (
 				56F6078825EFC56AF0706FE4 /* DailyReviewView.swift */,
+				CD8D93AD81F8D5D3D6F5A528 /* GoalViews.swift */,
 				0F77D5BED2826CAD2821E967 /* LibraryStatistics.swift */,
 				94DC9907F7B3B0592CA53138 /* LibraryView.swift */,
 				8F1545302D93874833C32663 /* LibraryViewModel.swift */,
@@ -379,6 +382,7 @@
 				507A87F78BF33071DF3E45F9 /* DailyReviewView.swift in Sources */,
 				10D666285911644491B72091 /* FSRS.swift in Sources */,
 				FEF8848059ABC1CA6AFD1BC7 /* GlobalMouseMonitor.swift in Sources */,
+				BCEA60F8F8844C53F0CD30A0 /* GoalViews.swift in Sources */,
 				0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */,
 				C909CA29A5B530B7144840AA /* Library.swift in Sources */,
 				B686D1065AED6EADC265BC26 /* LibraryStatistics.swift in Sources */,

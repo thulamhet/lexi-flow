@@ -24,6 +24,7 @@ enum WorkspacePage: String, CaseIterable {
 
 struct WorkspaceView: View {
     @Bindable var app: AppCoordinator
+    @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
     @State private var now = Date()
 
     private var items: [VocabularySense] { app.library.items }
@@ -70,7 +71,14 @@ struct WorkspaceView: View {
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 22) {
-                            Text(app.page.rawValue).font(.largeTitle.bold())
+                            HStack {
+                                Text(app.page.rawValue).font(.largeTitle.bold())
+                                Spacer()
+                                if app.page == .review, let activity = app.library.activity {
+                                    ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords),
+                                                   streak: activity.streak(asOf: now).current)
+                                }
+                            }
                             switch app.page {
                             case .overview: overview(queue)
                             case .topics: topics
@@ -114,8 +122,22 @@ struct WorkspaceView: View {
     @ViewBuilder private func overview(_ queue: GetDueReviews) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 10) {
-                Text("IELTS   /   BAND 7.0").font(.caption.bold()).tracking(1.5).foregroundStyle(.mint)
-                Text(items.isEmpty ? "Lưu từ đầu tiên" : "Tiếp tục học từ vựng").font(.title.bold())
+                if let activity = app.library.activity {
+                    let day = activity.counts(on: now)
+                    let goal = DailyGoal(target: target, learned: day.newWords)
+                    let streak = activity.streak(asOf: now).current
+                    HStack(spacing: 12) {
+                        Label("Chuỗi \(streak) ngày", systemImage: "flame.fill").foregroundStyle(.orange)
+                        Text("Hôm nay · \(day.reviews) lượt ôn").foregroundStyle(.mint)
+                    }.font(.headline)
+                    Text(items.isEmpty ? "Lưu từ đầu tiên" : goal.remaining == 0 ? "Đã đạt mục tiêu hôm nay!" :
+                        "Còn \(goal.remaining) từ mới để đạt mục tiêu").font(.title.bold())
+                    if day.reviews == 0 && streak > 0 {
+                        Text("Chấm một thẻ hôm nay để giữ chuỗi.").font(.callout)
+                    }
+                } else if !app.library.loading {
+                    Button("Tải lại tiến độ") { Task { await app.library.refresh() } }
+                }
                 if items.isEmpty {
                     if !app.trusted {
                         Text("Cấp quyền Trợ năng để đọc từ bạn chọn.")
@@ -136,9 +158,11 @@ struct WorkspaceView: View {
                 }
             }.buttonStyle(.borderedProminent).tint(.teal).controlSize(.large)
             Spacer()
-            Image(systemName: "books.vertical.fill").font(.system(size: 76))
-                .foregroundStyle(.mint, .white, .teal).rotationEffect(.degrees(9)).padding(.horizontal, 18)
-                .accessibilityHidden(true)
+            if let activity = app.library.activity {
+                Button { navigate(.settings) } label: {
+                    GoalRing(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords))
+                }.buttonStyle(.plain).help("Đổi mục tiêu hằng ngày").padding(.horizontal, 12)
+            }
         }.padding(26).foregroundStyle(.white).environment(\.colorScheme, .dark)
             .background(Color(red: 0.05, green: 0.23, blue: 0.26), in: RoundedRectangle(cornerRadius: 18))
         HStack(spacing: 14) {
