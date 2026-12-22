@@ -9,6 +9,7 @@ import SwiftUI
         try await repository.saved(lemmas: lemmas)
     }
 
+    private(set) var activity: StudyActivity?
     private(set) var items = [VocabularySense]()
     private(set) var loading = false
     var failure: String?
@@ -36,6 +37,11 @@ import SwiftUI
             items = results
             savedRevision += 1
             failure = nil
+            let calendar = Calendar.current
+            if activity?.calendar != calendar {
+                let summary = try? await repository.activity(calendar: calendar)
+                if request == revision { activity = summary }
+            }
         } catch {
             if request == revision { failure = "Không thể đọc thư viện." }
         }
@@ -51,10 +57,12 @@ import SwiftUI
         defer { reviewing = false }
         do {
             let next = try await SubmitReview(repository: repository)(card, rating: rating, at: Date())
-            if loading {
+            if loading || activity?.calendar != Calendar.current {
+                activity = nil
                 await refresh()
             } else if let index = items.firstIndex(where: { $0.id == card.id }) {
                 items[index].review = next
+                activity?.record(entryID: card.entry.id, at: next.lastReview)
                 savedRevision += 1
             }
         } catch {
@@ -82,6 +90,7 @@ import SwiftUI
     func delete(_ sense: VocabularySense) async {
         do {
             try await repository.delete(senseID: sense.id)
+            activity = nil
             await refresh()
         } catch { failure = "Không thể xóa nghĩa này." }
     }

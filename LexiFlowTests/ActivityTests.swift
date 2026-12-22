@@ -81,3 +81,28 @@ import Testing
     #expect(remaining.streak(asOf: today).current == 1)
     #expect(remaining.counts(on: today).newWords == 1)
 }
+
+@MainActor @Test func activityOnlyUpdatesAfterSuccessfulRatings() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let model = LibraryViewModel(repository: LocalVocabulary(url: folder.appendingPathComponent("Daily.store")))
+    await model.refresh()
+    let word = DictionaryEntry(lemma: "bank", part: "noun", ipa: "", meanings: ["bờ", "ngân hàng"], definitions: [])
+    for meaning in word.meanings {
+        try await model.saveDictionary(word, meaning: meaning, selection: CapturedText(text: "bank", source: "test", method: .accessibility))
+    }
+    #expect(model.activity?.counts(on: Date()).newWords == 0)
+    let first = try #require(model.items.first)
+    let second = try #require(model.items.last)
+    try await model.rate(first, .again)
+    #expect(model.activity?.counts(on: Date()) == .init(newWords: 1, reviews: 1))
+    do {
+        try await model.rate(first, .good)
+        Issue.record("Stale rating accepted")
+    } catch ReviewError.stale {}
+    try await model.rate(second, .easy)
+    #expect(model.activity?.counts(on: Date()) == .init(newWords: 1, reviews: 2))
+    await model.delete(first)
+    #expect(model.activity?.counts(on: Date()) == .init(newWords: 1, reviews: 1))
+}

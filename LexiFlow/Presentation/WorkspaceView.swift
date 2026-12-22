@@ -86,6 +86,14 @@ struct WorkspaceView: View {
         }.onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             app.refresh()
             now = Date()
+            if app.library.activity?.calendar.timeZone != Calendar.current.timeZone, !app.library.loading {
+                Task { await app.library.refresh() }
+            }
+        }.onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            now = Date()
+        }.onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            now = Date()
+            Task { await app.library.refresh() }
         }.task(id: queue.next) {
             guard let next = queue.next else { return }
             do {
