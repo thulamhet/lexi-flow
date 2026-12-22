@@ -15,6 +15,7 @@
 		292023170AB18821E23E98AC /* ClipboardTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C08F3FD2F836FD454CBDF5F /* ClipboardTextCapture.swift */; };
 		2B4189FA0BDB2514B8304A82 /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */; };
 		332E86CC801F31A1F266F316 /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B591DA9A8D3D768D899311 /* LookupViewModel.swift */; };
+		563660767BAD389FA815BBF5 /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086F728E80CC23AA6B3A915C /* AppleVocabulary.swift */; };
 		5A717670D219BFBEE7B30D23 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180D187409AAD0E59A929101 /* MenuBarView.swift */; };
 		5DB8D96379423BDDCB0939E2 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */; };
 		6E08C7766526D295F67BFF22 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FC9485C7503ADAFB97D90A /* LookupTests.swift */; };
@@ -47,6 +48,7 @@
 
 /* Begin PBXFileReference section */
 		0632F217983530722A1C11D7 /* LibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryTests.swift; sourceTree = "<group>"; };
+		086F728E80CC23AA6B3A915C /* AppleVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleVocabulary.swift; sourceTree = "<group>"; };
 		0D8B45E235D81EF132A707C6 /* LookupVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupVocabulary.swift; sourceTree = "<group>"; };
 		150EAB47AA4BB6B1DA2E320E /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
 		180D187409AAD0E59A929101 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
@@ -167,6 +169,7 @@
 		ED714AB712A99356D5D15845 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				086F728E80CC23AA6B3A915C /* AppleVocabulary.swift */,
 				CB51A128A42BFD34E18A69D8 /* LocalVocabulary.swift */,
 				2533BDDB8410250EF3B57198 /* MemoryCache.swift */,
 				B3B08374C0C0E1148941B859 /* Ollama.swift */,
@@ -260,6 +263,7 @@
 				DC893810D618533FB6771DDC /* AccessibilityPermission.swift in Sources */,
 				A0596AD7FB94AA0EE553DC84 /* AccessibilityTextCapture.swift in Sources */,
 				E92F68578A0CE308A17087F7 /* AppCoordinator.swift in Sources */,
+				563660767BAD389FA815BBF5 /* AppleVocabulary.swift in Sources */,
 				1F7F55B4164334A9DDD2C2D4 /* CaptureSelectedText.swift in Sources */,
 				D08CB8272D64B969CE131102 /* ClipboardSnapshot.swift in Sources */,
 				292023170AB18821E23E98AC /* ClipboardTextCapture.swift in Sources */,
