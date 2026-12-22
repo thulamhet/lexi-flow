@@ -63,4 +63,8 @@ Select a phrase by dragging, then hold Option (⌥) as you release the mouse. Or
 
 After the full explanation appears, choose **Lưu từ**. The book menu opens **Thư viện từ vựng**. Search by word, selected form, meaning, definition or topic. Sort by newest or A–Z. Stars apply to all meanings of a lemma. Deleting a meaning removes its saved sources after confirmation.
 
+Lookups show **Đã lưu** when the selected text or a resolved dictionary lemma matches saved vocabulary. Click a saved meaning to see its sources and review history in the library. Dictionary inflection coverage varies by word. The bookmark remains available for adding another source or saving a different meaning.
+
+Select a meaning in **Từ vựng** and click the pencil or press ⌘E. Edit the Vietnamese gloss, English definition, example, translation or comma-separated IELTS topics. Choose **Lưu thay đổi**. The same sense keeps its source contexts and FSRS history. Changing the gloss changes its duplicate key. Saving the old gloss again creates a separate sense.
+
 Saved explanations, selection, source app identifier, optional sentence and timestamp persist locally in SwiftData. No iCloud sync or source URL capture yet. Check AI output before saving.

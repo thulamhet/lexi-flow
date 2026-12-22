@@ -8,7 +8,7 @@
 
 Phase 1 implemented. See PROGRESS.md for measured local inference results and remaining browser checks.
 
-Phase 2 local saves and browsing implemented. Editing, private CloudKit synchronization, conflict reconciliation and two-device verification remain open.
+Phase 2 local saves, browsing, saved-sense recognition and editing implemented. Private CloudKit synchronization, conflict reconciliation and two-device verification remain open.
 
 Phase 3 local swift-fsrs scheduling, per-sense events, review history and counts are implemented. Next, validate event import and replay with private CloudKit on two Macs. Daily reminders remain optional.
 
