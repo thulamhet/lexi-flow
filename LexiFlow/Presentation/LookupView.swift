@@ -18,13 +18,19 @@ struct LookupView: View {
                     .buttonStyle(.plain).accessibilityLabel("Đóng")
             }
             switch state {
-            case .loading: progress("Đang tra trên máy…")
+            case .loading:
+                source
+                progress("Đang tra trên máy…")
             case .meaning(let meaning):
                 meaningText(meaning)
                 source
                 progress("Đang tải ví dụ và cách dùng…")
-            case .empty: Text("Chưa có kết quả. Chọn lại từ để thử lại.")
-            case .failed(let message): Text(verbatim: message).foregroundStyle(.secondary)
+            case .empty:
+                source
+                Text("Chưa có kết quả. Chọn lại từ để thử lại.")
+            case .failed(let message):
+                source
+                Text(verbatim: message).foregroundStyle(.secondary)
             case .ready(let entry):
                 meaningText(entry.meaningVI)
                 ScrollView {
