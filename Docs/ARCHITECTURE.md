@@ -18,3 +18,7 @@ AppContainer injects LocalVocabulary through LibraryViewModel. A dedicated actor
 ## Offline dictionary
 
 SQLiteDictionary opens the bundled file read-only on its actor. The forms primary key indexes normalized surface forms, ranking exact matches before inflections. A dictionary card can be saved before inference. A later explicit save of the same lemma, part and meaning can fill in the AI details. The SwiftData store stays separate. The provider cache includes the optional dictionary hints. The standalone model evaluation tool measures providers without dictionary hints.
+
+## Workspace
+
+AppCoordinator retains one NSWindow hosting WorkspaceView. The menu and settings share LookupOptions. The overview, topic filters, library and seven-day chart read the same LibraryViewModel. StudySession holds a temporary snapshot of senses for recognition and typed recall. No practice results are written to SwiftData.

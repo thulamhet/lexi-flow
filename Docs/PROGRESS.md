@@ -37,3 +37,7 @@ Apple's first preview took 6.73 s. It distinguished both senses of bank and addr
 ## 2026-12-22 · Thích Học SQLite
 
 155,139 entries, 147,192 distinct headwords and 285,412 distinct normalized search forms. SQLite integrity check passed. On the development Mac, 100 indexed reads across five queries measured median 0.27 ms and p95 0.89 ms excluding UI and capture. TextEdit showed sứa after 0.43 s on a successful retry following a blocked selection. With the original bottle sentence, raw previews were sứa (Qwen3 4B) and sứa biển (Apple). Both final grounded meanings were sứa. Debug tests passed 24/24 including offline disk persistence and enrichment. Release built. Browser timings remain unverified.
+
+## 2026-12-22 · Main window
+
+Added overview, library navigation, topic filters, flashcards, typed recall, seven-day statistics and settings. Debug passed 25/25 tests and Release built. Checked light and dark layouts with an isolated sample library. Opened the installed Debug app from the menu and verified all seven sidebar destinations through Accessibility. Session scoring is temporary. Full keyboard interaction and review persistence remain unverified.

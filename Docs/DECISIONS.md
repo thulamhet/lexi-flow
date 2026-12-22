@@ -10,3 +10,5 @@ Local saves require the full validated result and an explicit click. This keeps 
 Apple Intelligence is optional on macOS 26 and newer. Check device availability and Vietnamese support before use. The provider uses a fresh on-device session per lookup, typed generation and shared output validation. No automatic failover. Provider choice is device-local.
 
 Dictionary lookup precedes local AI. A sole Vietnamese gloss takes precedence for the displayed and saved meaning. With multiple senses AI can propose a different contextual gloss. Dictionary rows stay available independently. A dictionary may omit senses, and the model may still generate incorrect examples. Offline-only mode skips inference even on a miss. This supersedes the earlier full-response requirement for dictionary saves.
+
+Statistics count distinct entry IDs by local creation day. A second meaning of the same word gets its own flashcard. Session results stay ephemeral until review event reconciliation and scheduling are implemented.

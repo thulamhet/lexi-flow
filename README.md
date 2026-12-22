@@ -2,6 +2,10 @@
 
 Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese and hear the selection. The bundled English–Vietnamese dictionary works offline. Explanations and CEFR estimates can be wrong.
 
+## Main window
+
+Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. Click a recent meaning or an IELTS topic to browse the library. **Ôn tập** shows flashcards. **Luyện tập** checks typed English against the saved lemma. Press Return to reveal and advance, or 1 after revealing a flashcard to mark it for another pass. Each session samples up to ten saved meanings. Switching sections ends the session. Statistics show saved words by creation date, without review history or FSRS scheduling.
+
 ## Offline dictionary
 
 Use the book menu → **Chỉ tra từ điển · Không dùng AI** for fully offline lookup without installing Ollama. Choose the bookmark beside a meaning to save immediately. With AI enabled, dictionary results appear first and model details arrive later. For multiple meanings the labeled AI suggestion can differ from the dictionary. Missing words fall back to the selected model only when AI is enabled. Use **Lưu từ** to save the full explanation after checking it.
@@ -15,7 +19,7 @@ On macOS 26+ with Apple Intelligence enabled and Vietnamese support, choose AI �
 ## Run locally
 
 1. Install Ollama. On a Mac with Homebrew run `brew install ollama`, then `brew services start ollama`. This starts a login service. To run only in a terminal use `ollama serve` instead.
-2. Run `ollama pull qwen3:4b` (about 2.5 GB). Use a local chat model supporting structured JSON. To switch, use the book menu → AI → Refresh Local Models.
+2. Run `ollama pull qwen3:4b` (about 2.5 GB). Use a local chat model supporting structured JSON. To switch, use the book menu → AI → Làm mới danh sách mô hình.
 3. Open LexiFlow.xcodeproj in Xcode. Select your Apple Development team for local builds. Run LexiFlow, open the book icon in the menu bar, choose Enable Accessibility and authorize this build in System Settings. Choose Check Permission.
 4. Try “The bank approved her loan.” and “We sat on the river bank.” in TextEdit or a browser. Double-click bank. Check the sentence in the panel. Click the speaker to hear the selection or click elsewhere to dismiss.
 

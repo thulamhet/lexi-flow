@@ -6,6 +6,8 @@
 4. IELTS practice.
 5. Distribution and refinement.
 
-Phase 1 implemented. See PROGRESS.md for measured local inference results and remaining browser checks. Phase 2 storage and sync have not started.
+Phase 1 implemented. See PROGRESS.md for measured local inference results and remaining browser checks.
 
 Phase 2 local saves and browsing implemented. Editing, private CloudKit synchronization, conflict reconciliation and two-device verification remain open.
+
+The main window includes manual flashcards and typed recall. Next, persist per-sense review events and connect deterministic FSRS scheduling to the daily queue.
