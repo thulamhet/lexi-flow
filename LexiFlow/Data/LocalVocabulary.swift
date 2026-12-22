@@ -20,6 +20,7 @@ import SwiftData
     var entryID = UUID()
     var part = ""
     var meaning = ""
+    var manuallyEdited: Bool?
     var payload = Data()
     var updated = Date()
 
@@ -110,7 +111,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         if existing == nil { db.insert(sense) }
         let senseID = sense.id
         let sources = try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { $0.senseID == senseID }))
-        if existing != nil, !explanation.example.isEmpty,
+        if existing != nil, sense.manuallyEdited != true, !explanation.example.isEmpty,
            try JSONDecoder().decode(Explanation.self, from: sense.payload).example.isEmpty {
             sense.payload = try JSONEncoder().encode(explanation)
         }
@@ -121,6 +122,28 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         db.insert(ContextRecord(selection, senseID: senseID))
         entry.updated = Date()
         sense.updated = entry.updated
+        try db.save()
+    }
+
+    func edit(senseID: UUID, changes: SenseEdit) throws {
+        let db = try context()
+        guard let sense = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })).first
+        else { throw SenseEditError.missing }
+        let original = try JSONDecoder().decode(Explanation.self, from: sense.payload)
+        let value = try changes.applying(to: original)
+        let entryID = sense.entryID
+        let part = sense.part
+        let meaning = SaveVocabulary.key(value.meaningVI)
+        let conflicts = FetchDescriptor<SenseRecord>(predicate: #Predicate {
+            $0.entryID == entryID && $0.part == part && $0.meaning == meaning && $0.id != senseID
+        })
+        guard try db.fetchCount(conflicts) == 0 else { throw SenseEditError.duplicate }
+        sense.payload = try JSONEncoder().encode(value)
+        sense.meaning = meaning
+        sense.manuallyEdited = true
+        sense.updated = Date()
+        let entry = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == entryID })).first
+        entry?.updated = sense.updated
         try db.save()
     }
 

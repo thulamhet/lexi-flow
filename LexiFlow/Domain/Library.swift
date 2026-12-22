@@ -37,6 +37,7 @@ struct SavedMeaning: Identifiable, Sendable {
 
 protocol VocabularyRepository: Sendable {
     func save(_ explanation: Explanation, selection: CapturedText) async throws
+    func edit(senseID: UUID, changes: SenseEdit) async throws
     func saved(lemmas: [String]) async throws -> [SavedMeaning]
     func all() async throws -> [VocabularySense]
     func setFavorite(_ favorite: Bool, entryID: UUID) async throws
