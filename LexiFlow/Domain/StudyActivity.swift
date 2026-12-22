@@ -44,3 +44,26 @@ struct DailyGoal: Sendable {
     var remaining: Int { max(0, target - learned) }
     var fraction: Double { min(1, Double(learned) / Double(target)) }
 }
+
+extension StudyActivity {
+    struct Streak: Equatable, Sendable {
+        var current = 0
+        var longest = 0
+    }
+
+    func streak(asOf date: Date) -> Streak {
+        let today = calendar.startOfDay(for: date)
+        var result = Streak()
+        var last: Date?
+        for day in days.keys.sorted() where day <= today {
+            let consecutive = last.map { calendar.dateComponents([.day], from: $0, to: day).day == 1 } ?? false
+            result.current = consecutive ? result.current + 1 : 1
+            result.longest = max(result.longest, result.current)
+            last = day
+        }
+        if let last, last != today, calendar.dateComponents([.day], from: last, to: today).day != 1 {
+            result.current = 0
+        }
+        return result
+    }
+}
