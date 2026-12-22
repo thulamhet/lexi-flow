@@ -75,16 +75,20 @@ struct LookupView: View {
                         Divider()
                         Label("Giải thích AI", systemImage: "sparkles").font(.headline)
                         ExplanationDetails(entry: value)
-                    } else if let message = result.failure {
-                        Text(message).font(.caption).foregroundStyle(.secondary)
-                    } else if !result.offline {
-                        progress("Đang tải ví dụ và cách dùng…")
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
             }.frame(height: result.offline ? 190 : 290)
-            if let value = result.explanation {
+            if !result.offline {
                 Divider()
-                SaveButton(library: library, selection: selection, entry: value)
+                Group {
+                    if let value = result.explanation {
+                        SaveButton(library: library, selection: selection, entry: value)
+                    } else if let message = result.failure {
+                        Text(message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    } else {
+                        progress("Đang tải ví dụ và cách dùng…")
+                    }
+                }.frame(height: 32)
             }
         }
     }
@@ -181,21 +185,21 @@ struct ExplanationDetails: View {
                 Text(verbatim: [entry.partOfSpeech, entry.phonetic].filter { !$0.isEmpty }.joined(separator: " · "))
                 if !entry.definitionEN.isEmpty { Text(verbatim: entry.definitionEN) }
             } else {
-            HStack {
-                Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic)")
-                Spacer()
-                Text("≈ \(entry.cefrEstimate)").font(.caption.bold()).padding(.horizontal, 7)
-                    .padding(.vertical, 3).background(.teal.opacity(0.12), in: Capsule()).help("CEFR ước lượng")
-            }.foregroundStyle(.secondary)
-            Text(verbatim: entry.definitionEN)
-            Divider()
-            Text("Ví dụ IELTS").font(.headline)
-            Text(verbatim: entry.example).italic()
-            Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
-            Divider()
-            line("Cụm từ", entry.collocations)
-            line("Đồng nghĩa", entry.synonyms)
-            line("Chủ đề", entry.topics)
+                HStack {
+                    Text(verbatim: "\(entry.lemma) · \(entry.partOfSpeech) · \(entry.phonetic)")
+                    Spacer()
+                    Text("≈ \(entry.cefrEstimate)").font(.caption.bold()).padding(.horizontal, 7)
+                        .padding(.vertical, 3).background(.teal.opacity(0.12), in: Capsule()).help("CEFR ước lượng")
+                }.foregroundStyle(.secondary)
+                Text(verbatim: entry.definitionEN)
+                Divider()
+                Text("Ví dụ IELTS").font(.headline)
+                Text(verbatim: entry.example).italic()
+                Text(verbatim: entry.exampleTranslation).foregroundStyle(.secondary)
+                Divider()
+                line("Cụm từ", entry.collocations)
+                line("Đồng nghĩa", entry.synonyms)
+                line("Chủ đề", entry.topics)
             }
         }
     }
