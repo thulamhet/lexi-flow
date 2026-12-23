@@ -324,7 +324,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					0CF65A896C113864E11B5A44 = {
-						DevelopmentTeam = A2W6HSA4R8;
 						ProvisioningStyle = Automatic;
 					};
 					5FB435FA001D5AA0F9C33AE1 = {
@@ -576,6 +575,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = TJXGBYQSW8;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -625,6 +625,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = TJXGBYQSW8;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
