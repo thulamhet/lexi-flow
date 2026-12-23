@@ -22,6 +22,7 @@ import SwiftUI
     }
     var applications: [String] { GlobalMouseMonitor.allowed }
     private let panel: LookupPanelController
+    let cloud = CloudSyncStatus()
     let library: LibraryViewModel
 
     let lookup: LookupViewModel

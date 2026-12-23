@@ -25,3 +25,23 @@ import Testing
     _ = try await database.deleteRecordZone(withID: zone.zoneID)
 }
 #endif
+
+@MainActor @Test func cloudStatusSeparatesOverlappingOperationsAndFailures() throws {
+    let suite = UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let status = CloudSyncStatus(defaults: defaults)
+    let upload = UUID(), download = UUID()
+    let date = Date(timeIntervalSince1970: 123456)
+    status.update(.upload, id: upload, end: nil, failure: nil)
+    status.update(.download, id: download, end: nil, failure: nil)
+    status.update(.upload, id: upload, end: date, failure: "Offline")
+    #expect(status.status.contains("Tải về"))
+    status.update(.download, id: download, end: date, failure: nil)
+    #expect(status.errors.count == 1)
+    #expect(status.lastExport == nil)
+    #expect(CloudSyncStatus(defaults: defaults).lastImport == date)
+    status.update(.upload, id: UUID(), end: date, failure: nil)
+    #expect(status.errors.isEmpty)
+    #expect(CloudSyncStatus(defaults: defaults).lastExport == date)
+}

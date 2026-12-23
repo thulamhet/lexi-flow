@@ -17,8 +17,19 @@ struct WorkspaceSettings: View {
                 }
                 Section("iCloud") {
                     if LibrarySync.available {
+                        LabeledContent("Tài khoản", value: model.cloud.checking ? "Đang kiểm tra…" : model.cloud.account)
+                            .task { await model.cloud.checkAccount() }
+                        Button("Kiểm tra tài khoản") {
+                            Task { await model.cloud.checkAccount() }
+                        }.disabled(model.cloud.checking)
                         Toggle("Đồng bộ thư viện qua iCloud", isOn: $sync)
                         Text("Từ vựng, câu nguồn, tên ứng dụng và lịch sử ôn sẽ đồng bộ giữa các máy Mac dùng cùng tài khoản. Xóa trên một máy cũng sẽ xóa trên máy khác.")
+                        if LibrarySync.enabled {
+                            LabeledContent("Trạng thái", value: model.cloud.status)
+                            LabeledContent("Tải lên thành công gần nhất", value: model.cloud.lastExport?.formatted() ?? "Chưa có")
+                            LabeledContent("Tải về thành công gần nhất", value: model.cloud.lastImport?.formatted() ?? "Chưa có")
+                            ForEach(model.cloud.errors, id: \.self) { Text($0).foregroundStyle(.red) }
+                        }
                         if sync != LibrarySync.enabled {
                             Text("Thoát và mở lại LexiFlow để áp dụng thay đổi.").foregroundStyle(.orange)
                         }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04EB52D0E2CF2803466E5BD8 /* CloudSyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2688BF5F3711BCD45570BAB8 /* CloudSyncStatus.swift */; };
 		0913EB75F0400933636F7F18 /* LexiFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C948428434EBCC7979B94A /* LexiFlowApp.swift */; };
 		10D666285911644491B72091 /* FSRS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6746440EA248111B3773CC /* FSRS.swift */; };
 		1F624E2D4DA2F976C1E261E1 /* LookupVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8B45E235D81EF132A707C6 /* LookupVocabulary.swift */; };
@@ -86,6 +87,7 @@
 		22D41EA7188B49D8EEF37A46 /* GlobalMouseMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalMouseMonitor.swift; sourceTree = "<group>"; };
 		2533BDDB8410250EF3B57198 /* MemoryCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryCache.swift; sourceTree = "<group>"; };
 		26728FA6F236140215F4982B /* LookupPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupPanelController.swift; sourceTree = "<group>"; };
+		2688BF5F3711BCD45570BAB8 /* CloudSyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncStatus.swift; sourceTree = "<group>"; };
 		29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexiFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3058E433DFD3634BF79001B9 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		32E475C448AF74DA63544757 /* CloudSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncTests.swift; sourceTree = "<group>"; };
@@ -163,6 +165,7 @@
 			isa = PBXGroup;
 			children = (
 				C7E30BDB31B4945030F78804 /* AppCoordinator.swift */,
+				2688BF5F3711BCD45570BAB8 /* CloudSyncStatus.swift */,
 				E3C948428434EBCC7979B94A /* LexiFlowApp.swift */,
 			);
 			path = App;
@@ -385,6 +388,7 @@
 				1F7F55B4164334A9DDD2C2D4 /* CaptureSelectedText.swift in Sources */,
 				D08CB8272D64B969CE131102 /* ClipboardSnapshot.swift in Sources */,
 				292023170AB18821E23E98AC /* ClipboardTextCapture.swift in Sources */,
+				04EB52D0E2CF2803466E5BD8 /* CloudSyncStatus.swift in Sources */,
 				48311C810F66952BB223AE2B /* ClozeExercise.swift in Sources */,
 				507A87F78BF33071DF3E45F9 /* DailyReviewView.swift in Sources */,
 				10D666285911644491B72091 /* FSRS.swift in Sources */,

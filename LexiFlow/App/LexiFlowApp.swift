@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreData
+import CloudKit
 
 @main struct LexiFlowApp: App {
     @NSApplicationDelegateAdaptor(LexiFlowDelegate.self) private var delegate
@@ -15,17 +16,32 @@ import CoreData
     let coordinator = AppContainer.makeCoordinator()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        guard LibrarySync.enabled, NSClassFromString("XCTestCase") == nil else { return }
+        guard LibrarySync.available, NSClassFromString("XCTestCase") == nil else { return }
+        NotificationCenter.default.addObserver(self, selector: #selector(accountChanged),
+            name: .CKAccountChanged, object: nil)
+        guard LibrarySync.enabled else { return }
         NotificationCenter.default.addObserver(self, selector: #selector(cloudEvent),
             name: NSPersistentCloudKitContainer.eventChangedNotification, object: nil)
         Task { await coordinator.library.refresh() }
     }
 
+    @objc nonisolated private func accountChanged(_ notification: Notification) {
+        Task { @MainActor in await coordinator.cloud.accountChanged() }
+    }
+
     @objc nonisolated private func cloudEvent(_ notification: Notification) {
         guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
-                as? NSPersistentCloudKitContainer.Event,
-              event.type == .import, event.endDate != nil, event.succeeded else { return }
-        Task { @MainActor in await coordinator.library.refreshAfterImport() }
+                as? NSPersistentCloudKitContainer.Event else { return }
+        let operation = CloudSyncStatus.Operation(event.type)
+        let id = event.identifier
+        let end = event.endDate
+        let failure = event.succeeded ? nil : event.error?.localizedDescription ?? "Hãy kiểm tra kết nối iCloud."
+        Task { @MainActor in
+            coordinator.cloud.update(operation, id: id, end: end, failure: failure)
+            if operation == .download, end != nil, failure == nil {
+                await coordinator.library.refreshAfterImport()
+            }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
