@@ -12,7 +12,7 @@ struct WordDetailView: View {
             if let item = model.items.first(where: { $0.id == id }) {
                 List {
                     Section(item.explanation.partOfSpeech) {
-                        Text(item.explanation.meaningVI).font(.title3.bold())
+                        Text(item.explanation.meaningVI).font(AppTypography.meaning)
                         let lines = [item.explanation.phonetic, item.explanation.definitionEN,
                                      item.explanation.example, item.explanation.exampleTranslation]
                         ForEach(lines.indices, id: \.self) { index in
@@ -25,12 +25,12 @@ struct WordDetailView: View {
                             LabeledContent("Lần tới", value: review.due.formatted())
                         }
                     }
-                    if let failure = model.failure { Text(failure).foregroundStyle(.red) }
+                    if let failure = model.failure { ErrorMessage(message: failure) }
                     Section("Nguồn") {
                         ForEach(item.contexts) { context in
-                            VStack(alignment: .leading, spacing: 6) {
+                            VStack(alignment: .leading, spacing: AppSpacing.source) {
                                 Text(context.sentence ?? context.selectedText)
-                                Text(context.application).font(.caption).foregroundStyle(.secondary)
+                                Text(context.application).font(AppTypography.metadata).foregroundStyle(.secondary)
                             }
                         }
                     }

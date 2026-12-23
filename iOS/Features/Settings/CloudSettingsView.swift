@@ -11,7 +11,7 @@ struct CloudSettingsView: View {
                 Section {
                     Toggle("Đồng bộ iCloud", isOn: $sync)
                     if sync != LibrarySync.enabled {
-                        Text("Đóng hẳn và mở lại LexiFlow để áp dụng.").foregroundStyle(.orange)
+                        Text("Đóng hẳn và mở lại LexiFlow để áp dụng.").foregroundStyle(AppColors.warning)
                     }
                 } footer: {
                     Text("Từ vựng, câu nguồn và lịch sử ôn được đồng bộ với Mac. Thao tác xóa cũng được đồng bộ.")
@@ -25,7 +25,7 @@ struct CloudSettingsView: View {
                         Text(cloud.status)
                         LabeledContent("Tải lên", value: cloud.lastExport?.formatted() ?? "Chưa có")
                         LabeledContent("Tải về", value: cloud.lastImport?.formatted() ?? "Chưa có")
-                        ForEach(cloud.errors, id: \.self) { Text($0).foregroundStyle(.red) }
+                        ForEach(cloud.errors, id: \.self) { ErrorMessage(message: $0) }
                     }
                 }
             }

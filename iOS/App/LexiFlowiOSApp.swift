@@ -21,7 +21,7 @@ import SwiftUI
                     }
                 }
             }
-            .tint(Color(red: 0.04, green: 0.48, blue: 0.46))
+            .tint(AppColors.accent)
             .onChange(of: phase) {
                 if phase == .active, let observer {
                     Task { await observer.library.refreshAfterImport() }

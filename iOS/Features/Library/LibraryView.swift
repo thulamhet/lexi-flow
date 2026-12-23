@@ -20,7 +20,7 @@ struct LibraryView: View {
                     Text("Tất cả").tag(false)
                     Text("Yêu thích").tag(true)
                 }.pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
-                if let failure = model.failure { Text(failure).foregroundStyle(.red) }
+                if let failure = model.failure { ErrorMessage(message: failure) }
                 if model.loading && model.items.isEmpty {
                     ProgressView().frame(maxWidth: .infinity)
                 } else if results.isEmpty {

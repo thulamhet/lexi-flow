@@ -24,7 +24,7 @@ struct WordFormView: View {
                         TextField("Câu nguồn (tùy chọn)", text: $sentence, axis: .vertical)
                     }
                 }
-                if let error { Text(error).foregroundStyle(.red) }
+                if let error { ErrorMessage(message: error) }
             }
             .navigationTitle(item == nil ? "Thêm từ" : "Sửa nghĩa")
             .navigationBarTitleDisplayMode(.inline)
