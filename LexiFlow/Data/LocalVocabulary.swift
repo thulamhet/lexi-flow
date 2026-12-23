@@ -57,6 +57,12 @@ import SwiftData
     var elapsedDays = 0
     var scheduledDays = 0.0
 
+    func event() throws -> ReviewEvent {
+        guard let grade = ReviewRating(rawValue: rating) else { throw ReviewError.corrupt }
+        return ReviewEvent(id: id, senseID: senseID, date: date, rating: grade,
+                           elapsedDays: elapsedDays, scheduledDays: scheduledDays)
+    }
+
     init(_ state: ReviewState, previous: ReviewState?, rating: ReviewRating) {
         senseID = state.senseID
         date = state.lastReview
@@ -80,6 +86,11 @@ import SwiftData
 actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     nonisolated let scheduler: any ReviewScheduler = SwiftFSRSScheduler()
 
+    static func makeContainer(configuration: ModelConfiguration) throws -> ModelContainer {
+        try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,
+                           ReviewRecord.self, ProgressRecord.self, configurations: configuration)
+    }
+
     private let url: URL?
     private var container: ModelContainer?
 
@@ -89,8 +100,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         if let container { return ModelContext(container) }
         let config = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }
             ?? ModelConfiguration("LexiFlow", cloudKitDatabase: .none)
-        let store = try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,
-                                       ReviewRecord.self, ProgressRecord.self, configurations: config)
+        let store = try Self.makeContainer(configuration: config)
         container = store
         return ModelContext(store)
     }
@@ -248,10 +258,6 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let db = try context()
         let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { $0.senseID == senseID },
                                                     sortBy: [SortDescriptor(\.date, order: .reverse)])
-        return try db.fetch(request).map { row in
-            guard let rating = ReviewRating(rawValue: row.rating) else { throw ReviewError.corrupt }
-            return ReviewEvent(id: row.id, senseID: row.senseID, date: row.date, rating: rating,
-                               elapsedDays: row.elapsedDays, scheduledDays: row.scheduledDays)
-        }
+        return try db.fetch(request).map { try $0.event() }
     }
 }
