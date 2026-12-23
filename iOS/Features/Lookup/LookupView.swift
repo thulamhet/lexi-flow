@@ -39,6 +39,8 @@ struct LookupView: View {
                     if entries.isEmpty && error == nil {
                         Text("Không tìm thấy “\(request.text)” trong từ điển.").foregroundStyle(.secondary)
                     }
+                    AppleExplanationView(request: request, entries: entries, model: model)
+                        .id(request.capturedAt)
                     ForEach(entries, id: \.self) { entry in
                         Section {
                             HStack {
@@ -87,6 +89,9 @@ struct LookupView: View {
             .onDisappear { speaker.stop() }
             .onChange(of: word) { reset() }
             .onChange(of: sentence) { reset() }
+            .task(id: model.savedRevision) {
+                if let request { await refreshSaved(request) }
+            }
             .task(id: request?.capturedAt) {
                 guard let request else { return }
                 do {

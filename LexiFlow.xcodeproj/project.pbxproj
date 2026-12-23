@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		008D37C64AF3FC86E5A504AF /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8A5AB35B034FE9D4269240 /* AppleVocabulary.swift */; };
 		0187E5242C834999FBE171BC /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
 		01E17D676C717BB3565E2BCB /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
 		01F0096EA9995A0578690AC3 /* MainTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38AC59A9101EB70DF07A6887 /* MainTabs.swift */; };
@@ -18,6 +17,7 @@
 		08575CE12641E55D67F32313 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3656E51BDCCB29B1D15967 /* LookupTests.swift */; };
 		09B9C8BADAC2637107651952 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4E62102B51E2E9C289E33E /* WorkspaceView.swift */; };
 		09C571F62E717912DF13C162 /* ActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B58BC0495357C766172CB2A /* ActivityTests.swift */; };
+		0A0E6B1CD1882E2799F19415 /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD28831FDBA3FF7F0A70C959 /* AppleVocabulary.swift */; };
 		0AC3F2704AFE0D07F4135BE0 /* DailyReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C15AD4F13CD19743C31C7F8 /* DailyReviewView.swift */; };
 		0D43DC1BAA0E14E8EBB545F5 /* ClozeExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2F26EC6A76F9A7BF5555F2 /* ClozeExercise.swift */; };
 		0D9EA55869E8099E327B8B99 /* AccessibilityTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6948BFB0770212B456C92F8B /* AccessibilityTextCapture.swift */; };
@@ -40,6 +40,7 @@
 		35C0DE2842175BDD61147DC8 /* FSRSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117B902105259E4A3A69454D /* FSRSTests.swift */; };
 		372FD8889C8ADCC1FF14E7ED /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148A0A9D1427636BCDE883AC /* AppCoordinator.swift */; };
 		3BF21BD03DB106D567DDF3D4 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
+		3E7690DE74409DACCD4A7684 /* AppleExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588B1D67EF52BDC8C932B90C /* AppleExplanationView.swift */; };
 		3FF162A48301F76B2C06D778 /* ManualEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B8232343EFBCD0D9D6DEF3 /* ManualEntryTests.swift */; };
 		406CDE5269B36DBEA37C6A7F /* ReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737C19CC42E0FAC3EC50F2D4 /* ReviewRepository.swift */; };
 		42714C554A4C2074AB7A81E4 /* ActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B58BC0495357C766172CB2A /* ActivityTests.swift */; };
@@ -70,6 +71,7 @@
 		6DA97EE55BD5300B91B92AB1 /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB96BBE133ACA86344B8CB46 /* SQLiteDictionary.swift */; };
 		6E8221CF8DDB3627AD9A9640 /* LibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9204E7FB01CE5A3F285F58 /* LibraryTests.swift */; };
 		6EB62F2F8CFE5721473D0735 /* SenseEditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC2E32397E4B0F9EA29F896 /* SenseEditTests.swift */; };
+		730151750B0C5713C921E62B /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD28831FDBA3FF7F0A70C959 /* AppleVocabulary.swift */; };
 		74978DF1BE6AFD5BBDC59030 /* CaptureSelectedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D92607D1B4DAF78B5965FC /* CaptureSelectedText.swift */; };
 		753BA8E1D216DD9E8F46E9A6 /* ClipboardTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DF4D80DECF9884232EE1B1 /* ClipboardTextCapture.swift */; };
 		756035C9F313A2EFB66BFCB5 /* ClipboardSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF9C58F0C581D525E5851C5 /* ClipboardSnapshot.swift */; };
@@ -174,6 +176,7 @@
 		4EFA30170C4DC0E5060806A2 /* CloudSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncTests.swift; sourceTree = "<group>"; };
 		4FDD309ED1F8A2F0F2130726 /* OllamaStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OllamaStream.swift; sourceTree = "<group>"; };
 		51C80D137B31010998275824 /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
+		588B1D67EF52BDC8C932B90C /* AppleExplanationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleExplanationView.swift; sourceTree = "<group>"; };
 		58CCBE929880C6217D46FC8B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		591FAF6850FC54B8EE23552F /* LookupPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupPanelController.swift; sourceTree = "<group>"; };
 		5C15AD4F13CD19743C31C7F8 /* DailyReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReviewView.swift; sourceTree = "<group>"; };
@@ -235,7 +238,7 @@
 		FA61AC852CC3B4A6513BBBD3 /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
 		FC2F26EC6A76F9A7BF5555F2 /* ClozeExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClozeExercise.swift; sourceTree = "<group>"; };
 		FCCC33A7BE3E604BF4486967 /* SubmitReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitReview.swift; sourceTree = "<group>"; };
-		FF8A5AB35B034FE9D4269240 /* AppleVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleVocabulary.swift; sourceTree = "<group>"; };
+		FD28831FDBA3FF7F0A70C959 /* AppleVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleVocabulary.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -475,6 +478,7 @@
 		62E69C5B5797E71C2FBA74ED /* Lookup */ = {
 			isa = PBXGroup;
 			children = (
+				588B1D67EF52BDC8C932B90C /* AppleExplanationView.swift */,
 				6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */,
 			);
 			path = Lookup;
@@ -560,7 +564,6 @@
 		7B58B7E43E08C3BD420103FA /* AI */ = {
 			isa = PBXGroup;
 			children = (
-				FF8A5AB35B034FE9D4269240 /* AppleVocabulary.swift */,
 				C8877CEA6D608D0B3BB82FC9 /* Ollama.swift */,
 				4FDD309ED1F8A2F0F2130726 /* OllamaStream.swift */,
 			);
@@ -667,6 +670,7 @@
 		C93328FEA3EA8F8690EB6475 /* AI */ = {
 			isa = PBXGroup;
 			children = (
+				FD28831FDBA3FF7F0A70C959 /* AppleVocabulary.swift */,
 				62CAFF60A5DFD199E54CF558 /* MemoryCache.swift */,
 			);
 			path = AI;
@@ -924,6 +928,8 @@
 				3559B959CD46B6399A7F0754 /* AppColors.swift in Sources */,
 				5345218C81D734721B13D15F /* AppSpacing.swift in Sources */,
 				3376C41C05683EE56817DE7C /* AppTypography.swift in Sources */,
+				3E7690DE74409DACCD4A7684 /* AppleExplanationView.swift in Sources */,
+				730151750B0C5713C921E62B /* AppleVocabulary.swift in Sources */,
 				6A43E604384C956438EDB7CA /* CaptureSelectedText.swift in Sources */,
 				5A8C7733A0A7A30047C49C1F /* CloudSettingsView.swift in Sources */,
 				F5BE1D239D516D00838FAE08 /* CloudSyncStatus.swift in Sources */,
@@ -976,7 +982,7 @@
 				0D9EA55869E8099E327B8B99 /* AccessibilityTextCapture.swift in Sources */,
 				AC8822477F5F0EF87B631954 /* ActivityCalendar.swift in Sources */,
 				372FD8889C8ADCC1FF14E7ED /* AppCoordinator.swift in Sources */,
-				008D37C64AF3FC86E5A504AF /* AppleVocabulary.swift in Sources */,
+				0A0E6B1CD1882E2799F19415 /* AppleVocabulary.swift in Sources */,
 				74978DF1BE6AFD5BBDC59030 /* CaptureSelectedText.swift in Sources */,
 				756035C9F313A2EFB66BFCB5 /* ClipboardSnapshot.swift in Sources */,
 				753BA8E1D216DD9E8F46E9A6 /* ClipboardTextCapture.swift in Sources */,
