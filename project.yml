@@ -27,7 +27,7 @@ targets:
   LexiFlowTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [LexiFlowTests]
+    sources: [Tests/Shared, Tests/macOS]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.tests
     dependencies:
@@ -55,10 +55,7 @@ targets:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: "17.0"
-    sources:
-      - LexiFlowTests/CloudSyncTests.swift
-      - LexiFlowTests/LibraryTests.swift
-      - LexiFlowTests/ReviewTests.swift
+    sources: [Tests/Shared, Tests/iOS]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.tests
     dependencies:

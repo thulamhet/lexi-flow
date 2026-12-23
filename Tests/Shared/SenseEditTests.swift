@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 private let bank = DictionaryEntry(lemma: "bank", part: "noun", ipa: "/bæŋk/", meanings: ["bờ", "ngân hàng"], definitions: [])
 

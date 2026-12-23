@@ -56,13 +56,7 @@ struct WordFormView: View {
                 changes.meaning = meaning
                 try await model.edit(item.id, changes: changes)
             } else {
-                let word = lemma.trimmingCharacters(in: .whitespacesAndNewlines)
-                let gloss = meaning.trimmingCharacters(in: .whitespacesAndNewlines)
-                let source = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
-                let entry = DictionaryEntry(lemma: word, part: part.trimmingCharacters(in: .whitespacesAndNewlines),
-                                            ipa: "", meanings: [gloss], definitions: [])
-                try await model.saveDictionary(entry, meaning: gloss, selection: CapturedText(
-                    text: word, source: "LexiFlow iPhone", method: .manual, sentence: source.isEmpty ? nil : source))
+                try await model.saveManual(lemma: lemma, part: part, meaning: meaning, sentence: sentence)
             }
             dismiss()
         } catch SenseEditError.duplicate {

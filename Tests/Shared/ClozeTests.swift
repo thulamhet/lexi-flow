@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 private func source(_ text: String, _ sentence: String?) -> SourceContext {
     SourceContext(id: UUID(), selectedText: text, application: "Test", sentence: sentence, capturedAt: Date())

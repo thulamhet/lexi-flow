@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 @Test func dailyGoalCountsOnlyFirstStudyOfEachWordAcrossSenses() {
     var activity = StudyActivity()
