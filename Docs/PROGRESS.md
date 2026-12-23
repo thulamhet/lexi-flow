@@ -65,3 +65,7 @@ Debug passed 44 tests and Release built. Tests cover repeated ratings and multip
 ## 2026-12-23 · Private library sync
 
 46 Debug tests passed and the default Release build succeeded. Temporary SwiftData stores exercised duplicate events, concurrent ratings, stale snapshots, restart and refresh after another connection rated and deleted a card. Xcode automatic provisioning rejected the configured Personal Team because it lacks iCloud and Push Notifications. No live import, export or two-Mac verification was performed. See README for the development signing and two-Mac checks.
+
+## 2026-12-23 · CloudKit development signing
+
+Registered the Mac mini with team TJXGBYQSW8 and matched its provisioning UDID against the embedded Mac development profile. Debug and Release signatures verified with the CloudKit container and development push entitlement. All 46 tests passed. The library remains opt-in. Live sync between two Macs is still unverified.

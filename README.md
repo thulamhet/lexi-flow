@@ -79,7 +79,7 @@ Saved explanations, selection, source app identifier, optional sentence and time
 
 ## Private iCloud sync (development)
 
-The default build keeps the library on this Mac. A Personal Team cannot sign for iCloud and Push Notifications. To test sync, use an Apple Developer team with both capabilities enabled for the app ID. Associate the private container `iCloud.com.nguyencongthu.lexiflow` with that ID and set the app target’s user-defined build setting `LEXIFLOW_ENTITLEMENTS` to `LexiFlow.entitlements`. If the team uses a different container, update both the entitlement and LibrarySync.identifier. Use the development CloudKit environment on both Macs.
+Sync is off by default. Debug and Release builds use automatic development signing with team `TJXGBYQSW8` and `LexiFlow.entitlements`. The app ID needs iCloud and Push Notifications, with the container `iCloud.com.nguyencongthu.lexiflow` attached. For a local-only build with a Personal Team, override `DEVELOPMENT_TEAM` and clear `CODE_SIGN_ENTITLEMENTS`. If the team uses a different container, update both the entitlement and LibrarySync.identifier. Use the development CloudKit environment on both Macs.
 
 In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. The daily target stays on each Mac. Turning sync off takes effect after relaunch and does not erase the cloud copy. The switch records a preference and does not confirm that an account is connected or uploads have finished.
 
