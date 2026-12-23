@@ -14,7 +14,7 @@ One Xcode project builds two applications. XcodeGen reads directory membership f
 | iOS | App lifecycle, onboarding, library, iCloud settings, reusable views and design system |
 | Tests | Shared fixtures and platform-specific suites |
 
-The Mac scheme is `LexiFlow`. Its entry point is `macOS/App/LexiFlowApp.swift`. The iPhone scheme is `LexiFlowiOS`. Its entry point is `iOS/App/LexiFlowiOSApp.swift`. Select an iPhone Simulator for mobile development. Both targets compile the same SwiftData model declarations and CloudKit settings. The bundled dictionary database and its attribution remain in the Mac target.
+The Mac scheme is `LexiFlow`. Its entry point is `macOS/App/LexiFlowApp.swift`. The iPhone scheme is `LexiFlowiOS`. Its entry point is `iOS/App/LexiFlowiOSApp.swift`. Select an iPhone Simulator for mobile development. Both targets compile the same SwiftData model declarations and CloudKit settings. Both apps bundle the same read-only dictionary and attribution.
 
 On iPhone, OnboardingView records the storage preference before the app constructs LibraryObserver. LibraryView owns the search query, filters and navigation path. WordDetailView resolves the selected UUID against refreshed library items. WordFormView delegates manual saves to the iOS LibraryViewModel extension in ManualEntry.swift. Shared repository logic handles deduplication and scheduling.
 

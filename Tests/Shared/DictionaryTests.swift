@@ -1,5 +1,9 @@
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 @Test func bundledDictionary() async throws {
     let dictionary = SQLiteDictionary()

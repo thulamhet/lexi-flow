@@ -34,7 +34,7 @@ Open **Từ vựng** and select a reviewed meaning to inspect its next due date 
 
 Use the book menu → **Chỉ tra từ điển · Không dùng AI** for fully offline lookup without installing Ollama. Choose the bookmark beside a meaning to save immediately. With AI enabled, dictionary results appear first and model details arrive later. For multiple meanings the labeled AI suggestion can differ from the dictionary. Missing words fall back to the selected model only when AI is enabled. Use **Lưu từ** to save the full explanation after checking it.
 
-Dictionary data from [Thích Học](https://github.com/thichhoc-org/thichhoc-dict/tree/4d6e92e8bcf8e3e762410c2b0a9f98fea8e62e5b), adapted to SQLite under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [credits](macOS/Resources/DictionaryCredits.txt), the menu or look up thichhoc. To rebuild, check out the linked revision and run `python3 Tools/build_dictionary.py /path/to/thichhoc-dict` from the LexiFlow root.
+Dictionary data from [Thích Học](https://github.com/thichhoc-org/thichhoc-dict/tree/4d6e92e8bcf8e3e762410c2b0a9f98fea8e62e5b), adapted to SQLite under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [credits](Shared/Resources/DictionaryCredits.txt), the menu or look up thichhoc. To rebuild, check out the linked revision and run `python3 Tools/build_dictionary.py /path/to/thichhoc-dict` from the LexiFlow root.
 
 ## Choose a provider
 
