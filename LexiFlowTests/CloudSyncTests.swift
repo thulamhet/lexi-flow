@@ -45,3 +45,55 @@ import Testing
     #expect(status.errors.isEmpty)
     #expect(CloudSyncStatus(defaults: defaults).lastExport == date)
 }
+
+#if CLOUDKIT_LIVE_TEST
+import SwiftData
+
+@MainActor @Test func swiftDataExportAndRemoval() async throws {
+    try #require(LibrarySync.available)
+    let cloud = CKContainer(identifier: LibrarySync.identifier)
+    try #require(try await cloud.accountStatus() == .available)
+    let database = cloud.privateCloudDatabase
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let config = ModelConfiguration(url: folder.appendingPathComponent("Probe.store"),
+                                    cloudKitDatabase: .private(LibrarySync.identifier))
+    let store = try LocalVocabulary.makeContainer(configuration: config)
+    let db = ModelContext(store)
+    let marker = "lexiflow-probe-" + UUID().uuidString
+    let entry = EntryRecord(marker)
+    db.insert(entry)
+    try db.save()
+    var exported: CKRecord.ID?
+    do {
+        var tokens = [CKRecordZone.ID: CKServerChangeToken]()
+        for _ in 0..<24 {
+            try await Task.sleep(for: .seconds(5))
+            for zone in try await database.allRecordZones() where zone.capabilities.contains(.fetchChanges)
+                && !zone.zoneID.zoneName.hasPrefix("LexiFlowProbe-") {
+                let batch = try await database.recordZoneChanges(inZoneWith: zone.zoneID,
+                    since: tokens[zone.zoneID], desiredKeys: ["CD_lemma"])
+                tokens[zone.zoneID] = batch.changeToken
+                for (id, result) in batch.modificationResultsByID {
+                    if try result.get().record["CD_lemma"] as? String == marker { exported = id }
+                }
+            }
+            if exported != nil { break }
+        }
+    } catch {
+        db.delete(entry)
+        try db.save()
+        throw error
+    }
+    db.delete(entry)
+    try db.save()
+    let id = try #require(exported)
+    for _ in 0..<24 {
+        try await Task.sleep(for: .seconds(5))
+        do { _ = try await database.record(for: id) }
+        catch let error as CKError where error.code == .unknownItem { return }
+    }
+    Issue.record("The synthetic entry was still present after the deletion timeout.")
+}
+#endif
