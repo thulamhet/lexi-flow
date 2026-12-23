@@ -1,4 +1,23 @@
 # Architecture
+
+## Project layout
+
+One Xcode project builds two applications. XcodeGen reads directory membership from `project.yml`. Run `xcodegen generate` after adding, moving or removing files and review the generated diff before committing.
+
+| Directory | Responsibility |
+| --- | --- |
+| Shared/Domain | Models, repository protocols and use cases for both apps |
+| Shared/Data | SwiftData records and repository, SQLite reader and AI cache |
+| Shared/Services | CloudKit status and events, FSRS adapter and speech |
+| Shared/ViewModels | Library and lookup state |
+| macOS | Menu bar app, workspace features, capture integration and local AI providers |
+| iOS | App lifecycle, onboarding, library, iCloud settings, reusable views and design system |
+| Tests | Shared fixtures and platform-specific suites |
+
+The Mac scheme is `LexiFlow`. Its entry point is `macOS/App/LexiFlowApp.swift`. The iPhone scheme is `LexiFlowiOS`. Its entry point is `iOS/App/LexiFlowiOSApp.swift`. Select an iPhone Simulator for mobile development. Both targets compile the same SwiftData model declarations and CloudKit settings. The bundled dictionary database and its attribution remain in the Mac target.
+
+On iPhone, OnboardingView records the storage preference before the app constructs LibraryObserver. LibraryView owns the search query, filters and navigation path. WordDetailView resolves the selected UUID against refreshed library items. WordFormView delegates manual saves to the iOS LibraryViewModel extension in ManualEntry.swift. Shared repository logic handles deduplication and scheduling.
+
 AppContainer wires a main actor coordinator and SwiftUI panel to a Foundation capture use case. SystemIntegration owns global mouse monitoring, serialized AX IPC and optional clipboard access. Only values cross isolation boundaries.
 
 ## Phase 1

@@ -2,6 +2,12 @@
 
 Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese and hear the selection. The bundled English–Vietnamese dictionary works offline. Explanations and CEFR estimates can be wrong.
 
+## Xcode targets
+
+Open `LexiFlow.xcodeproj`. Choose `LexiFlow` for macOS or `LexiFlowiOS` with an iPhone Simulator for iOS 17 or later. The iPhone app supports browsing, searching, adding and editing meanings, favorites, deletion and optional private sync. Choose **Chỉ lưu trên iPhone** to try it without iCloud.
+
+See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test membership. Run `xcodegen generate` when changing the file layout.
+
 ## Main window
 
 Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. If the menu icon is hidden, open the running app again from Finder to show the overview. Click a recent meaning or an IELTS topic to browse the library. **Luyện tập** checks typed English against the saved lemma. Each practice session samples up to ten saved meanings and leaves the review schedule unchanged.
