@@ -10,7 +10,7 @@ import SwiftUI
                 if NSClassFromString("XCTestCase") != nil {
                     Color.clear
                 } else if let observer {
-                    LibraryView(model: observer.library, cloud: observer.cloud)
+                    MainTabs(model: observer.library, cloud: observer.cloud)
                         .task { await observer.library.refresh() }
                 } else {
                     OnboardingView(start: start)

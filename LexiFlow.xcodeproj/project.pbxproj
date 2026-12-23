@@ -10,7 +10,9 @@
 		008D37C64AF3FC86E5A504AF /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8A5AB35B034FE9D4269240 /* AppleVocabulary.swift */; };
 		0187E5242C834999FBE171BC /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
 		01E17D676C717BB3565E2BCB /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
+		01F0096EA9995A0578690AC3 /* MainTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38AC59A9101EB70DF07A6887 /* MainTabs.swift */; };
 		0293602C0B0D64B95586366C /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB96BBE133ACA86344B8CB46 /* SQLiteDictionary.swift */; };
+		03CEE826899B3726C0120C04 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB09C153F186E91F8F32B55 /* ReviewView.swift */; };
 		05108028A868605CF3EA7650 /* ReviewRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26E56C1494C25B183CAD7B0 /* ReviewRecord.swift */; };
 		08575CE12641E55D67F32313 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3656E51BDCCB29B1D15967 /* LookupTests.swift */; };
 		09B9C8BADAC2637107651952 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4E62102B51E2E9C289E33E /* WorkspaceView.swift */; };
@@ -156,6 +158,7 @@
 		2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Review.swift; sourceTree = "<group>"; };
 		2F92B0B94EACF12D89B2EFA3 /* SenseEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SenseEditor.swift; sourceTree = "<group>"; };
 		2FDCE23D1AB38C4A4ABFE052 /* ContextRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextRecord.swift; sourceTree = "<group>"; };
+		38AC59A9101EB70DF07A6887 /* MainTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabs.swift; sourceTree = "<group>"; };
 		3B58BC0495357C766172CB2A /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
 		41DF4D80DECF9884232EE1B1 /* ClipboardTextCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardTextCapture.swift; sourceTree = "<group>"; };
 		429EB1BC2EEBCDF292EC0CAA /* AppTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTypography.swift; sourceTree = "<group>"; };
@@ -168,6 +171,7 @@
 		58CCBE929880C6217D46FC8B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		591FAF6850FC54B8EE23552F /* LookupPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupPanelController.swift; sourceTree = "<group>"; };
 		5C15AD4F13CD19743C31C7F8 /* DailyReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReviewView.swift; sourceTree = "<group>"; };
+		5DB09C153F186E91F8F32B55 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
 		5E3DC657C94981E5255AFFE7 /* AccessibilityPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityPermission.swift; sourceTree = "<group>"; };
 		62CAFF60A5DFD199E54CF558 /* MemoryCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryCache.swift; sourceTree = "<group>"; };
 		677273C15E286D6800012675 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
@@ -412,6 +416,14 @@
 			path = Review;
 			sourceTree = "<group>";
 		};
+		3A6B1B6D9129173BC3B9BC49 /* Review */ = {
+			isa = PBXGroup;
+			children = (
+				5DB09C153F186E91F8F32B55 /* ReviewView.swift */,
+			);
+			path = Review;
+			sourceTree = "<group>";
+		};
 		42B19C5BB66BB9A10112FB44 /* Home */ = {
 			isa = PBXGroup;
 			children = (
@@ -447,6 +459,7 @@
 			isa = PBXGroup;
 			children = (
 				D4B521BCA6CC1E04C374E6C4 /* LexiFlowiOSApp.swift */,
+				38AC59A9101EB70DF07A6887 /* MainTabs.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -561,6 +574,7 @@
 			children = (
 				10ADA3860DFB94FB0E5B033C /* Library */,
 				1E6D4B7E95FE21A0E5E36C83 /* Onboarding */,
+				3A6B1B6D9129173BC3B9BC49 /* Review */,
 				1EE1234C3043A066985430D3 /* Settings */,
 			);
 			path = Features;
@@ -895,6 +909,7 @@
 				9227A34D03E7D8B8BB1FA82D /* LocalVocabulary.swift in Sources */,
 				5560FD09E7260D1F748EE03C /* LookupViewModel.swift in Sources */,
 				DD04F40E0CA9B6BE10586422 /* LookupVocabulary.swift in Sources */,
+				01F0096EA9995A0578690AC3 /* MainTabs.swift in Sources */,
 				87AABDCB29F1D293C6C2D6FD /* ManualEntry.swift in Sources */,
 				854F8219EE24B57FA06F3B7B /* MemoryCache.swift in Sources */,
 				9D80A22F4E14DA9E2968532A /* OnboardingView.swift in Sources */,
@@ -903,6 +918,7 @@
 				EC3CB9494E7DB899EF68776F /* Review.swift in Sources */,
 				5D9236F13F5CA825AEE42D9D /* ReviewRecord.swift in Sources */,
 				2A5E8466C1F18B93CE9D0E8F /* ReviewRepository.swift in Sources */,
+				03CEE826899B3726C0120C04 /* ReviewView.swift in Sources */,
 				0293602C0B0D64B95586366C /* SQLiteDictionary.swift in Sources */,
 				A2B48746E48DB53448FFE81F /* SaveVocabulary.swift in Sources */,
 				E0FC0D46C4FD4AD3D27E85F7 /* SenseEdit.swift in Sources */,
