@@ -6,6 +6,8 @@ Double-click English text on macOS 14+ to see an IELTS explanation in Vietnamese
 
 Open `LexiFlow.xcodeproj`. Choose `LexiFlow` for macOS or `LexiFlowiOS` with an iPhone Simulator for iOS 17 or later. The iPhone app supports browsing, searching, adding and editing meanings, favorites, deletion and optional private sync. Choose **Chỉ lưu trên iPhone** to try it without iCloud.
 
+On the iPhone home screen, tap **Tra từ hoặc cụm từ tiếng Anh**, enter a word or phrase and tap **Tra từ**. Tap the speaker to hear the pronunciation or a Vietnamese meaning to save it. Dictionary lookup works offline. On supported devices running iOS 26 or later with Apple Intelligence available, you can also enter an example sentence and tap **Giải thích bằng AI** for an on-device explanation.
+
 See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test membership. Run `xcodegen generate` when changing the file layout.
 
 ## Main window
