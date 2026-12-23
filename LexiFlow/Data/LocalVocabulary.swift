@@ -1,5 +1,20 @@
 import Foundation
 import SwiftData
+import Security
+
+enum LibrarySync {
+    static let identifier = "iCloud.com.nguyencongthu.lexiflow"
+    static let preference = "syncLibraryWithCloudKit"
+    static let available: Bool = {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        func values(_ key: String) -> [String] {
+            SecTaskCopyValueForEntitlement(task, key as CFString, nil) as? [String] ?? []
+        }
+        return values("com.apple.developer.icloud-container-identifiers").contains(identifier)
+            && values("com.apple.developer.icloud-services").contains("CloudKit")
+    }()
+    static let enabled = available && UserDefaults.standard.bool(forKey: preference)
+}
 
 @Model final class EntryRecord {
     var id = UUID()
@@ -99,7 +114,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     private func context() throws -> ModelContext {
         if let container { return ModelContext(container) }
         let config = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }
-            ?? ModelConfiguration("LexiFlow", cloudKitDatabase: .none)
+            ?? ModelConfiguration("LexiFlow", cloudKitDatabase: LibrarySync.enabled ? .private(LibrarySync.identifier) : .none)
         let store = try Self.makeContainer(configuration: config)
         container = store
         return ModelContext(store)

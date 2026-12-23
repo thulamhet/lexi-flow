@@ -26,6 +26,11 @@ import SwiftUI
         if revision > 0 { await refresh() } else { savedRevision += 1 }
     }
 
+    func refreshAfterImport() async {
+        activity = nil
+        await refresh()
+    }
+
     func refresh() async {
         revision += 1
         let request = revision
