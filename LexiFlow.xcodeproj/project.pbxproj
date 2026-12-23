@@ -113,6 +113,7 @@
 		DD04F40E0CA9B6BE10586422 /* LookupVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3C633164C51F27E0E22823 /* LookupVocabulary.swift */; };
 		DD71498AEA23EEC2E0EAB350 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D0678BF964DFB67D8BBD60 /* LibraryView.swift */; };
 		DD7479B880CE02C1FCD0365B /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
+		DE99280CF7E836E2D9E74A54 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */; };
 		E0FC0D46C4FD4AD3D27E85F7 /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		E3F4AB9482ECDD0693445772 /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
 		E5F1E7D861F5B5CFE598DA89 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E0FDB9C85B9D1FE9018FF0 /* LookupView.swift */; };
@@ -182,6 +183,7 @@
 		677273C15E286D6800012675 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
 		6948BFB0770212B456C92F8B /* AccessibilityTextCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityTextCapture.swift; sourceTree = "<group>"; };
 		6AB1E7BFD8F90CD682DE532F /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupView.swift; sourceTree = "<group>"; };
 		6E68AE556ADA446A1BD7749C /* AppSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSpacing.swift; sourceTree = "<group>"; };
 		737C19CC42E0FAC3EC50F2D4 /* ReviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewRepository.swift; sourceTree = "<group>"; };
 		7697CA0B66199EDBEDC4DF1E /* WordRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordRowView.swift; sourceTree = "<group>"; };
@@ -470,6 +472,14 @@
 			path = Domain;
 			sourceTree = "<group>";
 		};
+		62E69C5B5797E71C2FBA74ED /* Lookup */ = {
+			isa = PBXGroup;
+			children = (
+				6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */,
+			);
+			path = Lookup;
+			sourceTree = "<group>";
+		};
 		68499C3F4B7D5E0FA9582155 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -597,6 +607,7 @@
 			children = (
 				7229C481EDFF22B08992BB7D /* Home */,
 				10ADA3860DFB94FB0E5B033C /* Library */,
+				62E69C5B5797E71C2FBA74ED /* Lookup */,
 				1E6D4B7E95FE21A0E5E36C83 /* Onboarding */,
 				3A6B1B6D9129173BC3B9BC49 /* Review */,
 				1EE1234C3043A066985430D3 /* Settings */,
@@ -928,6 +939,7 @@
 				DD71498AEA23EEC2E0EAB350 /* LibraryView.swift in Sources */,
 				66A5750D9AD628AB34DB822C /* LibraryViewModel.swift in Sources */,
 				9227A34D03E7D8B8BB1FA82D /* LocalVocabulary.swift in Sources */,
+				DE99280CF7E836E2D9E74A54 /* LookupView.swift in Sources */,
 				5560FD09E7260D1F748EE03C /* LookupViewModel.swift in Sources */,
 				DD04F40E0CA9B6BE10586422 /* LookupVocabulary.swift in Sources */,
 				01F0096EA9995A0578690AC3 /* MainTabs.swift in Sources */,

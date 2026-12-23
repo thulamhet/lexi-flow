@@ -4,6 +4,7 @@ struct HomeView: View {
     let model: LibraryViewModel
     let target: Int
     @Binding var tab: MobileTab
+    @State private var lookingUp = false
     @State private var adding = false
     @State private var path = [UUID]()
 
@@ -16,6 +17,11 @@ struct HomeView: View {
                 let ready = queue.due.count + queue.fresh.count
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        Button { lookingUp = true } label: {
+                            Label("Tra từ hoặc cụm từ tiếng Anh", systemImage: "magnifyingglass")
+                                .frame(maxWidth: .infinity, alignment: .leading).padding()
+                                .background(.background, in: RoundedRectangle(cornerRadius: 16))
+                        }
                         HStack {
                             Text(now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "vi_VN"))).capitalized)
                                 .foregroundStyle(.secondary)
@@ -81,6 +87,7 @@ struct HomeView: View {
             .navigationTitle("LexiFlow")
             .navigationDestination(for: UUID.self) { WordDetailView(model: model, id: $0, path: $path) }
             .toolbar { Button("Thêm từ", systemImage: "plus") { adding = true } }
+            .sheet(isPresented: $lookingUp) { LookupView(model: model) }
             .sheet(isPresented: $adding) { WordFormView(model: model, item: nil) }
         }
     }
