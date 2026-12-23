@@ -19,3 +19,7 @@ Study4 exposed 14 levels of AX nodes. A direct AX capture check matched the sele
 ## 2026-12-22 · Edge sentence recovery
 
 Edge reported zero characters on the web area even though AXSelectedTextRange and AXStringForRange worked. LexiFlow now prefers the focused web selection and searches for a supported range within 500 UTF-16 units on either side, checking that the selected text matches. Local HTML verification recovered “Please take into account the cost.” across inline formatting and “We sat on the bank of the river.” for the second, highlighted occurrence of bank. These checks did not use a live Study4 exercise. Clipboard-only selection still lacks context.
+
+## 2026-12-23 · Edge 159 cold selection
+
+On Edge 159.0.4402.72 the application rejected AXManualAccessibility and initially exposed AXScrollArea without a focused element. Requesting AXEnhancedUserInterface made the web area available after a delay. Verified a first double-click on a local loan sentence in a fresh browser profile. The patched app displayed “ngân hàng” for “bank” while the previous build running alongside it showed no panel. Verified the same translation in the rebuilt Xcode Debug app. No live Study4 exercise was checked. Focus changes and protected fields are covered by retry policy tests.
