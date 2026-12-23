@@ -20,7 +20,7 @@ targets:
         product: FSRS
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow
-      CODE_SIGN_ENTITLEMENTS: "$(LEXIFLOW_ENTITLEMENTS)"
+      CODE_SIGN_ENTITLEMENTS: LexiFlow.entitlements
       ENABLE_APP_SANDBOX: NO
       ENABLE_HARDENED_RUNTIME: YES
       INFOPLIST_KEY_LSUIElement: YES
