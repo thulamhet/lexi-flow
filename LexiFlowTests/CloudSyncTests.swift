@@ -1,3 +1,4 @@
+import SwiftData
 import CloudKit
 import Testing
 @testable import LexiFlow
@@ -47,7 +48,6 @@ import Testing
 }
 
 #if CLOUDKIT_LIVE_TEST
-import SwiftData
 
 @MainActor @Test func swiftDataExportAndRemoval() async throws {
     try #require(LibrarySync.available)
@@ -97,3 +97,61 @@ import SwiftData
     Issue.record("The synthetic entry was still present after the deletion timeout.")
 }
 #endif
+
+@Test func independentSavesShareContextsRatingsAndEditsWithoutRemovingSourceRows() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Duplicate.store")
+    let store = try LocalVocabulary.makeContainer(configuration: ModelConfiguration(url: url, cloudKitDatabase: .none))
+    let db = ModelContext(store)
+    let word = DictionaryEntry(lemma: "bank", part: "noun", ipa: "", meanings: [], definitions: [])
+    let now = Date(timeIntervalSince1970: 100000)
+    var ids = [UUID]()
+    for n in 0...1 {
+        let entry = EntryRecord(n == 0 ? "Bank" : "bank")
+        entry.favorite = n == 1
+        db.insert(entry)
+        let value = word.card(n == 0 ? "bờ" : "Bờ.")
+        let sense = SenseRecord(value, entryID: entry.id, payload: try JSONEncoder().encode(value))
+        db.insert(sense)
+        ids.append(sense.id)
+        for sentence in ["river bank", "bank \(n)"] {
+            db.insert(ContextRecord(CapturedText(text: "bank", source: "test", method: .accessibility,
+                                                sentence: sentence), senseID: sense.id))
+        }
+        let state = try SwiftFSRSScheduler().schedule(sense.id, previous: nil, rating: .good, at: now)
+        db.insert(ReviewRecord(state, previous: nil, rating: .good))
+    }
+    try db.save()
+    let repo = LocalVocabulary(url: url, replayReviews: true)
+    let cards = try await repo.all()
+    #expect(cards.count == 1)
+    let card = try #require(cards.first)
+    #expect(card.id.uuidString == ids.map(\.uuidString).min())
+    #expect(card.entry.favorite)
+    #expect(card.contexts.count == 3)
+    #expect(card.review?.count == 2)
+    #expect(try await repo.saved(lemmas: ["BANK"]).count == 1)
+    #expect(try await repo.activity(calendar: .current).counts(on: now) == .init(newWords: 1, reviews: 2))
+    let due = try #require(card.review?.due)
+    let next = try await repo.submit(senseID: card.id, expectedCount: 2, rating: .easy, at: due)
+    #expect(next.count == 3)
+    try await repo.setFavorite(false, entryID: card.entry.id)
+    var edit = SenseEdit(card.explanation)
+    edit.meaning = "bờ sông"
+    try await repo.edit(senseID: card.id, changes: edit)
+    let selection = CapturedText(text: "bank", source: "test", method: .accessibility, sentence: "river bank")
+    try await repo.save(word.card("bờ sông"), selection: selection)
+    try await repo.save(word.card("ngân hàng"), selection: selection)
+    let reopened = LocalVocabulary(url: url, replayReviews: true)
+    let edited = try await reopened.all()
+    #expect(edited.count == 2)
+    #expect(edited.allSatisfy { !$0.entry.favorite && $0.entry.id == card.entry.id })
+    #expect(edited.first { $0.id == card.id }?.review == next)
+    #expect(try await reopened.history(senseID: card.id).count == 3)
+    #expect(try ModelContext(store).fetchCount(FetchDescriptor<SenseRecord>()) == 3)
+    try await reopened.delete(senseID: card.id)
+    #expect(try await reopened.all().map(\.explanation.meaningVI) == ["ngân hàng"])
+    #expect(try ModelContext(store).fetchCount(FetchDescriptor<ReviewRecord>()) == 0)
+}

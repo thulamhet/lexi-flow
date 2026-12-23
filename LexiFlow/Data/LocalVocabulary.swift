@@ -72,9 +72,9 @@ enum LibrarySync {
     var elapsedDays = 0
     var scheduledDays = 0.0
 
-    func event() throws -> ReviewEvent {
+    func event(as idOverride: UUID) throws -> ReviewEvent {
         guard let grade = ReviewRating(rawValue: rating) else { throw ReviewError.corrupt }
-        return ReviewEvent(id: id, senseID: senseID, date: date, rating: grade,
+        return ReviewEvent(id: id, senseID: idOverride, date: date, rating: grade,
                            elapsedDays: elapsedDays, scheduledDays: scheduledDays)
     }
 
@@ -96,6 +96,76 @@ enum LibrarySync {
     func decode() throws -> ReviewState {
         try JSONDecoder().decode(ReviewState.self, from: payload)
     }
+}
+
+private struct LibraryGroups {
+    struct Key: Hashable {
+        let entry: UUID
+        let part: String
+        let meaning: String
+    }
+
+    let entries: [UUID: VocabularyEntry]
+    let groups: [[SenseRecord]]
+    let canonical: [UUID: UUID]
+
+    init(_ db: ModelContext, keys: [String]? = nil) throws {
+        var request = FetchDescriptor<EntryRecord>()
+        if let keys { request.predicate = #Predicate { keys.contains($0.key) } }
+        let records = try db.fetch(request)
+        var entries = [UUID: VocabularyEntry]()
+        for group in Dictionary(grouping: records, by: \.key).values {
+            guard let first = group.min(by: { $0.id.uuidString < $1.id.uuidString }) else { continue }
+            let entry = VocabularyEntry(id: first.id, lemma: first.lemma,
+                favorite: group.contains(where: \.favorite),
+                created: group.map(\.created).min() ?? first.created,
+                updated: group.map(\.updated).max() ?? first.updated)
+            for row in group { entries[row.id] = entry }
+        }
+        self.entries = entries
+        var senses = FetchDescriptor<SenseRecord>()
+        if keys != nil {
+            let ids = records.map(\.id)
+            senses.predicate = #Predicate { ids.contains($0.entryID) }
+        }
+        let rows = try db.fetch(senses).filter { entries[$0.entryID] != nil }
+        let grouped = Dictionary(grouping: rows) {
+            Key(entry: entries[$0.entryID]?.id ?? $0.entryID, part: $0.part, meaning: $0.meaning)
+        }
+        var canonical = [UUID: UUID]()
+        groups = grouped.values.map { group in
+            let sorted = group.sorted { $0.id.uuidString < $1.id.uuidString }
+            for row in sorted { canonical[row.id] = sorted[0].id }
+            return sorted
+        }
+        self.canonical = canonical
+    }
+
+    func explanation(_ group: [SenseRecord]) throws -> Explanation {
+        let preferred = group.sorted {
+            if ($0.manuallyEdited == true) != ($1.manuallyEdited == true) { return $0.manuallyEdited == true }
+            return $0.updated > $1.updated
+        }
+        guard let first = preferred.first else { throw SenseEditError.missing }
+        let value = try JSONDecoder().decode(Explanation.self, from: first.payload)
+        if first.manuallyEdited != true, value.example.isEmpty {
+            for row in preferred.dropFirst() {
+                let other = try JSONDecoder().decode(Explanation.self, from: row.payload)
+                if !other.example.isEmpty { return other }
+            }
+        }
+        return value
+    }
+
+    func members(_ id: UUID) -> [SenseRecord] {
+        groups.first { $0.first?.id == canonical[id] } ?? []
+    }
+}
+
+private struct ContextKey: Hashable {
+    let text: String
+    let sentence: String?
+    let application: String
 }
 
 actor LocalVocabulary: VocabularyRepository, ReviewRepository {
@@ -134,20 +204,23 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     func save(_ explanation: Explanation, selection: CapturedText) throws {
         let db = try context()
         let key = SaveVocabulary.key(explanation.lemma)
-        let entry = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.key == key })).first
-            ?? EntryRecord(explanation.lemma)
+        let entries = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.key == key }))
+        let entry = entries.min { $0.id.uuidString < $1.id.uuidString } ?? EntryRecord(explanation.lemma)
         if entry.modelContext == nil { db.insert(entry) }
         let entryID = entry.id
         let part = SaveVocabulary.key(explanation.partOfSpeech)
         let meaning = SaveVocabulary.key(explanation.meaningVI)
-        let existing = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate {
-            $0.entryID == entryID && $0.part == part && $0.meaning == meaning
-        })).first
+        let entryIDs = entries.map(\.id)
+        let matches = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate {
+            entryIDs.contains($0.entryID) && $0.part == part && $0.meaning == meaning
+        }))
+        let existing = matches.min { $0.id.uuidString < $1.id.uuidString }
         let sense = try existing ?? SenseRecord(explanation, entryID: entryID, payload: JSONEncoder().encode(explanation))
         if existing == nil { db.insert(sense) }
         let senseID = sense.id
-        let sources = try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { $0.senseID == senseID }))
-        if existing != nil, sense.manuallyEdited != true, !explanation.example.isEmpty,
+        let senseIDs = matches.map(\.id)
+        let sources = try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { senseIDs.contains($0.senseID) }))
+        if existing != nil, !matches.contains(where: { $0.manuallyEdited == true }), !explanation.example.isEmpty,
            try JSONDecoder().decode(Explanation.self, from: sense.payload).example.isEmpty {
             sense.payload = try JSONEncoder().encode(explanation)
         }
@@ -165,78 +238,92 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let db = try context()
         guard let sense = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })).first
         else { throw SenseEditError.missing }
-        let original = try JSONDecoder().decode(Explanation.self, from: sense.payload)
-        let value = try changes.applying(to: original)
-        let entryID = sense.entryID
-        let part = sense.part
+        let index = try LibraryGroups(db)
+        let members = index.members(senseID)
+        let value = try changes.applying(to: index.explanation(members))
         let meaning = SaveVocabulary.key(value.meaningVI)
-        let conflicts = FetchDescriptor<SenseRecord>(predicate: #Predicate {
-            $0.entryID == entryID && $0.part == part && $0.meaning == meaning && $0.id != senseID
-        })
-        guard try db.fetchCount(conflicts) == 0 else { throw SenseEditError.duplicate }
-        sense.payload = try JSONEncoder().encode(value)
-        sense.meaning = meaning
-        sense.manuallyEdited = true
-        sense.updated = Date()
-        let entry = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == entryID })).first
-        entry?.updated = sense.updated
+        let parent = index.entries[sense.entryID]?.id
+        guard !index.groups.contains(where: { group in
+            guard let row = group.first, row.id != index.canonical[senseID] else { return false }
+            return index.entries[row.entryID]?.id == parent && row.part == sense.part && row.meaning == meaning
+        }) else { throw SenseEditError.duplicate }
+        let updated = Date()
+        let payload = try JSONEncoder().encode(value)
+        for member in members {
+            member.payload = payload
+            member.meaning = meaning
+            member.manuallyEdited = true
+            member.updated = updated
+        }
+        let ids = members.map(\.entryID)
+        for entry in try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { ids.contains($0.id) })) {
+            entry.updated = updated
+        }
         try db.save()
     }
 
     func saved(lemmas: [String]) throws -> [SavedMeaning] {
         let keys = Array(Set(lemmas.map(SaveVocabulary.key))).filter { !$0.isEmpty }
         guard !keys.isEmpty else { return [] }
-        let db = try context()
-        let entries = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { keys.contains($0.key) }))
-        guard !entries.isEmpty else { return [] }
-        let ids = entries.map(\.id)
-        let rows = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { ids.contains($0.entryID) },
-            sortBy: [SortDescriptor(\.updated, order: .reverse)]))
-        let senseIDs = rows.map(\.id)
-        let progress = try schedules(db, ids: senseIDs)
-        return try rows.map { row in
-            let value = try JSONDecoder().decode(Explanation.self, from: row.payload)
-            return SavedMeaning(id: row.id, lemma: value.lemma, meaning: value.meaningVI,
-                                review: progress[row.id])
+        return try library(keys: keys).map {
+            SavedMeaning(id: $0.id, lemma: $0.explanation.lemma, meaning: $0.explanation.meaningVI,
+                         review: $0.review)
         }
     }
 
-    private func schedules(_ db: ModelContext, ids: [UUID]? = nil) throws -> [UUID: ReviewState] {
+    private func schedules(_ db: ModelContext, aliases: [UUID: UUID], filtered: Bool) throws -> [UUID: ReviewState] {
+        let ids = Array(aliases.keys)
         if !replayReviews {
             var snapshots = FetchDescriptor<ProgressRecord>()
-            if let ids { snapshots.predicate = #Predicate { ids.contains($0.senseID) } }
+            if filtered { snapshots.predicate = #Predicate { ids.contains($0.senseID) } }
             var results = [UUID: ReviewState]()
             for row in try db.fetch(snapshots) { results[row.senseID] = try row.decode() }
             return results
         }
         var request = FetchDescriptor<ReviewRecord>()
-        if let ids { request.predicate = #Predicate { ids.contains($0.senseID) } }
-        let events = try db.fetch(request).map { try $0.event() }
+        if filtered { request.predicate = #Predicate { ids.contains($0.senseID) } }
+        let events = try db.fetch(request).compactMap { row -> ReviewEvent? in
+            guard let id = aliases[row.senseID] else { return nil }
+            return try row.event(as: id)
+        }
         return try scheduler.reconcile(events)
     }
 
     func all() throws -> [VocabularySense] {
+        try library(keys: nil)
+    }
+
+    private func library(keys: [String]?) throws -> [VocabularySense] {
         let db = try context()
-        let progress = try schedules(db)
-        let entries = Dictionary(grouping: try db.fetch(FetchDescriptor<EntryRecord>()), by: \.id)
-        let contexts = Dictionary(grouping: try db.fetch(FetchDescriptor<ContextRecord>(
-            sortBy: [SortDescriptor(\.capturedAt, order: .reverse)])), by: \.senseID)
-        return try db.fetch(FetchDescriptor<SenseRecord>(sortBy: [SortDescriptor(\.updated, order: .reverse)])).compactMap { row in
-            guard let entry = entries[row.entryID]?.first else { return nil }
-            let sources = contexts[row.id, default: []].map {
-                SourceContext(id: $0.id, selectedText: $0.text, application: $0.application,
-                              sentence: $0.sentence, capturedAt: $0.capturedAt)
+        let index = try LibraryGroups(db, keys: keys)
+        guard !index.groups.isEmpty else { return [] }
+        let progress = try schedules(db, aliases: index.canonical, filtered: keys != nil)
+        let records = keys == nil ? try db.fetch(FetchDescriptor<ContextRecord>(
+            sortBy: [SortDescriptor(\.capturedAt, order: .reverse)])) : []
+        let contexts = Dictionary(grouping: records) { index.canonical[$0.senseID] ?? $0.senseID }
+        var result = [(Date, VocabularySense)]()
+        for group in index.groups {
+            guard let first = group.first, let entry = index.entries[first.entryID] else { continue }
+            let explanation = try index.explanation(group)
+            var seen = Set<ContextKey>()
+            let sources = contexts[first.id, default: []].compactMap { row -> SourceContext? in
+                let key = ContextKey(text: SaveVocabulary.key(row.text), sentence: row.sentence, application: row.application)
+                guard seen.insert(key).inserted else { return nil }
+                return SourceContext(id: row.id, selectedText: row.text, application: row.application,
+                                     sentence: row.sentence, capturedAt: row.capturedAt)
             }
-            return VocabularySense(id: row.id, entry: VocabularyEntry(id: entry.id, lemma: entry.lemma,
-                favorite: entry.favorite, created: entry.created, updated: entry.updated),
-                explanation: try JSONDecoder().decode(Explanation.self, from: row.payload), contexts: sources,
-                review: progress[row.id])
+            let item = VocabularySense(id: first.id, entry: entry, explanation: explanation,
+                                       contexts: sources, review: progress[first.id])
+            result.append((group.map(\.updated).max() ?? first.updated, item))
         }
+        return result.sorted { ($0.0, $0.1.id.uuidString) > ($1.0, $1.1.id.uuidString) }.map(\.1)
     }
 
     func setFavorite(_ favorite: Bool, entryID: UUID) throws {
         let db = try context()
-        for row in try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == entryID })) {
+        guard let entry = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == entryID })).first else { return }
+        let key = entry.key
+        for row in try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.key == key })) {
             row.favorite = favorite
             row.updated = Date()
         }
@@ -245,19 +332,28 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
 
     func delete(senseID: UUID) throws {
         let db = try context()
-        guard let row = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })).first else { return }
-        let entryID = row.entryID
-        for source in try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { $0.senseID == senseID })) {
+        let rows = try LibraryGroups(db).members(senseID)
+        guard !rows.isEmpty else { return }
+        let ids = rows.map(\.id)
+        let parents = Set(rows.map(\.entryID))
+        for source in try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { ids.contains($0.senseID) })) {
             db.delete(source)
         }
-        if try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.entryID == entryID })) == 1 {
-            for entry in try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == entryID })) {
-                db.delete(entry)
+        for id in parents {
+            let siblings = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.entryID == id }))
+            if siblings.allSatisfy({ ids.contains($0.id) }) {
+                for entry in try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.id == id })) {
+                    db.delete(entry)
+                }
             }
         }
-        try db.delete(model: ReviewRecord.self, where: #Predicate { $0.senseID == senseID })
-        try db.delete(model: ProgressRecord.self, where: #Predicate { $0.senseID == senseID })
-        db.delete(row)
+        for row in try db.fetch(FetchDescriptor<ReviewRecord>(predicate: #Predicate { ids.contains($0.senseID) })) {
+            db.delete(row)
+        }
+        for row in try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { ids.contains($0.senseID) })) {
+            db.delete(row)
+        }
+        for row in rows { db.delete(row) }
         try db.save()
     }
 
@@ -266,7 +362,15 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         guard try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })) == 1
         else { throw ReviewError.stale }
         let row = try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { $0.senseID == senseID })).first
-        let previous = try replayReviews ? schedules(db, ids: [senseID])[senseID] : row?.decode()
+        let previous: ReviewState?
+        if replayReviews {
+            let index = try LibraryGroups(db)
+            guard index.canonical[senseID] == senseID else { throw ReviewError.stale }
+            let aliases = index.canonical.filter { $0.value == senseID }
+            previous = try schedules(db, aliases: aliases, filtered: true)[senseID]
+        } else {
+            previous = try row?.decode()
+        }
         guard (previous?.count ?? 0) == expectedCount, previous?.due ?? .distantPast <= date
         else { throw ReviewError.stale }
         let next = try scheduler.schedule(senseID, previous: previous, rating: rating, at: date)
@@ -280,10 +384,11 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
 
     func activity(calendar: Calendar) throws -> StudyActivity {
         let db = try context()
-        var senses = FetchDescriptor<SenseRecord>()
-        senses.propertiesToFetch = [\.id, \.entryID]
+        let index = try LibraryGroups(db)
         var parents = [UUID: UUID]()
-        for row in try db.fetch(senses) { parents[row.id] = row.entryID }
+        for group in index.groups {
+            for row in group { parents[row.id] = index.entries[row.entryID]?.id }
+        }
         var records = FetchDescriptor<ReviewRecord>()
         records.propertiesToFetch = [\.id, \.senseID, \.date]
         var seen = Set<UUID>()
@@ -296,11 +401,13 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
 
     func history(senseID: UUID) throws -> [ReviewEvent] {
         let db = try context()
-        let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { $0.senseID == senseID },
+        let ids = try LibraryGroups(db).members(senseID).map(\.id)
+        guard !ids.isEmpty else { return [] }
+        let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { ids.contains($0.senseID) },
                                                     sortBy: [SortDescriptor(\.date, order: .reverse)])
         var seen = Set<UUID>()
         return try db.fetch(request).filter { seen.insert($0.id).inserted }
-            .map { try $0.event() }
+            .map { try $0.event(as: senseID) }
             .sorted { ($0.date, $0.id.uuidString) > ($1.date, $1.id.uuidString) }
     }
 }
