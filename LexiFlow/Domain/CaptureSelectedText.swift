@@ -35,9 +35,15 @@ struct CaptureSelectedText {
         return text
     }
 
-    func read(_ target: Target) async -> Selection {
+    @MainActor func read(_ target: Target, isCurrent: () -> Bool = { true }) async -> Selection {
         guard !Task.isCancelled else { return .blocked }
-        let result = await service.read(target)
+        var result = await service.read(target)
+        for delay in [60, 120, 240, 400, 600, 600, 600, 600, 600, 600, 600] {
+            guard case .warmingUp = result else { break }
+            do { try await Task.sleep(for: .milliseconds(delay)) } catch { return .blocked }
+            guard !Task.isCancelled, isCurrent() else { return .blocked }
+            result = await service.read(target)
+        }
         guard !Task.isCancelled else { return .blocked }
         if case .found(let raw, let sentence) = result {
             return Self.validate(raw).map { .found($0, sentence) } ?? .blocked

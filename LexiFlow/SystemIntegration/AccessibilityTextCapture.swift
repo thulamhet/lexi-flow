@@ -34,13 +34,18 @@ struct AccessibilityTextCapture: TextCaptureService {
         AXUIElementSetMessagingTimeout(system, 0.2)
         let deadline = ContinuousClock.now + .milliseconds(450)
         let app = AXUIElementCreateApplication(target.pid)
-        // Chromium may expose only the scroll area until a client requests web accessibility.
-        if ["com.microsoft.edgemac", "com.google.Chrome", "net.qihoo.360browser"].contains(target.bundle),
-           attribute(app, "AXManualAccessibility") as? Bool != true {
-            AXUIElementSetAttributeValue(app, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        let chromium = ["com.microsoft.edgemac", "com.google.Chrome", "net.qihoo.360browser"].contains(target.bundle)
+        if chromium, attribute(app, "AXManualAccessibility") as? Bool != true,
+           attribute(app, "AXEnhancedUserInterface") as? Bool != true {
+            if AXUIElementSetAttributeValue(app, "AXManualAccessibility" as CFString, kCFBooleanTrue) != .success {
+                AXUIElementSetAttributeValue(app, "AXEnhancedUserInterface" as CFString, kCFBooleanTrue)
+            }
+        }
+        guard let focused = element(app, kAXFocusedUIElementAttribute) else {
+            return chromium ? .warmingUp : .blocked
         }
         var hit: AXUIElement?
-        guard let focused = element(app, kAXFocusedUIElementAttribute), safe(focused),
+        guard safe(focused),
               AXUIElementCopyElementAtPosition(app, Float(target.point.x), Float(primaryHeight - target.point.y), &hit) == .success,
               var node = hit else { return .blocked }
 

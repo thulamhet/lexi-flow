@@ -77,3 +77,35 @@ import Foundation
     #expect(SelectionWindow.sentence(for: "bank", range: NSRange(location: 0, length: 4), count: 0) { _ in "The bank closed." } == nil)
     #expect(SentenceContext.extract("bank", from: "Email bank@example.com now.") == nil)
 }
+
+private actor BrowserSelection: TextCaptureService {
+    private(set) var attempts = 0
+    let initial: Selection
+
+    init(_ initial: Selection) { self.initial = initial }
+
+    func read(_ target: Target) async -> Selection {
+        attempts += 1
+        return attempts == 1 ? initial : .found("bank")
+    }
+}
+
+@Test func retryBrowserWarmupButNeverBlockedFields() async {
+    let target = Target(pid: 1, bundle: "com.microsoft.edgemac", point: .zero)
+    let browser = BrowserSelection(.warmingUp)
+    let result = await CaptureSelectedText(service: browser).read(target)
+    guard case .found("bank", _) = result else { Issue.record("Missed browser selection"); return }
+    #expect(await browser.attempts == 2)
+    let protected = BrowserSelection(.blocked)
+    let denied = await CaptureSelectedText(service: protected).read(target)
+    guard case .blocked = denied else { Issue.record("Retried a blocked field"); return }
+    #expect(await protected.attempts == 1)
+}
+
+@MainActor @Test func stopBrowserWarmupAfterFocusChanges() async {
+    let browser = BrowserSelection(.warmingUp)
+    let target = Target(pid: 1, bundle: "com.microsoft.edgemac", point: .zero)
+    let result = await CaptureSelectedText(service: browser).read(target) { false }
+    guard case .blocked = result else { Issue.record("Read after switching apps"); return }
+    #expect(await browser.attempts == 1)
+}

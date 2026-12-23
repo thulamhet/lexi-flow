@@ -164,7 +164,7 @@ import SwiftUI
             for attempt in 0...2 {
                 try? await Task.sleep(for: .milliseconds(60))
                 guard current(id, target) else { return }
-                let result = await capture.read(target)
+                let result = await capture.read(target) { self.current(id, target) }
                 guard current(id, target) else { return }
                 switch result {
                 case .found: diagnose("Selection received")
@@ -172,8 +172,7 @@ import SwiftUI
                 default: diagnose("Selection unavailable")
                 }
                 switch result {
-                case .blocked: return
-                case .warmingUp: continue
+                case .blocked, .warmingUp: return
                 case .unsupported:
                     guard attempt == 2, fallback, !target.isDrag else { continue }
                     let copied = await clipboard.read(target: target) { self.current(id, target) && self.fallback }
