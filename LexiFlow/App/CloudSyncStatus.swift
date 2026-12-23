@@ -95,3 +95,40 @@ import Observation
         checking = false
     }
 }
+
+@MainActor final class LibraryObserver: NSObject {
+    let library: LibraryViewModel
+    let cloud: CloudSyncStatus
+
+    init(library: LibraryViewModel, cloud: CloudSyncStatus) {
+        self.library = library
+        self.cloud = cloud
+        super.init()
+        guard LibrarySync.available, NSClassFromString("XCTestCase") == nil else { return }
+        NotificationCenter.default.addObserver(self, selector: #selector(accountChanged),
+            name: .CKAccountChanged, object: nil)
+        guard LibrarySync.enabled else { return }
+        NotificationCenter.default.addObserver(self, selector: #selector(cloudEvent),
+            name: NSPersistentCloudKitContainer.eventChangedNotification, object: nil)
+
+    }
+
+    @objc nonisolated private func accountChanged(_ notification: Notification) {
+        Task { @MainActor in await cloud.accountChanged() }
+    }
+
+    @objc nonisolated private func cloudEvent(_ notification: Notification) {
+        guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
+                as? NSPersistentCloudKitContainer.Event else { return }
+        let operation = CloudSyncStatus.Operation(event.type)
+        let id = event.identifier
+        let end = event.endDate
+        let failure = event.succeeded ? nil : event.error?.localizedDescription ?? "Hãy kiểm tra kết nối iCloud."
+        Task { @MainActor in
+            cloud.update(operation, id: id, end: end, failure: failure)
+            if operation == .download, end != nil, failure == nil {
+                await library.refreshAfterImport()
+            }
+        }
+    }
+}

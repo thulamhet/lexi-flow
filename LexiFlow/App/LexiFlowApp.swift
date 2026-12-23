@@ -1,6 +1,4 @@
 import SwiftUI
-import CoreData
-import CloudKit
 
 @main struct LexiFlowApp: App {
     @NSApplicationDelegateAdaptor(LexiFlowDelegate.self) private var delegate
@@ -16,33 +14,13 @@ import CloudKit
     let coordinator = AppContainer.makeCoordinator()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        guard LibrarySync.available, NSClassFromString("XCTestCase") == nil else { return }
-        NotificationCenter.default.addObserver(self, selector: #selector(accountChanged),
-            name: .CKAccountChanged, object: nil)
-        guard LibrarySync.enabled else { return }
-        NotificationCenter.default.addObserver(self, selector: #selector(cloudEvent),
-            name: NSPersistentCloudKitContainer.eventChangedNotification, object: nil)
-        Task { await coordinator.library.refresh() }
-    }
-
-    @objc nonisolated private func accountChanged(_ notification: Notification) {
-        Task { @MainActor in await coordinator.cloud.accountChanged() }
-    }
-
-    @objc nonisolated private func cloudEvent(_ notification: Notification) {
-        guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
-                as? NSPersistentCloudKitContainer.Event else { return }
-        let operation = CloudSyncStatus.Operation(event.type)
-        let id = event.identifier
-        let end = event.endDate
-        let failure = event.succeeded ? nil : event.error?.localizedDescription ?? "Hãy kiểm tra kết nối iCloud."
-        Task { @MainActor in
-            coordinator.cloud.update(operation, id: id, end: end, failure: failure)
-            if operation == .download, end != nil, failure == nil {
-                await coordinator.library.refreshAfterImport()
-            }
+        observer = LibraryObserver(library: coordinator.library, cloud: coordinator.cloud)
+        if LibrarySync.enabled && NSClassFromString("XCTestCase") == nil {
+            Task { await coordinator.library.refresh() }
         }
     }
+
+    private var observer: LibraryObserver?
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         coordinator.openLibrary(.overview)
