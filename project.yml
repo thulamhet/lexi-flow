@@ -37,7 +37,7 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - Mobile
+      - iOS
       - Shared
     dependencies:
       - package: swift-fsrs
@@ -45,7 +45,7 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios
       CODE_SIGN_ENTITLEMENTS: Mobile.entitlements
-      INFOPLIST_FILE: Mobile/Info.plist
+      INFOPLIST_FILE: iOS/Resources/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
       TARGETED_DEVICE_FAMILY: "1"
