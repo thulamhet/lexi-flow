@@ -14,7 +14,7 @@ targets:
   LexiFlow:
     type: application
     platform: macOS
-    sources: [LexiFlow]
+    sources: [Shared, LexiFlow]
     dependencies:
       - package: swift-fsrs
         product: FSRS
@@ -38,7 +38,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - Mobile
-      - LexiFlow/Domain
+      - Shared
       - LexiFlow/Data/LocalVocabulary.swift
       - LexiFlow/Data/SwiftFSRSScheduler.swift
       - LexiFlow/App/CloudSyncStatus.swift

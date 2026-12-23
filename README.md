@@ -54,7 +54,7 @@ The committed project builds directly. When adding files or changing project set
 Run the optional local evaluation from the repository root with a running Ollama instance.
 
 ```sh
-swiftc -swift-version 6 LexiFlow/Domain/Vocabulary.swift LexiFlow/Data/Ollama.swift LexiFlow/Data/OllamaStream.swift LexiFlow/Data/AppleVocabulary.swift Tools/Evaluate.swift -o /tmp/lexiflow-evaluate
+swiftc -swift-version 6 Shared/Domain/Models/Vocabulary.swift LexiFlow/Data/Ollama.swift LexiFlow/Data/OllamaStream.swift LexiFlow/Data/AppleVocabulary.swift Tools/Evaluate.swift -o /tmp/lexiflow-evaluate
 /tmp/lexiflow-evaluate "Apple Intelligence"
 /tmp/lexiflow-evaluate qwen3:4b
 ```
