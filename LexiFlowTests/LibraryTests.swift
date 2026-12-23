@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 @Test func normalizeWithoutLosingVietnameseTones() {
     #expect(SaveVocabulary.key("  Take   into ACCOUNT. ") == "take into account")
@@ -52,6 +56,7 @@ import Testing
     #expect(model.items.first?.matches("finance") == true)
 }
 
+#if os(macOS)
 @Test func savedFormsIncludeEverySenseAndIndependentProgress() async throws {
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -69,3 +74,4 @@ import Testing
     #expect(matches.compactMap(\.review) == [state])
     #expect(try await repo.saved(lemmas: ["mit"]).isEmpty)
 }
+#endif

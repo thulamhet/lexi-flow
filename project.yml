@@ -56,11 +56,25 @@ targets:
       TARGETED_DEVICE_FAMILY: "1"
       MARKETING_VERSION: "1.0"
       CURRENT_PROJECT_VERSION: "1"
+  LexiFlowiOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - LexiFlowTests/CloudSyncTests.swift
+      - LexiFlowTests/LibraryTests.swift
+      - LexiFlowTests/ReviewTests.swift
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.tests
+    dependencies:
+      - target: LexiFlowiOS
 schemes:
   LexiFlowiOS:
     build:
       targets:
         LexiFlowiOS: all
+    test:
+      targets: [LexiFlowiOSTests]
   LexiFlow:
     build:
       targets:

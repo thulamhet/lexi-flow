@@ -1,7 +1,11 @@
 import SwiftData
 import CloudKit
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 #if CLOUDKIT_LIVE_TEST
 @Test func privateCloudRoundTrip() async throws {

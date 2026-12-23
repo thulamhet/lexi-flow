@@ -1,7 +1,11 @@
 import Foundation
 import SwiftData
 import Testing
+#if os(iOS)
+@testable import LexiFlowiOS
+#else
 @testable import LexiFlow
+#endif
 
 private func seedOldStore(_ url: URL) throws {
     let store = try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,

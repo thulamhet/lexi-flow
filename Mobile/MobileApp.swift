@@ -7,7 +7,9 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             Group {
-                if let observer {
+                if NSClassFromString("XCTestCase") != nil {
+                    Color.clear
+                } else if let observer {
                     MobileLibrary(model: observer.library, cloud: observer.cloud)
                         .task { await observer.library.refresh() }
                 } else {
