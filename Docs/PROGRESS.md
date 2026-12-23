@@ -69,3 +69,7 @@ Debug passed 44 tests and Release built. Tests cover repeated ratings and multip
 ## 2026-12-23 · CloudKit development signing
 
 Registered the Mac mini with team TJXGBYQSW8 and matched its provisioning UDID against the embedded Mac development profile. Debug and Release signatures verified with the CloudKit container and development push entitlement. All 46 tests passed. The library remains opt-in. Live sync between two Macs is still unverified.
+
+## 2026-12-23 · Private CloudKit round trip
+
+48 local tests passed. The opt-in development run passed all 50 tests, including a private CloudKit zone write/read/delete and a SwiftData export, fresh-store import and verified deletion on the same Mac mini. Release built successfully. Independent matching saves were tested with distinct ratings, overlapping contexts, editing, favorites, reopening and deletion in a local fixture. The live test used synthetic data. Push delivery between two physical Macs, production schema deployment and a visual check of the new settings remain unverified.

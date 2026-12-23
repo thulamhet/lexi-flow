@@ -81,6 +81,14 @@ Saved explanations, selection, source app identifier, optional sentence and time
 
 Sync is off by default. Debug and Release builds use automatic development signing with team `TJXGBYQSW8` and `LexiFlow.entitlements`. The app ID needs iCloud and Push Notifications, with the container `iCloud.com.nguyencongthu.lexiflow` attached. For a local-only build with a Personal Team, override `DEVELOPMENT_TEAM` and clear `CODE_SIGN_ENTITLEMENTS`. If the team uses a different container, update both the entitlement and LibrarySync.identifier. Use the development CloudKit environment on both Macs.
 
-In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. The daily target stays on each Mac. Turning sync off takes effect after relaunch and does not erase the cloud copy. The switch records a preference and does not confirm that an account is connected or uploads have finished.
+In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. The daily target stays on each Mac. Turning sync off takes effect after relaunch and does not erase the cloud copy. Use **Kiểm tra tài khoản** to check whether iCloud is available. This button does not force a transfer. Settings shows current operations, transfer errors and the most recent successful import and export observed by this installation. A successful operation can cover an empty batch. To verify a specific change, look for it on the other Mac.
+
+Matching normalized lemmas, parts of speech and Vietnamese glosses share one card. Distinct contexts and rating events from both devices contribute to it. Editing or deleting that card affects all matching copies currently present. Other meanings stay separate.
+
+The normal test suite uses local stores. To run the two additional live checks, sign in to a development test account and run the following command. These tests create and remove a disposable private zone and a synthetic SwiftData entry. Temporary stores can download existing records from the development container. The tests never open the regular library. A network interruption can delay cleanup.
+
+```sh
+xcodebuild -scheme LexiFlow -destination platform=macOS 'OTHER_SWIFT_FLAGS=$(inherited) -D CLOUDKIT_LIVE_TEST' test
+```
 
 For a two-Mac check, use isolated accounts with the same test Apple ID. Save a synthetic word with a sentence on A. Wait for it on B, edit the meaning and mark it as a favorite on B, then verify A. Disconnect both Macs, rate the same due card once on each, reconnect and compare history, next due date and activity after reopening both apps. Expect two ratings and one new word on the first rating day. Delete the test sense on A and verify removal on B.
