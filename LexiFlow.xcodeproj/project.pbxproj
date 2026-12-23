@@ -125,6 +125,7 @@
 		EC3CB9494E7DB899EF68776F /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
 		ECB3DF43855859ECCECAC0C0 /* GlobalMouseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11E2368E4DF27C5DDADAB500 /* GlobalMouseMonitor.swift */; };
 		EDE79B7D8E1941DA5669E339 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CCBE929880C6217D46FC8B /* LibraryView.swift */; };
+		EFEF73582A9CE2DAB24AC513 /* LookupUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6B5D6469C9DD4640569F43 /* LookupUITests.swift */; };
 		F5BE1D239D516D00838FAE08 /* CloudSyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820450B209706CE058070259 /* CloudSyncStatus.swift */; };
 		F720D5BCC35FF6E3122E63D2 /* SwiftFSRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E1303344ECD807BE1702F0 /* SwiftFSRSScheduler.swift */; };
 		F752B45AB04A2161FE90B363 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
@@ -142,6 +143,13 @@
 			remoteInfo = LexiFlow;
 		};
 		553DA16DCC8422E3EE43431D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67E775D23785A94864C0F5B0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C8B13F527E07C8A7E8DCB426;
+			remoteInfo = LexiFlowiOS;
+		};
+		F67EDCE82AE24BC9B54C5BA5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 67E775D23785A94864C0F5B0 /* Project object */;
 			proxyType = 1;
@@ -180,6 +188,7 @@
 		58CCBE929880C6217D46FC8B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		591FAF6850FC54B8EE23552F /* LookupPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupPanelController.swift; sourceTree = "<group>"; };
 		5C15AD4F13CD19743C31C7F8 /* DailyReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReviewView.swift; sourceTree = "<group>"; };
+		5D6B5D6469C9DD4640569F43 /* LookupUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupUITests.swift; sourceTree = "<group>"; };
 		5DB09C153F186E91F8F32B55 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
 		5E3DC657C94981E5255AFFE7 /* AccessibilityPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityPermission.swift; sourceTree = "<group>"; };
 		62CAFF60A5DFD199E54CF558 /* MemoryCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryCache.swift; sourceTree = "<group>"; };
@@ -198,6 +207,7 @@
 		820450B209706CE058070259 /* CloudSyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncStatus.swift; sourceTree = "<group>"; };
 		827BBD45F14FBBB5C7D1778A /* StudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTests.swift; sourceTree = "<group>"; };
 		83F641A501E5C7378851E47E /* StudyActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyActivity.swift; sourceTree = "<group>"; };
+		84CF18113C39FEED37CE227C /* LexiFlowiOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LexiFlowiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SenseRecord.swift; sourceTree = "<group>"; };
 		86252E86B136D04C35D95BEB /* SwiftFSRSLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SwiftFSRSLicense.txt; sourceTree = "<group>"; };
 		8B24B61C60C02BBF79D22D53 /* ErrorMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorMessage.swift; sourceTree = "<group>"; };
@@ -276,6 +286,15 @@
 				04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */,
 			);
 			path = Repositories;
+			sourceTree = "<group>";
+		};
+		0F2BBBB00251695030B92E81 /* iOSUI */ = {
+			isa = PBXGroup;
+			children = (
+				5D6B5D6469C9DD4640569F43 /* LookupUITests.swift */,
+			);
+			name = iOSUI;
+			path = Tests/iOSUI;
 			sourceTree = "<group>";
 		};
 		0FEACEFE90237D4BA4E4D374 /* FSRS */ = {
@@ -525,6 +544,7 @@
 			children = (
 				2CF67D47798BB99B7A5DCF5E /* iOS */,
 				6BD0EEEDEB424FE9560D1FC1 /* iOS */,
+				0F2BBBB00251695030B92E81 /* iOSUI */,
 				D4ED82A6FCB9C050E4B8A5CB /* macOS */,
 				2AD6ED54DBF9FE7159D0DE36 /* macOS */,
 				F896746D7A5C4ED97007DA0F /* Shared */,
@@ -682,6 +702,7 @@
 				29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */,
 				7915D7E696D2B553B13E9CD4 /* LexiFlowiOS.app */,
 				22DA61EB25141C870D0BFFA8 /* LexiFlowiOSTests.xctest */,
+				84CF18113C39FEED37CE227C /* LexiFlowiOSUITests.xctest */,
 				B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */,
 			);
 			name = Products;
@@ -773,6 +794,24 @@
 			productReference = 29BE29F5D36801AA5FD3C0A7 /* LexiFlow.app */;
 			productType = "com.apple.product-type.application";
 		};
+		32C5D17BB0DE63515B23FDC4 /* LexiFlowiOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 807905B127647013CEB2E216 /* Build configuration list for PBXNativeTarget "LexiFlowiOSUITests" */;
+			buildPhases = (
+				A0011EDC44F2CA6294B42046 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3C8516BBEDDEEFFEE5BFF598 /* PBXTargetDependency */,
+			);
+			name = LexiFlowiOSUITests;
+			packageProductDependencies = (
+			);
+			productName = LexiFlowiOSUITests;
+			productReference = 84CF18113C39FEED37CE227C /* LexiFlowiOSUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		5FB435FA001D5AA0F9C33AE1 /* LexiFlowTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E2CB96ECFA89986239742038 /* Build configuration list for PBXNativeTarget "LexiFlowTests" */;
@@ -842,6 +881,11 @@
 						DevelopmentTeam = TJXGBYQSW8;
 						ProvisioningStyle = Automatic;
 					};
+					32C5D17BB0DE63515B23FDC4 = {
+						DevelopmentTeam = TJXGBYQSW8;
+						ProvisioningStyle = Automatic;
+						TestTargetID = C8B13F527E07C8A7E8DCB426;
+					};
 					5FB435FA001D5AA0F9C33AE1 = {
 						DevelopmentTeam = TJXGBYQSW8;
 						ProvisioningStyle = Automatic;
@@ -877,6 +921,7 @@
 				5FB435FA001D5AA0F9C33AE1 /* LexiFlowTests */,
 				C8B13F527E07C8A7E8DCB426 /* LexiFlowiOS */,
 				BC957B7E05DF64DE08D7437E /* LexiFlowiOSTests */,
+				32C5D17BB0DE63515B23FDC4 /* LexiFlowiOSUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -974,6 +1019,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A0011EDC44F2CA6294B42046 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EFEF73582A9CE2DAB24AC513 /* LookupUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0F8DEE9E987036F5E4CC13F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1052,6 +1105,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		3C8516BBEDDEEFFEE5BFF598 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C8B13F527E07C8A7E8DCB426 /* LexiFlowiOS */;
+			targetProxy = F67EDCE82AE24BC9B54C5BA5 /* PBXContainerItemProxy */;
+		};
 		3EECC2A8DCF4D55E2A0F4E6F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = C8B13F527E07C8A7E8DCB426 /* LexiFlowiOS */;
@@ -1065,6 +1123,40 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		129C5F00F396673DEC2DE424 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LexiFlowiOS;
+			};
+			name = Debug;
+		};
+		19414AF9273F8CFDA715062F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nguyencongthu.lexiflow.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LexiFlowiOS;
+			};
+			name = Release;
+		};
 		1BF0BD2A99480E7C9B5E93B0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1362,6 +1454,15 @@
 			buildConfigurations = (
 				3A9A2E2BAC576762A14F2BA6 /* Debug */,
 				1BF0BD2A99480E7C9B5E93B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		807905B127647013CEB2E216 /* Build configuration list for PBXNativeTarget "LexiFlowiOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				129C5F00F396673DEC2DE424 /* Debug */,
+				19414AF9273F8CFDA715062F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

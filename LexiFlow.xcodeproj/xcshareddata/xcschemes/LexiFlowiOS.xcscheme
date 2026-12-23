@@ -50,6 +50,17 @@
                ReferencedContainer = "container:LexiFlow.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "32C5D17BB0DE63515B23FDC4"
+               BuildableName = "LexiFlowiOSUITests.xctest"
+               BlueprintName = "LexiFlowiOSUITests"
+               ReferencedContainer = "container:LexiFlow.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

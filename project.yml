@@ -60,13 +60,22 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.tests
     dependencies:
       - target: LexiFlowiOS
+  LexiFlowiOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Tests/iOSUI]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.uitests
+    dependencies:
+      - target: LexiFlowiOS
 schemes:
   LexiFlowiOS:
     build:
       targets:
         LexiFlowiOS: all
     test:
-      targets: [LexiFlowiOSTests]
+      targets: [LexiFlowiOSTests, LexiFlowiOSUITests]
   LexiFlow:
     build:
       targets:
