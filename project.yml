@@ -5,7 +5,7 @@ settings:
   GENERATE_INFOPLIST_FILE: YES
   CODE_SIGN_IDENTITY: "Apple Development"
   CODE_SIGN_STYLE: Automatic
-  DEVELOPMENT_TEAM: A2W6HSA4R8
+  DEVELOPMENT_TEAM: TJXGBYQSW8
 packages:
   swift-fsrs:
     url: https://github.com/open-spaced-repetition/swift-fsrs.git
