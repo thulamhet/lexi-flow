@@ -79,6 +79,9 @@ import Testing
     Issue.record("The synthetic entry was still present after the deletion timeout.")
 }
 
+#endif
+
+#if CLOUDKIT_LIVE_TEST || CLOUDKIT_PAIR_TEST
 private enum ProbeError: Error { case importTimedOut }
 
 @MainActor private func importAndDeleteProbe(folder: URL, marker: String) async throws -> ModelContainer {
@@ -188,3 +191,76 @@ private enum ProbeError: Error { case importTimedOut }
     #expect(try await reopened.all().map(\.explanation.meaningVI) == ["ngân hàng"])
     #expect(try ModelContext(store).fetchCount(FetchDescriptor<ReviewRecord>()) == 0)
 }
+
+#if CLOUDKIT_PAIR_TEST
+@MainActor @Test func pairedLibraryRoundTrip() async throws {
+    let container = CKContainer(identifier: LibrarySync.identifier)
+    try #require(try await container.accountStatus() == .available)
+    let database = container.privateCloudDatabase
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let prefix = "LexiFlowPair-"
+    #if os(macOS)
+    let token = UUID().uuidString
+    let zone = CKRecordZone(zoneName: prefix + token)
+    let marker = "lexiflow-probe-" + token
+    let id = try await exportProbe(folder: folder, marker: marker, database: database)
+    do {
+        _ = try await database.save(zone)
+        var received = false
+        for _ in 0..<40 {
+            try await Task.sleep(for: .seconds(3))
+            let record = try await database.record(for: id)
+            if (record["CD_favorite"] as? NSNumber)?.boolValue == true {
+                received = true
+                break
+            }
+        }
+        #expect(received)
+        _ = try await database.deleteRecordZone(withID: zone.zoneID)
+        let store = try await importAndDeleteProbe(folder: folder, marker: marker)
+        defer { withExtendedLifetime(store) {} }
+        for _ in 0..<20 {
+            try await Task.sleep(for: .seconds(3))
+            do { _ = try await database.record(for: id) }
+            catch let error as CKError where error.code == .unknownItem { return }
+        }
+        throw ProbeError.importTimedOut
+    } catch {
+        _ = try? await database.deleteRecordZone(withID: zone.zoneID)
+        _ = try? await database.deleteRecord(withID: id)
+        throw error
+    }
+    #else
+    for _ in 0..<35 {
+        let zones = try await database.allRecordZones().filter { $0.zoneID.zoneName.hasPrefix(prefix) }
+        if let zone = zones.first {
+            try #require(zones.count == 1)
+            let token = try #require(UUID(uuidString: String(zone.zoneID.zoneName.dropFirst(prefix.count))))
+            let marker = "lexiflow-probe-" + token.uuidString
+            let config = ModelConfiguration(url: folder.appendingPathComponent("Phone.store"),
+                                            cloudKitDatabase: .private(LibrarySync.identifier))
+            let store = try LocalVocabulary.makeContainer(configuration: config)
+            let request = FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.lemma == marker })
+            var changed = false
+            for _ in 0..<35 {
+                try await Task.sleep(for: .seconds(3))
+                let db = ModelContext(store)
+                if let row = try db.fetch(request).first {
+                    if !changed {
+                        row.favorite = true
+                        try db.save()
+                        changed = true
+                    }
+                } else if changed { return }
+                if changed, !(try await database.allRecordZones()).contains(where: { $0.zoneID == zone.zoneID }) { return }
+            }
+            break
+        }
+        try await Task.sleep(for: .seconds(3))
+    }
+    throw ProbeError.importTimedOut
+    #endif
+}
+#endif
