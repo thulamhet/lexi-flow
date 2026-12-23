@@ -49,7 +49,7 @@ import Testing
 
 #if CLOUDKIT_LIVE_TEST
 
-@MainActor @Test func swiftDataExportAndRemoval() async throws {
+@MainActor @Test func swiftDataExportImportAndRemoval() async throws {
     try #require(LibrarySync.available)
     let cloud = CKContainer(identifier: LibrarySync.identifier)
     try #require(try await cloud.accountStatus() == .available)
@@ -57,11 +57,48 @@ import Testing
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: folder) }
+    let marker = "lexiflow-probe-" + UUID().uuidString
+    let id = try await exportProbe(folder: folder, marker: marker, database: database)
+    do {
+        let store = try await importAndDeleteProbe(folder: folder, marker: marker)
+        defer { withExtendedLifetime(store) {} }
+        for _ in 0..<24 {
+            try await Task.sleep(for: .seconds(5))
+            do { _ = try await database.record(for: id) }
+            catch let error as CKError where error.code == .unknownItem { return }
+        }
+    } catch {
+        _ = try await database.deleteRecord(withID: id)
+        throw error
+    }
+    _ = try await database.deleteRecord(withID: id)
+    Issue.record("The synthetic entry was still present after the deletion timeout.")
+}
+
+private enum ProbeError: Error { case importTimedOut }
+
+@MainActor private func importAndDeleteProbe(folder: URL, marker: String) async throws -> ModelContainer {
+    let config = ModelConfiguration(url: folder.appendingPathComponent("Fresh.store"),
+                                    cloudKitDatabase: .private(LibrarySync.identifier))
+    let store = try LocalVocabulary.makeContainer(configuration: config)
+    let request = FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.lemma == marker })
+    for _ in 0..<20 {
+        try await Task.sleep(for: .seconds(3))
+        let db = ModelContext(store)
+        if let imported = try db.fetch(request).first {
+            db.delete(imported)
+            try db.save()
+            return store
+        }
+    }
+    throw ProbeError.importTimedOut
+}
+
+@MainActor private func exportProbe(folder: URL, marker: String, database: CKDatabase) async throws -> CKRecord.ID {
     let config = ModelConfiguration(url: folder.appendingPathComponent("Probe.store"),
                                     cloudKitDatabase: .private(LibrarySync.identifier))
     let store = try LocalVocabulary.makeContainer(configuration: config)
     let db = ModelContext(store)
-    let marker = "lexiflow-probe-" + UUID().uuidString
     let entry = EntryRecord(marker)
     db.insert(entry)
     try db.save()
@@ -81,20 +118,12 @@ import Testing
             }
             if exported != nil { break }
         }
+        return try #require(exported)
     } catch {
         db.delete(entry)
         try db.save()
         throw error
     }
-    db.delete(entry)
-    try db.save()
-    let id = try #require(exported)
-    for _ in 0..<24 {
-        try await Task.sleep(for: .seconds(5))
-        do { _ = try await database.record(for: id) }
-        catch let error as CKError where error.code == .unknownItem { return }
-    }
-    Issue.record("The synthetic entry was still present after the deletion timeout.")
 }
 #endif
 
