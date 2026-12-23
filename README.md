@@ -16,7 +16,7 @@ Activity is calculated from review history still in the library. Deleting a mean
 
 ## Spaced repetition
 
-Xcode resolves [swift-fsrs 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/v6.0.0) through Swift Package Manager. First builds need network access unless the package is cached. Reviews run offline. The app bundles the [MIT license](LexiFlow/Resources/SwiftFSRSLicense.txt).
+Xcode resolves [swift-fsrs 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/v6.0.0) through Swift Package Manager. First builds need network access unless the package is cached. Reviews run offline. The app bundles the [MIT license](Shared/Resources/SwiftFSRSLicense.txt).
 
 Choose **Ôn tập**. Due meanings appear before new meanings. **Điền từ** initially hides the selected word or phrase in its saved source sentence. Type the original form and press Return to check it, or choose **Xem đáp án**. Repeated blanks take the same answer. Matching ignores case, extra whitespace and straight versus curly apostrophes. If a suitable source sentence is missing, LexiFlow shows a flashcard. Select **Thẻ từ** for flashcards only. The app remembers your choice on this Mac.
 

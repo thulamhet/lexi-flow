@@ -39,10 +39,6 @@ targets:
     sources:
       - Mobile
       - Shared
-      - LexiFlow/Data/SwiftFSRSScheduler.swift
-      - LexiFlow/App/CloudSyncStatus.swift
-      - LexiFlow/Presentation/LibraryViewModel.swift
-      - LexiFlow/Resources/SwiftFSRSLicense.txt
     dependencies:
       - package: swift-fsrs
         product: FSRS
