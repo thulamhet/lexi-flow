@@ -114,3 +114,25 @@ private func seedOldStore(_ url: URL) throws {
     let reopened = LocalVocabulary(url: url, replayReviews: true)
     #expect(try await reopened.all().first { $0.id == id }?.review == next)
 }
+
+@MainActor @Test func importRefreshReplacesCachedActivityAndLibrary() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("ImportRefresh.store")
+    try seedOldStore(url)
+    let model = LibraryViewModel(repository: LocalVocabulary(url: url, replayReviews: true))
+    await model.refresh()
+    let card = try #require(model.items.first)
+    let now = Date()
+    #expect(model.activity?.counts(on: now).reviews == 0)
+    let writer = LocalVocabulary(url: url)
+    let next = try await writer.submit(senseID: card.id, expectedCount: 0, rating: .good, at: now)
+    await model.refreshAfterImport()
+    #expect(model.items.first { $0.id == card.id }?.review == next)
+    #expect(model.activity?.counts(on: now).reviews == 1)
+    try await writer.delete(senseID: card.id)
+    await model.refreshAfterImport()
+    #expect(model.items.count == 1)
+    #expect(model.activity?.counts(on: now).reviews == 0)
+}
