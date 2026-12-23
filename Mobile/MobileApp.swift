@@ -58,13 +58,17 @@ struct MobileLibrary: View {
     @State private var query = ""
     @State private var favorites = false
     @State private var settings = false
+    @State private var adding = false
+    @State private var editing: VocabularySense?
+    @State private var deleting = false
+    @State private var path = [UUID]()
 
     private var results: [VocabularySense] {
         model.items.filter { (!favorites || $0.entry.favorite) && $0.matches(query) }
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Picker("Bộ lọc", selection: $favorites) {
                     Text("Tất cả").tag(false)
@@ -99,10 +103,15 @@ struct MobileLibrary: View {
             .searchable(text: $query, prompt: "Tìm từ, nghĩa hoặc câu nguồn")
             .refreshable { await model.refreshAfterImport() }
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Thêm từ", systemImage: "plus") { adding = true }
+                }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("iCloud", systemImage: LibrarySync.enabled ? "icloud" : "icloud.slash") { settings = true }
                 }
             }
+            .sheet(isPresented: $adding) { WordForm(model: model, item: nil) }
+            .sheet(item: $editing) { WordForm(model: model, item: $0) }
             .sheet(isPresented: $settings) { CloudSettings(cloud: cloud) }
             .navigationDestination(for: UUID.self) { id in
                 if let item = model.items.first(where: { $0.id == id }) {
@@ -121,12 +130,25 @@ struct MobileLibrary: View {
                                 LabeledContent("Lần tới", value: review.due.formatted())
                             }
                         }
+                        if let failure = model.failure { Text(failure).foregroundStyle(.red) }
                         Section("Nguồn") {
                             ForEach(item.contexts) { context in
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text(context.sentence ?? context.selectedText)
                                     Text(context.application).font(.caption).foregroundStyle(.secondary)
                                 }
+                            }
+                        }
+                        Section {
+                            Button("Sửa nghĩa") { editing = item }
+                            Button("Xóa nghĩa", role: .destructive) { deleting = true }
+                        }
+                    }
+                    .confirmationDialog("Xóa nghĩa và lịch sử ôn trên các thiết bị đồng bộ?", isPresented: $deleting, titleVisibility: .visible) {
+                        Button("Xác nhận xóa", role: .destructive) {
+                            Task {
+                                await model.delete(item)
+                                if model.failure == nil && path.last == id { path.removeLast() }
                             }
                         }
                     }
@@ -176,6 +198,79 @@ struct CloudSettings: View {
             .navigationTitle("iCloud")
             .toolbar { Button("Xong") { dismiss() } }
             .task { await cloud.checkAccount() }
+        }
+    }
+}
+
+struct WordForm: View {
+    let model: LibraryViewModel
+    let item: VocabularySense?
+    @Environment(\.dismiss) private var dismiss
+    @State private var lemma = ""
+    @State private var part = ""
+    @State private var meaning = ""
+    @State private var sentence = ""
+    @State private var error: String?
+    @State private var saving = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Từ vựng") {
+                    TextField("Từ tiếng Anh", text: $lemma).textInputAutocapitalization(.never).disabled(item != nil)
+                    TextField("Từ loại", text: $part).textInputAutocapitalization(.never).disabled(item != nil)
+                    TextField("Nghĩa tiếng Việt", text: $meaning, axis: .vertical)
+                }
+                if item == nil {
+                    Section("Ngữ cảnh") {
+                        TextField("Câu nguồn (tùy chọn)", text: $sentence, axis: .vertical)
+                    }
+                }
+                if let error { Text(error).foregroundStyle(.red) }
+            }
+            .navigationTitle(item == nil ? "Thêm từ" : "Sửa nghĩa")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Hủy") { dismiss() }.disabled(saving) }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Lưu") {
+                        saving = true
+                        Task { await save() }
+                    }.disabled(saving || SaveVocabulary.key(lemma).isEmpty || SaveVocabulary.key(meaning).isEmpty)
+                }
+            }
+            .interactiveDismissDisabled(saving)
+            .onAppear {
+                if let item {
+                    lemma = item.entry.lemma
+                    part = item.explanation.partOfSpeech
+                    meaning = item.explanation.meaningVI
+                }
+            }
+        }
+    }
+
+    private func save() async {
+        defer { saving = false }
+        do {
+            if let item {
+                var changes = SenseEdit(item.explanation)
+                changes.meaning = meaning
+                try await model.edit(item.id, changes: changes)
+            } else {
+                let word = lemma.trimmingCharacters(in: .whitespacesAndNewlines)
+                let gloss = meaning.trimmingCharacters(in: .whitespacesAndNewlines)
+                let source = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+                let entry = DictionaryEntry(lemma: word, part: part.trimmingCharacters(in: .whitespacesAndNewlines),
+                                            ipa: "", meanings: [gloss], definitions: [])
+                try await model.saveDictionary(entry, meaning: gloss, selection: CapturedText(
+                    text: word, source: "LexiFlow iPhone", method: .manual, sentence: source.isEmpty ? nil : source))
+            }
+            dismiss()
+        } catch SenseEditError.duplicate {
+            error = "Nghĩa này đã có trong thư viện."
+        } catch {
+            self.error = "Không lưu được. Hãy tải lại thư viện và thử lại."
         }
     }
 }

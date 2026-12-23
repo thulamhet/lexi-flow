@@ -8,7 +8,7 @@ struct Target: Sendable, Equatable {
 }
 
 struct CapturedText: Sendable {
-    enum Method: String { case accessibility, clipboard }
+    enum Method: String { case accessibility, clipboard, manual }
     let text: String
     let source: String
     let method: Method
