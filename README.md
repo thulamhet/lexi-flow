@@ -75,4 +75,12 @@ Lookups show **Đã lưu** when the selected text or a resolved dictionary lemma
 
 Select a meaning in **Từ vựng** and click the pencil or press ⌘E. Edit the Vietnamese gloss, English definition, example, translation or comma-separated IELTS topics. Choose **Lưu thay đổi**. The same sense keeps its source contexts and FSRS history. Changing the gloss changes its duplicate key. Saving the old gloss again creates a separate sense.
 
-Saved explanations, selection, source app identifier, optional sentence and timestamp persist locally in SwiftData. No iCloud sync or source URL capture yet. Check AI output before saving.
+Saved explanations, selection, source app identifier, optional sentence and timestamp persist locally in SwiftData. Private iCloud sync is optional on supported builds. Source URLs are not captured. Check AI output before saving.
+
+## Private iCloud sync (development)
+
+The default build keeps the library on this Mac. A Personal Team cannot sign for iCloud and Push Notifications. To test sync, use an Apple Developer team with both capabilities enabled for the app ID. Associate the private container `iCloud.com.nguyencongthu.lexiflow` with that ID and set the app target’s user-defined build setting `LEXIFLOW_ENTITLEMENTS` to `LexiFlow.entitlements`. If the team uses a different container, update both the entitlement and LibrarySync.identifier. Use the development CloudKit environment on both Macs.
+
+In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. The daily target stays on each Mac. Turning sync off takes effect after relaunch and does not erase the cloud copy. The switch records a preference and does not confirm that an account is connected or uploads have finished.
+
+For a two-Mac check, use isolated accounts with the same test Apple ID. Save a synthetic word with a sentence on A. Wait for it on B, edit the meaning and mark it as a favorite on B, then verify A. Disconnect both Macs, rate the same due card once on each, reconnect and compare history, next due date and activity after reopening both apps. Expect two ratings and one new word on the first rating day. Delete the test sense on A and verify removal on B.
