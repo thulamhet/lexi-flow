@@ -109,7 +109,18 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     private let url: URL?
     private var container: ModelContainer?
 
-    init(url: URL? = nil) { self.url = url }
+    private let replayReviews: Bool
+
+    init(url: URL? = nil, replayReviews: Bool = false) {
+        self.url = url
+        if url == nil {
+            let defaults = UserDefaults.standard
+            if LibrarySync.enabled { defaults.set(true, forKey: "libraryHasCloudHistory") }
+            self.replayReviews = defaults.bool(forKey: "libraryHasCloudHistory")
+        } else {
+            self.replayReviews = replayReviews
+        }
+    }
 
     private func context() throws -> ModelContext {
         if let container { return ModelContext(container) }
@@ -182,18 +193,31 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let rows = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate { ids.contains($0.entryID) },
             sortBy: [SortDescriptor(\.updated, order: .reverse)]))
         let senseIDs = rows.map(\.id)
-        let states = try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { senseIDs.contains($0.senseID) }))
-        let progress = Dictionary(grouping: states, by: \.senseID)
+        let progress = try schedules(db, ids: senseIDs)
         return try rows.map { row in
             let value = try JSONDecoder().decode(Explanation.self, from: row.payload)
             return SavedMeaning(id: row.id, lemma: value.lemma, meaning: value.meaningVI,
-                                review: try progress[row.id]?.first?.decode())
+                                review: progress[row.id])
         }
+    }
+
+    private func schedules(_ db: ModelContext, ids: [UUID]? = nil) throws -> [UUID: ReviewState] {
+        if !replayReviews {
+            var snapshots = FetchDescriptor<ProgressRecord>()
+            if let ids { snapshots.predicate = #Predicate { ids.contains($0.senseID) } }
+            var results = [UUID: ReviewState]()
+            for row in try db.fetch(snapshots) { results[row.senseID] = try row.decode() }
+            return results
+        }
+        var request = FetchDescriptor<ReviewRecord>()
+        if let ids { request.predicate = #Predicate { ids.contains($0.senseID) } }
+        let events = try db.fetch(request).map { try $0.event() }
+        return try scheduler.reconcile(events)
     }
 
     func all() throws -> [VocabularySense] {
         let db = try context()
-        let progress = Dictionary(grouping: try db.fetch(FetchDescriptor<ProgressRecord>()), by: \.senseID)
+        let progress = try schedules(db)
         let entries = Dictionary(grouping: try db.fetch(FetchDescriptor<EntryRecord>()), by: \.id)
         let contexts = Dictionary(grouping: try db.fetch(FetchDescriptor<ContextRecord>(
             sortBy: [SortDescriptor(\.capturedAt, order: .reverse)])), by: \.senseID)
@@ -206,7 +230,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
             return VocabularySense(id: row.id, entry: VocabularyEntry(id: entry.id, lemma: entry.lemma,
                 favorite: entry.favorite, created: entry.created, updated: entry.updated),
                 explanation: try JSONDecoder().decode(Explanation.self, from: row.payload), contexts: sources,
-                review: try progress[row.id]?.first?.decode())
+                review: progress[row.id])
         }
     }
 
@@ -242,7 +266,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         guard try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })) == 1
         else { throw ReviewError.stale }
         let row = try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { $0.senseID == senseID })).first
-        let previous = try row?.decode()
+        let previous = try replayReviews ? schedules(db, ids: [senseID])[senseID] : row?.decode()
         guard (previous?.count ?? 0) == expectedCount, previous?.due ?? .distantPast <= date
         else { throw ReviewError.stale }
         let next = try scheduler.schedule(senseID, previous: previous, rating: rating, at: date)
@@ -261,10 +285,11 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         var parents = [UUID: UUID]()
         for row in try db.fetch(senses) { parents[row.id] = row.entryID }
         var records = FetchDescriptor<ReviewRecord>()
-        records.propertiesToFetch = [\.senseID, \.date]
+        records.propertiesToFetch = [\.id, \.senseID, \.date]
+        var seen = Set<UUID>()
         var activity = StudyActivity(calendar: calendar)
         try db.enumerate(records, batchSize: 500) { row in
-            if let id = parents[row.senseID] { activity.record(entryID: id, at: row.date) }
+            if seen.insert(row.id).inserted, let id = parents[row.senseID] { activity.record(entryID: id, at: row.date) }
         }
         return activity
     }
@@ -273,6 +298,9 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let db = try context()
         let request = FetchDescriptor<ReviewRecord>(predicate: #Predicate { $0.senseID == senseID },
                                                     sortBy: [SortDescriptor(\.date, order: .reverse)])
-        return try db.fetch(request).map { try $0.event() }
+        var seen = Set<UUID>()
+        return try db.fetch(request).filter { seen.insert($0.id).inserted }
+            .map { try $0.event() }
+            .sorted { ($0.date, $0.id.uuidString) > ($1.date, $1.id.uuidString) }
     }
 }
