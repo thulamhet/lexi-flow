@@ -5,7 +5,7 @@ Local unsandboxed development with hardened runtime. Apple lists assistive AX ac
 
 Keep Apple Development signing stable across generated projects. Use local Qwen3 4B by default on the 16 GB test Mac. Require installed model discovery before inference. Reject redirects and cloud aliases identified by the server. Use a JSON schema and validate each response before caching. A single retry is allowed on connection loss or HTTP 503. Model selection persists locally. Vocabulary persistence remains in Phase 2.
 
-Local saves require the full validated result and an explicit click. This keeps incomplete inferences out of the library. Conservative gloss matching can separate paraphrases. CloudKit is disabled until signing entitlements and cross-device reconciliation are ready.
+Local saves require the full validated result and an explicit click. This keeps incomplete inferences out of the library. Conservative gloss matching can separate paraphrases. Private CloudKit requires a signed entitlement and explicit opt-in at launch. Both modes use the same named SwiftData store. Explicit test URLs always disable network sync.
 
 Apple Intelligence is optional on macOS 26 and newer. Check device availability and Vietnamese support before use. The provider uses a fresh on-device session per lookup, typed generation and shared output validation. No automatic failover. Provider choice is device-local.
 
@@ -26,3 +26,5 @@ Use saved source sentences for cloze prompts. Accept the captured inflection, ev
 Keep the original sense UUID when editing. Reject collisions on normalized lemma, part of speech and gloss instead of merging independent review histories. An optional manuallyEdited flag prevents automatic enrichment from replacing user edits. Existing records without this flag retain the previous enrichment behavior.
 
 Credit a new word on the first recorded FSRS rating for its entry. Further ratings and other senses still count toward daily activity. One rating maintains the streak so learners can focus on older cards. Changing the target never changes the streak or limits the FSRS queue. Compute streaks using local calendar days, including daylight saving transitions. Reuse retained events so deletions also remove their contribution to past activity.
+
+Once sync has been enabled, remember that choice of replay strategy in local defaults even after disabling sync. Imported snapshots can represent different branches of a review history. Derive schedules from distinct rating UUIDs ordered by timestamp then UUID, including when submitting a new rating. Never write a replacement snapshot just because an import finished. Local-only installations keep the snapshot fast path. An import can temporarily expose incomplete history until later batches arrive. Independent saves of the same gloss with different UUIDs remain separate. CloudKit handles concurrent edits to the same record.

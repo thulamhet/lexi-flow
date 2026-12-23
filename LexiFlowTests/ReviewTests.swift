@@ -74,3 +74,65 @@ private func seedOldStore(_ url: URL) throws {
     await model.refresh()
     #expect(model.items.first?.review?.due == next)
 }
+
+@Test func importedConcurrentRatingsOverrideStaleSnapshots() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Imported.store")
+    try seedOldStore(url)
+    let store = try LocalVocabulary.makeContainer(configuration: ModelConfiguration(url: url, cloudKitDatabase: .none))
+    let db = ModelContext(store)
+    let id = try #require(db.fetch(FetchDescriptor<SenseRecord>()).first?.id)
+    let now = Date(timeIntervalSince1970: 100000)
+    let scheduler = SwiftFSRSScheduler()
+    for rating in [ReviewRating.good, .again] {
+        let state = try scheduler.schedule(id, previous: nil, rating: rating, at: now)
+        let snapshot = ProgressRecord(id)
+        snapshot.payload = try JSONEncoder().encode(state)
+        db.insert(snapshot)
+        let event = ReviewRecord(state, previous: nil, rating: rating)
+        db.insert(event)
+        let copy = ReviewRecord(state, previous: nil, rating: rating)
+        copy.id = event.id
+        db.insert(copy)
+    }
+    try db.save()
+    let repo = LocalVocabulary(url: url, replayReviews: true)
+    let events = try await repo.history(senseID: id)
+    #expect(events.count == 2)
+    let expected = try #require(scheduler.reconcile(events)[id])
+    #expect(expected.count == 2)
+    #expect(try await repo.all().first { $0.id == id }?.review == expected)
+    #expect(try await repo.saved(lemmas: ["bank"]).first { $0.id == id }?.review == expected)
+    #expect(try await repo.activity(calendar: .current).counts(on: now).reviews == 2)
+    await #expect(throws: ReviewError.stale) {
+        try await repo.submit(senseID: id, expectedCount: 1, rating: .good, at: expected.due)
+    }
+    let next = try await repo.submit(senseID: id, expectedCount: 2, rating: .good, at: expected.due)
+    #expect(next.count == 3)
+    let reopened = LocalVocabulary(url: url, replayReviews: true)
+    #expect(try await reopened.all().first { $0.id == id }?.review == next)
+}
+
+@MainActor @Test func importRefreshReplacesCachedActivityAndLibrary() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("ImportRefresh.store")
+    try seedOldStore(url)
+    let model = LibraryViewModel(repository: LocalVocabulary(url: url, replayReviews: true))
+    await model.refresh()
+    let card = try #require(model.items.first)
+    let now = Date()
+    #expect(model.activity?.counts(on: now).reviews == 0)
+    let writer = LocalVocabulary(url: url)
+    let next = try await writer.submit(senseID: card.id, expectedCount: 0, rating: .good, at: now)
+    await model.refreshAfterImport()
+    #expect(model.items.first { $0.id == card.id }?.review == next)
+    #expect(model.activity?.counts(on: now).reviews == 1)
+    try await writer.delete(senseID: card.id)
+    await model.refreshAfterImport()
+    #expect(model.items.count == 1)
+    #expect(model.activity?.counts(on: now).reviews == 0)
+}

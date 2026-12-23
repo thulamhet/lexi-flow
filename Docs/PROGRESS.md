@@ -61,3 +61,7 @@ Debug passed 35 tests and Release built. A temporary macOS library used the supp
 ## 2026-12-22 · Daily goals and streaks
 
 Debug passed 44 tests and Release built. Tests cover repeated ratings and multiple senses, stale submissions, restart, deletion, local midnight, daylight saving and streak gaps. Verified light and dark layouts, 5/10 progress, 5/5 completion, a six-day streak and the activity grid using an isolated test store. The installed app showed a target of ten with zero ratings and retained three senses and three contexts.
+
+## 2026-12-23 · Private library sync
+
+46 Debug tests passed and the default Release build succeeded. Temporary SwiftData stores exercised duplicate events, concurrent ratings, stale snapshots, restart and refresh after another connection rated and deleted a card. Xcode automatic provisioning rejected the configured Personal Team because it lacks iCloud and Push Notifications. No live import, export or two-Mac verification was performed. See README for the development signing and two-Mac checks.

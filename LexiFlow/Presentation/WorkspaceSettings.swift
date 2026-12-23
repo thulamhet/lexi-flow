@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WorkspaceSettings: View {
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
+    @AppStorage(LibrarySync.preference) private var sync = false
     @Bindable var model: AppCoordinator
 
     var body: some View {
@@ -13,6 +14,17 @@ struct WorkspaceSettings: View {
                     Text("Mỗi từ được tính khi bạn chấm thẻ lần đầu. Nhiều nghĩa của cùng một từ chỉ tính một lần.")
                     Text("Chấm ít nhất một thẻ mỗi ngày để giữ chuỗi, kể cả khi chỉ ôn từ cũ.")
                         .foregroundStyle(.secondary)
+                }
+                Section("iCloud") {
+                    if LibrarySync.available {
+                        Toggle("Đồng bộ thư viện qua iCloud", isOn: $sync)
+                        Text("Từ vựng, câu nguồn, tên ứng dụng và lịch sử ôn sẽ đồng bộ giữa các máy Mac dùng cùng tài khoản. Xóa trên một máy cũng sẽ xóa trên máy khác.")
+                        if sync != LibrarySync.enabled {
+                            Text("Thoát và mở lại LexiFlow để áp dụng thay đổi.").foregroundStyle(.orange)
+                        }
+                    } else {
+                        Text("Bản này chỉ lưu trên máy vì chưa có quyền CloudKit.").foregroundStyle(.secondary)
+                    }
                 }
                 Section("Tra từ trong ứng dụng khác") {
                     LabeledContent("Quyền Trợ năng") {
