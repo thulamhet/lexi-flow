@@ -14,7 +14,7 @@ targets:
   LexiFlow:
     type: application
     platform: macOS
-    sources: [Shared, LexiFlow]
+    sources: [Shared, macOS]
     dependencies:
       - package: swift-fsrs
         product: FSRS

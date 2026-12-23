@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(sys.argv[1]).resolve()
 revision = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
 source = root / "dict-en-vi"
-output = Path(__file__).resolve().parents[1] / "LexiFlow" / "Resources"
+output = Path(__file__).resolve().parents[1] / "macOS" / "Resources"
 target = output / "Dictionary.sqlite"
 temporary = target.with_suffix(".tmp")
 temporary.unlink(missing_ok=True)
