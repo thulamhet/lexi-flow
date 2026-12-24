@@ -14,9 +14,9 @@ In Safari or another app, select English text and choose **Share → LexiFlow** 
 
 Under **Cài đặt → Nhắc mỗi ngày**, enable local notifications and choose a time. The reminder repeats daily even when there are no due cards. It is off by default.
 
-Add the **LexiFlow → Ôn tập** widget from the iPhone Home Screen. Tap it to open the review tab. For the Lock Screen, customize the area below the clock and select the rectangular LexiFlow widget. It shows up to two distinct English words with Vietnamese meanings. It changes pairs on the hour and half hour when at least three words are available. Long text may be shortened and iOS privacy settings can hide words while locked.
+Add the **LexiFlow → Ôn tập** widget from the iPhone Home Screen. Tap it to open the review tab. For the Lock Screen, customize the area below the clock and select the rectangular LexiFlow widget. It shows up to two distinct English words with saved pronunciations and Vietnamese meanings. It changes pairs on the hour and half hour when at least three words are available. Long text may be shortened and iOS privacy settings can hide words while locked.
 
-The app shares due dates, the new card count and up to 48 distinct words with short meanings through the local App Group, prioritizing due cards and then new ones. Open the app to pick up library changes from iCloud. WidgetKit controls when updates appear. For device signing, the iOS app, widget, Safari extension and share extension need the App Group `group.com.nguyencongthu.lexiflow.ios`.
+The app shares due dates, the new card count and up to 48 distinct words with pronunciations and short meanings through the local App Group, prioritizing due cards and then new ones. Open the app to pick up library changes from iCloud. WidgetKit controls when updates appear. For device signing, the iOS app, widget, Safari extension and share extension need the App Group `group.com.nguyencongthu.lexiflow.ios`.
 
 See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test membership. Run `xcodegen generate` when changing the file layout.
 

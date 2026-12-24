@@ -9,8 +9,8 @@ struct ReviewEntry: TimelineEntry {
 struct ReviewProvider: TimelineProvider {
     func placeholder(in context: Context) -> ReviewEntry {
         ReviewEntry(date: .now, snapshot: ReviewSnapshot([.distantPast, nil, nil], candidates: [
-            .init(lemma: "breeze", meaning: "gió nhẹ"),
-            .init(lemma: "dawn", meaning: "bình minh")
+            .init(lemma: "breeze", meaning: "gió nhẹ", phonetic: "/bɹiz/"),
+            .init(lemma: "dawn", meaning: "bình minh", phonetic: "/dɔn/")
         ]))
     }
 
@@ -60,13 +60,20 @@ struct LockScreenWords: View {
             } else {
                 ForEach(words.indices, id: \.self) { index in
                     let word = words[index]
-                    HStack(spacing: 4) {
-                        Text(verbatim: word.lemma).bold().layoutPriority(1)
-                        Text(verbatim: word.meaning).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(verbatim: word.lemma).bold().layoutPriority(1)
+                            if let phonetic = word.phonetic {
+                                Text(verbatim: phonetic).font(.system(size: 12))
+                            }
+                        }
+                        .font(.system(size: 13))
+                        Text(verbatim: word.meaning)
+                            .font(.system(size: 11)).opacity(0.85)
                     }
-                    .font(.subheadline)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
+                    .accessibilityElement(children: .combine)
                     .privacySensitive()
                 }
             }
