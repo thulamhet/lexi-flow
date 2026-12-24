@@ -82,17 +82,17 @@ import Testing
 #endif
 
 #if CLOUDKIT_LIVE_TEST || CLOUDKIT_PAIR_TEST
-private enum ProbeError: Error { case importTimedOut }
+private enum ProbeError: Error { case importTimedOut, deletionTimedOut }
 
-@MainActor private func importAndDeleteProbe(folder: URL, marker: String) async throws -> ModelContainer {
+@MainActor private func importAndDeleteProbe(folder: URL, marker: String, requireFavorite: Bool = false) async throws -> ModelContainer {
     let config = ModelConfiguration(url: folder.appendingPathComponent("Fresh.store"),
                                     cloudKitDatabase: .private(LibrarySync.identifier))
     let store = try LocalVocabulary.makeContainer(configuration: config)
     let request = FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.lemma == marker })
-    for _ in 0..<20 {
+    for _ in 0..<60 {
         try await Task.sleep(for: .seconds(3))
         let db = ModelContext(store)
-        if let imported = try db.fetch(request).first {
+        if let imported = try db.fetch(request).first, !requireFavorite || imported.favorite {
             db.delete(imported)
             try db.save()
             return store
@@ -209,7 +209,7 @@ private enum ProbeError: Error { case importTimedOut }
     do {
         _ = try await database.save(zone)
         var received = false
-        for _ in 0..<40 {
+        for _ in 0..<60 {
             try await Task.sleep(for: .seconds(3))
             let record = try await database.record(for: id)
             if (record["CD_favorite"] as? NSNumber)?.boolValue == true {
@@ -219,21 +219,21 @@ private enum ProbeError: Error { case importTimedOut }
         }
         #expect(received)
         _ = try await database.deleteRecordZone(withID: zone.zoneID)
-        let store = try await importAndDeleteProbe(folder: folder, marker: marker)
+        let store = try await importAndDeleteProbe(folder: folder, marker: marker, requireFavorite: true)
         defer { withExtendedLifetime(store) {} }
-        for _ in 0..<20 {
+        for _ in 0..<60 {
             try await Task.sleep(for: .seconds(3))
             do { _ = try await database.record(for: id) }
             catch let error as CKError where error.code == .unknownItem { return }
         }
-        throw ProbeError.importTimedOut
+        throw ProbeError.deletionTimedOut
     } catch {
         _ = try? await database.deleteRecordZone(withID: zone.zoneID)
         _ = try? await database.deleteRecord(withID: id)
         throw error
     }
     #else
-    for _ in 0..<35 {
+    for _ in 0..<60 {
         let zones = try await database.allRecordZones().filter { $0.zoneID.zoneName.hasPrefix(prefix) }
         if let zone = zones.first {
             try #require(zones.count == 1)
@@ -244,7 +244,7 @@ private enum ProbeError: Error { case importTimedOut }
             let store = try LocalVocabulary.makeContainer(configuration: config)
             let request = FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.lemma == marker })
             var changed = false
-            for _ in 0..<35 {
+            for _ in 0..<60 {
                 try await Task.sleep(for: .seconds(3))
                 let db = ModelContext(store)
                 if let row = try db.fetch(request).first {
