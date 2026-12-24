@@ -8,6 +8,10 @@ Open `LexiFlow.xcodeproj`. Choose `LexiFlow` for macOS or `LexiFlowiOS` with an 
 
 On the iPhone home screen, tap **Tra từ hoặc cụm từ tiếng Anh**, enter a word or phrase and tap **Tra từ**. Tap the speaker to hear the pronunciation or a Vietnamese meaning to save it. Dictionary lookup works offline. On supported devices running iOS 26 or later with Apple Intelligence available, you can also enter an example sentence and tap **Giải thích bằng AI** for an on-device explanation.
 
+Under **Cài đặt → Nhắc mỗi ngày**, enable local notifications and choose a time. The reminder repeats daily even when there are no due cards. It is off by default.
+
+Add the **LexiFlow → Ôn tập** widget from the iPhone Home Screen. Tap it to open the review tab. The app shares only due dates and the new card count through the local App Group. Open the app to pick up library changes from iCloud. WidgetKit controls when updates appear. For device signing, both iOS targets need the App Group `group.com.nguyencongthu.lexiflow.ios`.
+
 See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test membership. Run `xcodegen generate` when changing the file layout.
 
 ## Main window
