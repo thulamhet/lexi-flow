@@ -73,3 +73,7 @@ Registered the Mac mini with team TJXGBYQSW8 and matched its provisioning UDID a
 ## 2026-12-23 · Private CloudKit round trip
 
 48 local tests passed. The opt-in development run passed all 50 tests, including a private CloudKit zone write/read/delete and a SwiftData export, fresh-store import and verified deletion on the same Mac mini. Release built successfully. Independent matching saves were tested with distinct ratings, overlapping contexts, editing, favorites, reopening and deletion in a local fixture. The live test used synthetic data. Push delivery between two physical Macs, production schema deployment and a visual check of the new settings remain unverified.
+
+## 2026-12-24 · Mac and iPhone CloudKit development check
+
+Verified the registered Mac development profile, private container and push entitlements. Mac Debug and Release built. The first paired run timed out on Mac. After separating deletion timeouts and allowing more time for asynchronous transfers, 51 Mac and 38 physical iPhone tests passed. A synthetic entry exported from Mac, imported on iPhone, returned as a favorite to a fresh Mac store and was deleted from CloudKit. This checks development transfers, not passive push delivery or concurrent offline ratings. Personal sync preferences were left unchanged.
