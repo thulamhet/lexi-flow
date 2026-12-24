@@ -17,7 +17,7 @@ function page() {
         window: { addEventListener, getSelection: () => selection },
         document: { addEventListener }, innerHeight: 640,
         setTimeout: callback => { task = callback }, clearTimeout: () => { task = null },
-        browser: { runtime: { sendMessage: message => {
+        browser: { runtime: { onMessage: { addListener: fn => { listeners.status = fn } }, sendMessage: message => {
             messages.push(message.text)
             return new Promise(() => {})
         } } }
@@ -54,5 +54,12 @@ test("editable text and collapsed selections never trigger lookups", () => {
     p.selection.isCollapsed = true
     p.listeners.selectionchange()
     p.flush()
+    assert.deepEqual(p.messages, [])
+})
+
+test("page status check does not send selected text", async () => {
+    const p = page()
+    const status = await p.listeners.status({ action: "checkPage" })
+    assert.equal(status.ready, true)
     assert.deepEqual(p.messages, [])
 })

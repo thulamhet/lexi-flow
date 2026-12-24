@@ -121,6 +121,9 @@
         }, 320)
     }
 
+    browser.runtime.onMessage.addListener(message => {
+        if (message?.action === "checkPage") return Promise.resolve({ ready: true })
+    })
     document.addEventListener("selectionchange", lookupSelection, true)
     document.addEventListener("touchend", event => {
         if (!event.isTrusted || popup || event.target?.closest?.("input,textarea,[contenteditable],[role=textbox]")) return
