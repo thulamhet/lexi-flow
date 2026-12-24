@@ -1,11 +1,12 @@
 import SwiftUI
+import WidgetKit
 
 enum MobileTab { case home, library, review, statistics, settings }
 
 struct MainTabs: View {
     let model: LibraryViewModel
     let cloud: CloudSyncStatus
-    @State private var tab = MobileTab.home
+    @Binding var tab: MobileTab
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
     @State private var settings = false
 
@@ -35,6 +36,18 @@ struct MainTabs: View {
                 .sheet(isPresented: $settings) { CloudSettingsView(cloud: cloud) }
             }
             .tabItem { Label("Cài đặt", systemImage: "gearshape") }.tag(MobileTab.settings)
+        }
+        .onChange(of: model.savedRevision, initial: true) {
+            guard model.savedRevision > 0, let file = ReviewSnapshot.file else { return }
+            let snapshot = ReviewSnapshot(model.items.map { $0.review?.due })
+            do {
+                let data = try JSONEncoder().encode(snapshot)
+                guard data != (try? Data(contentsOf: file)) else { return }
+                try data.write(to: file, options: .atomic)
+                WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)
+            } catch {
+                print("Widget update failed: \(error)")
+            }
         }
     }
 }

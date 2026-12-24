@@ -38,8 +38,10 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - iOS
+      - WidgetShared
       - Shared
     dependencies:
+      - target: LexiFlowWidget
       - package: swift-fsrs
         product: FSRS
     settings:
@@ -48,6 +50,19 @@ targets:
       INFOPLIST_FILE: iOS/Resources/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      TARGETED_DEVICE_FAMILY: "1"
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+  LexiFlowWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Widget, WidgetShared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.widget
+      INFOPLIST_FILE: Widget/Info.plist
+      INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
+      CODE_SIGN_ENTITLEMENTS: Widget.entitlements
       TARGETED_DEVICE_FAMILY: "1"
       MARKETING_VERSION: "1.0"
       CURRENT_PROJECT_VERSION: "1"

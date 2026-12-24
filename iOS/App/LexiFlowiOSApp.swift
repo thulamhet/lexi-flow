@@ -1,6 +1,7 @@
 import SwiftUI
 
 @main struct LexiFlowiOSApp: App {
+    @State private var tab = MobileTab.home
     @State private var observer: LibraryObserver?
     @Environment(\.scenePhase) private var phase
 
@@ -10,7 +11,7 @@ import SwiftUI
                 if NSClassFromString("XCTestCase") != nil {
                     Color.clear
                 } else if let observer {
-                    MainTabs(model: observer.library, cloud: observer.cloud)
+                    MainTabs(model: observer.library, cloud: observer.cloud, tab: $tab)
                         .task { await observer.library.refresh() }
                 } else {
                     OnboardingView(start: start)
@@ -20,6 +21,9 @@ import SwiftUI
                         }
                     }
                 }
+            }
+            .onOpenURL { url in
+                if url.scheme == "lexiflow", url.host == "review" { tab = .review }
             }
             .tint(AppColors.accent)
             .onChange(of: phase) {
