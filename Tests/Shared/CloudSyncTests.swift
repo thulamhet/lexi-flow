@@ -264,3 +264,56 @@ private enum ProbeError: Error { case importTimedOut, deletionTimedOut }
     #endif
 }
 #endif
+
+@Test func independentOfflineRatingsConvergeAfterOppositeImportOrders() async throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let urls = ["Mac.store", "Phone.store"].map { root.appendingPathComponent($0) }
+    let repositories = urls.map { LocalVocabulary(url: $0, replayReviews: true) }
+    let word = DictionaryEntry(lemma: "bank", part: "noun", ipa: "", meanings: ["bờ"], definitions: [])
+    let date = Date(timeIntervalSince1970: 1700000000)
+    let grades: [ReviewRating] = [.again, .easy]
+    var cards = [VocabularySense]()
+    var events = [ReviewEvent]()
+    for (i, repo) in repositories.enumerated() {
+        let source = CapturedText(text: "bank", source: "test", method: .accessibility, sentence: "River bank \(i).")
+        try await repo.save(word.card("bờ"), selection: source)
+        let card = try #require(try await repo.all().first)
+        _ = try await repo.submit(senseID: card.id, expectedCount: 0, rating: grades[i], at: date)
+        cards.append(try #require(try await repo.all().first))
+        events.append(try #require(try await repo.history(senseID: card.id).first))
+    }
+    var states = [ReviewState]()
+    for (i, url) in urls.enumerated() {
+        let remote = cards[1-i]
+        let event = events[1-i]
+        let store = try LocalVocabulary.makeContainer(configuration: ModelConfiguration(url: url, cloudKitDatabase: .none))
+        let db = ModelContext(store)
+        let entry = EntryRecord(remote.entry.lemma)
+        entry.id = remote.entry.id
+        let sense = SenseRecord(remote.explanation, entryID: entry.id, payload: try JSONEncoder().encode(remote.explanation))
+        sense.id = remote.id
+        let source = try #require(remote.contexts.first)
+        let text = CapturedText(text: source.selectedText, source: source.application, method: .accessibility, sentence: source.sentence)
+        let review = ReviewRecord(try #require(remote.review), previous: nil, rating: event.rating)
+        review.id = event.id
+        db.insert(review)
+        try db.save()
+        db.insert(entry)
+        db.insert(sense)
+        db.insert(ContextRecord(text, senseID: remote.id))
+        try db.save()
+        let repo = LocalVocabulary(url: url, replayReviews: true)
+        let merged = try await repo.all()
+        #expect(merged.count == 1)
+        let card = try #require(merged.first)
+        #expect(card.contexts.count == 2)
+        let history = try await repo.history(senseID: card.id)
+        #expect(Set(history.map(\.id)) == Set(events.map(\.id)))
+        #expect(card.review?.count == 2)
+        #expect(try await repo.activity(calendar: .current).counts(on: date) == .init(newWords: 1, reviews: 2))
+        states.append(try #require(card.review))
+    }
+    #expect(states.first == states.last)
+}
