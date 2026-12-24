@@ -14,6 +14,7 @@ struct ReviewSnapshot: Codable, Equatable {
     struct Word: Codable, Equatable {
         let lemma: String
         let meaning: String
+        var phonetic: String? = nil
     }
 
     private let words: [Word]?
@@ -25,7 +26,9 @@ struct ReviewSnapshot: Codable, Equatable {
         for candidate in candidates {
             let lemma = candidate.lemma.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !lemma.isEmpty, seen.insert(lemma.lowercased()).inserted else { continue }
-            unique.append(Word(lemma: String(lemma.prefix(48)), meaning: String(candidate.meaning.prefix(80))))
+            let ipa = candidate.phonetic?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            unique.append(Word(lemma: String(lemma.prefix(48)), meaning: String(candidate.meaning.prefix(80)),
+                               phonetic: ipa.isEmpty ? nil : String(ipa.prefix(80))))
             if unique.count == 48 { break }
         }
         words = unique

@@ -43,7 +43,8 @@ struct MainTabs: View {
             let queue = GetDueReviews(model.items, at: now)
             let upcoming = model.items.filter { ($0.review?.due ?? now) > now }
             let candidates = (queue.due + queue.fresh + upcoming).map {
-                ReviewSnapshot.Word(lemma: $0.entry.lemma, meaning: $0.explanation.meaningVI)
+                ReviewSnapshot.Word(lemma: $0.entry.lemma, meaning: $0.explanation.meaningVI,
+                                    phonetic: $0.explanation.phonetic)
             }
             let snapshot = ReviewSnapshot(model.items.map { $0.review?.due }, candidates: candidates)
             do {

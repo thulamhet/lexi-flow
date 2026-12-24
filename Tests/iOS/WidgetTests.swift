@@ -28,3 +28,16 @@ import Testing
     let old = try JSONDecoder().decode(ReviewSnapshot.self, from: Data(#"{"fresh":0,"dates":[]}"#.utf8))
     #expect(old.pair(at: start).isEmpty)
 }
+
+@Test func widgetKeepsIPAAndReadsWordsSavedBeforePronunciationSupport() throws {
+    let snapshot = ReviewSnapshot([], candidates: [
+        .init(lemma: "dawn", meaning: "bình minh", phonetic: " /dɔn/ "),
+        .init(lemma: "rain", meaning: "mưa", phonetic: "  ")
+    ])
+    let data = try JSONEncoder().encode(snapshot)
+    let pair = try JSONDecoder().decode(ReviewSnapshot.self, from: data).pair(at: .now)
+    #expect(pair.map(\.phonetic) == ["/dɔn/", nil])
+    let old = Data(#"{"fresh":1,"dates":[],"words":[{"lemma":"rain","meaning":"mưa"}]}"#.utf8)
+    let restored = try JSONDecoder().decode(ReviewSnapshot.self, from: old)
+    #expect(restored.pair(at: .now) == [.init(lemma: "rain", meaning: "mưa")])
+}
