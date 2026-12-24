@@ -48,6 +48,7 @@
 		35C0DE2842175BDD61147DC8 /* FSRSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117B902105259E4A3A69454D /* FSRSTests.swift */; };
 		372FD8889C8ADCC1FF14E7ED /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148A0A9D1427636BCDE883AC /* AppCoordinator.swift */; };
 		3BF21BD03DB106D567DDF3D4 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
+		3CEEEC697B460B400B2B148A /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198D56BB8C5DC9EF1F2459DA /* QuizView.swift */; };
 		3E55FCC246516FC3B6A1BE0B /* QuizTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3886E8DC0B87F9148DCA93 /* QuizTests.swift */; };
 		3E7690DE74409DACCD4A7684 /* AppleExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588B1D67EF52BDC8C932B90C /* AppleExplanationView.swift */; };
 		3FB102910A9BF835EE04B7F9 /* ShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A81E6A94A2FD2C6B3DDC961 /* ShareTests.swift */; };
@@ -94,6 +95,7 @@
 		7A8D17668D5ACD383BD62E0D /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
 		7D0A358542DB5C33688E3096 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		7D7EE414DDD7BCC0D88FCC4A /* ReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5151F8244F0EB84A8F2FFA45 /* ReminderTests.swift */; };
+		7F54FBCAFBA5B8D96D6AA1CE /* QuizUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF314066B4D0BA4E6BC437FD /* QuizUITests.swift */; };
 		81513ABAE0BEEC6FC326A021 /* SharedLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2303CC1C53304247379B4C3 /* SharedLookup.swift */; };
 		818FFA89E70FD42AACDB862B /* lookup.js in Resources */ = {isa = PBXBuildFile; fileRef = C2F4D026FBD2D288ED987178 /* lookup.js */; };
 		82101D9E9DF75BF9A4C8AA06 /* MemoryCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62CAFF60A5DFD199E54CF558 /* MemoryCache.swift */; };
@@ -118,6 +120,7 @@
 		A1904A19B98408E8B3C25F50 /* SafariLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719C3CF661EB769C80579326 /* SafariLookup.swift */; };
 		A2B48746E48DB53448FFE81F /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
 		A62D036F9048815B7B028ACB /* LexiFlowWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6585D5B3394C982A81C5E934 /* LexiFlowWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A699FB98439E36A413FE9EFA /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198D56BB8C5DC9EF1F2459DA /* QuizView.swift */; };
 		AA7097B842B59B4D8553D923 /* SharedLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2303CC1C53304247379B4C3 /* SharedLookup.swift */; };
 		AC8822477F5F0EF87B631954 /* ActivityCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40814E09064FB756DAF9241 /* ActivityCalendar.swift */; };
 		AEEA83AE0299CE05C8C4301C /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
@@ -240,6 +243,7 @@
 		11E2368E4DF27C5DDADAB500 /* GlobalMouseMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalMouseMonitor.swift; sourceTree = "<group>"; };
 		13E0FDB9C85B9D1FE9018FF0 /* LookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupView.swift; sourceTree = "<group>"; };
 		148A0A9D1427636BCDE883AC /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		198D56BB8C5DC9EF1F2459DA /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		1C7B21D7EEB67173CF06E610 /* LexiFlowShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LexiFlowShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		20ECE28D05C776B03C577B39 /* WidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTests.swift; sourceTree = "<group>"; };
 		22DA61EB25141C870D0BFFA8 /* LexiFlowiOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LexiFlowiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -330,6 +334,7 @@
 		D6B8232343EFBCD0D9D6DEF3 /* ManualEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEntryTests.swift; sourceTree = "<group>"; };
 		D9A2DA86646EC6A66BF35851 /* ClipboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardTests.swift; sourceTree = "<group>"; };
 		DCFCD5CA80CF5E0A3945027C /* LookupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupViewModel.swift; sourceTree = "<group>"; };
+		DF314066B4D0BA4E6BC437FD /* QuizUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizUITests.swift; sourceTree = "<group>"; };
 		E4F4B08D1AD43B3BF44651C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E5BA44824A92B777201E3202 /* ReminderSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSection.swift; sourceTree = "<group>"; };
 		E6C66ACD77827536CD9337E1 /* CloudSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSettingsView.swift; sourceTree = "<group>"; };
@@ -390,6 +395,7 @@
 			isa = PBXGroup;
 			children = (
 				5D6B5D6469C9DD4640569F43 /* LookupUITests.swift */,
+				DF314066B4D0BA4E6BC437FD /* QuizUITests.swift */,
 				9CE959180D1AAAC809758DBF /* ReviewUITests.swift */,
 			);
 			name = iOSUI;
@@ -882,6 +888,14 @@
 			path = Data;
 			sourceTree = "<group>";
 		};
+		E35C8B1646782AC5BCEBFE9B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				198D56BB8C5DC9EF1F2459DA /* QuizView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		ED8285BB8129BF755915FC29 /* Share */ = {
 			isa = PBXGroup;
 			children = (
@@ -921,6 +935,7 @@
 				FC94762F89BD809F7DC60477 /* Resources */,
 				9BB9FF06AB29543A74A343CC /* Services */,
 				ADB5C9111A3534FF8A0BF341 /* ViewModels */,
+				E35C8B1646782AC5BCEBFE9B /* Views */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1251,6 +1266,7 @@
 				9D80A22F4E14DA9E2968532A /* OnboardingView.swift in Sources */,
 				DD7479B880CE02C1FCD0365B /* ProgressRecord.swift in Sources */,
 				14EC0EBFDE36325D2038857A /* Pronunciation.swift in Sources */,
+				A699FB98439E36A413FE9EFA /* QuizView.swift in Sources */,
 				31095D573C9569DD21776B95 /* ReminderSection.swift in Sources */,
 				EC3CB9494E7DB899EF68776F /* Review.swift in Sources */,
 				5D9236F13F5CA825AEE42D9D /* ReviewRecord.swift in Sources */,
@@ -1295,6 +1311,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EFEF73582A9CE2DAB24AC513 /* LookupUITests.swift in Sources */,
+				7F54FBCAFBA5B8D96D6AA1CE /* QuizUITests.swift in Sources */,
 				1E9D26168AE29B4ACDF49DF0 /* ReviewUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1345,6 +1362,7 @@
 				5ACD787B14EBFFF9C7D90950 /* OllamaStream.swift in Sources */,
 				8D8ECD874701A3F75643CA6D /* ProgressRecord.swift in Sources */,
 				2C04B3E568402589ECDC49A9 /* Pronunciation.swift in Sources */,
+				3CEEEC697B460B400B2B148A /* QuizView.swift in Sources */,
 				3BF21BD03DB106D567DDF3D4 /* Review.swift in Sources */,
 				05108028A868605CF3EA7650 /* ReviewRecord.swift in Sources */,
 				406CDE5269B36DBEA37C6A7F /* ReviewRepository.swift in Sources */,

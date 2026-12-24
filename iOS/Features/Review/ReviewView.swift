@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ReviewView: View {
     let model: LibraryViewModel
+    @State private var showingQuiz = false
     @State private var pinned: VocabularySense?
     @State private var error: String?
     @State private var busy = false
@@ -25,6 +26,13 @@ struct ReviewView: View {
                 }
             }
             .navigationTitle("Ôn tập")
+            .toolbar {
+                Button("Trắc nghiệm") {
+                    speaker.stop()
+                    showingQuiz = true
+                }.disabled(busy || model.loading)
+            }
+            .sheet(isPresented: $showingQuiz) { QuizView(items: model.items) }
             .safeAreaInset(edge: .top) {
                 if let message = error ?? model.failure {
                     ErrorMessage(message: message).padding()
