@@ -81,13 +81,18 @@
         if (entries?.length) element(panel, "small", "LexiFlow · thichhoc.com · CC BY-SA 4.0")
         host.addEventListener("mousedown", event => event.preventDefault())
         document.documentElement.append(host)
-        const box = host.getBoundingClientRect()
         const viewport = window.visualViewport
         const top = viewport?.offsetTop ?? 0
         const left = viewport?.offsetLeft ?? 0
         const bottom = top + (viewport?.height ?? innerHeight)
         const right = left + (viewport?.width ?? innerWidth)
-        const y = rect.bottom + 16 + box.height <= bottom ? rect.bottom + 12 : rect.top - box.height - 54
+        const gap = 74
+        const below = bottom - rect.bottom - gap - 8
+        const above = rect.top - top - gap - 8
+        host.style.setProperty("width", Math.min(330, right - left - 12) + "px", "important")
+        panel.style.maxHeight = Math.max(90, Math.min(innerHeight * 0.38, Math.max(above, below) - 22)) + "px"
+        const box = host.getBoundingClientRect()
+        const y = below >= box.height || below >= above ? rect.bottom + gap : rect.top - box.height - gap
         host.style.setProperty("--lf-x", Math.max(left + 6, Math.min(rect.left, right - box.width - 6)) + "px")
         host.style.setProperty("--lf-y", Math.max(top + 6, Math.min(y, bottom - box.height - 6)) + "px")
     }
