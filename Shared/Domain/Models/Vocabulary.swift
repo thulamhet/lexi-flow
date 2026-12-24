@@ -37,7 +37,7 @@ protocol VocabularyProvider: Sendable {
     func explain(_ input: LookupInput, model: String, preview: MeaningPreview) async throws -> Explanation
 }
 
-struct DictionaryEntry: Sendable, Hashable {
+struct DictionaryEntry: Codable, Sendable, Hashable {
     let lemma, part, ipa: String
     let meanings: [String]
     let definitions: [String]
