@@ -32,6 +32,12 @@ Any FSRS rating keeps your streak going, including Quên and reviews of older wo
 
 Activity is calculated from review history still in the library. Deleting a meaning also deletes its ratings and may change past totals or streaks. Dates follow the Mac's current time zone.
 
+## Multiple-choice practice
+
+Open **Ôn tập → Trắc nghiệm** on iPhone or Mac. On Mac, quizzes are also available under **Luyện tập**. Pick English to Vietnamese or Vietnamese to English. Each round uses up to ten prompts from your library, prioritizing cards in relearning, due cards and high FSRS difficulty. Each question needs three distinct incorrect options. LexiFlow excludes other saved answers for the same prompt, so a small library may need more words before a round is available.
+
+Check the correct answer after each choice and review missed prompts at the end. Scores last for the current round only. Quizzes do not change FSRS scheduling, daily goals or streaks.
+
 ## Spaced repetition
 
 Xcode resolves [swift-fsrs 6.0.0](https://github.com/open-spaced-repetition/swift-fsrs/tree/v6.0.0) through Swift Package Manager. First builds need network access unless the package is cached. Reviews run offline. The app bundles the [MIT license](Shared/Resources/SwiftFSRSLicense.txt).
