@@ -23,6 +23,7 @@ enum WorkspacePage: String, CaseIterable {
 }
 
 struct WorkspaceView: View {
+    @State private var showingQuiz = false
     @Bindable var app: AppCoordinator
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
     @State private var now = Date()
@@ -74,6 +75,11 @@ struct WorkspaceView: View {
                             HStack {
                                 Text(app.page.rawValue).font(.largeTitle.bold())
                                 Spacer()
+                                if app.page == .review || app.page == .practice {
+                                    Button("Trắc nghiệm", systemImage: "list.bullet.rectangle") { showingQuiz = true }
+                                        .disabled(app.library.reviewing)
+                                        .sheet(isPresented: $showingQuiz) { QuizView(items: items) }
+                                }
                                 if app.page == .review, let activity = app.library.activity {
                                     ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords),
                                                    streak: activity.streak(asOf: now).current)
