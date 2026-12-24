@@ -97,7 +97,7 @@
         host.style.setProperty("--lf-y", Math.max(top + 6, Math.min(y, bottom - box.height - 6)) + "px")
     }
 
-    document.addEventListener("selectionchange", () => {
+    function lookupSelection() {
         close()
         const selection = window.getSelection()
         if (!selection?.rangeCount || selection.isCollapsed || document.designMode === "on") return
@@ -111,7 +111,7 @@
         const id = revision
         timer = setTimeout(async () => {
             const rect = range.getBoundingClientRect()
-            if (!rect.width || !rect.height) return
+            if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > innerHeight) return
             let entries
             try {
                 const result = await browser.runtime.sendMessage({ action: "lookup", text })
@@ -119,11 +119,19 @@
             } catch {}
             if (revision === id) show(text, rect, entries)
         }, 320)
-    })
+    }
+
+    document.addEventListener("selectionchange", lookupSelection, true)
+    document.addEventListener("touchend", event => {
+        if (!event.isTrusted || popup || event.target?.closest?.("input,textarea,[contenteditable],[role=textbox]")) return
+        lookupSelection()
+    }, { capture: true, passive: true })
     document.addEventListener("pointerdown", event => {
         if (popup && !event.composedPath().includes(popup)) close()
     }, true)
     document.addEventListener("keydown", event => { if (event.key === "Escape") close() })
-    window.addEventListener("scroll", close, { passive: true })
+    window.addEventListener("scroll", () => {
+        if (popup) close()
+    }, { passive: true })
     window.addEventListener("pagehide", close)
 })()
