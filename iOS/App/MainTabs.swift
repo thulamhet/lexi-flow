@@ -26,6 +26,7 @@ struct MainTabs: View {
                     } header: { Text("Mục tiêu trên iPhone") } footer: {
                         Text("Từ mới được tính khi bạn chấm thẻ lần đầu. Ôn một thẻ bất kỳ mỗi ngày để duy trì chuỗi.")
                     }
+                    ReminderSection()
                     Button { settings = true } label: {
                         Label("Đồng bộ iCloud", systemImage: "icloud")
                     }
