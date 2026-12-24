@@ -39,7 +39,13 @@ struct MainTabs: View {
         }
         .onChange(of: model.savedRevision, initial: true) {
             guard model.savedRevision > 0, let file = ReviewSnapshot.file else { return }
-            let snapshot = ReviewSnapshot(model.items.map { $0.review?.due })
+            let now = Date()
+            let queue = GetDueReviews(model.items, at: now)
+            let upcoming = model.items.filter { ($0.review?.due ?? now) > now }
+            let candidates = (queue.due + queue.fresh + upcoming).map {
+                ReviewSnapshot.Word(lemma: $0.entry.lemma, meaning: $0.explanation.meaningVI)
+            }
+            let snapshot = ReviewSnapshot(model.items.map { $0.review?.due }, candidates: candidates)
             do {
                 let data = try JSONEncoder().encode(snapshot)
                 guard data != (try? Data(contentsOf: file)) else { return }

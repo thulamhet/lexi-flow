@@ -12,3 +12,19 @@ import Testing
     let data = try JSONEncoder().encode(snapshot)
     #expect(try JSONDecoder().decode(ReviewSnapshot.self, from: data) == snapshot)
 }
+
+@Test func lockScreenPairsRotateAcrossOddDecksWithoutDuplicateLemmas() throws {
+    let words = ["rain", "Rain", " ", "snow", "wind", "sun", "cloud"].map {
+        ReviewSnapshot.Word(lemma: $0, meaning: "nghĩa")
+    }
+    let snapshot = ReviewSnapshot([], candidates: words)
+    let start = Date(timeIntervalSince1970: 0)
+    let restored = try JSONDecoder().decode(ReviewSnapshot.self, from: JSONEncoder().encode(snapshot))
+    #expect(restored.pair(at: start).map(\.lemma) == ["rain", "snow"])
+    #expect(restored.pair(at: start.addingTimeInterval(1799)) == restored.pair(at: start))
+    #expect(restored.pair(at: start.addingTimeInterval(1800)).map(\.lemma) == ["wind", "sun"])
+    #expect(restored.pair(at: start.addingTimeInterval(3600)).map(\.lemma) == ["cloud", "rain"])
+    #expect(ReviewSnapshot([], candidates: Array(words.prefix(2))).pair(at: start).count == 1)
+    let old = try JSONDecoder().decode(ReviewSnapshot.self, from: Data(#"{"fresh":0,"dates":[]}"#.utf8))
+    #expect(old.pair(at: start).isEmpty)
+}
