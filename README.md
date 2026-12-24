@@ -8,13 +8,15 @@ Open `LexiFlow.xcodeproj`. Choose `LexiFlow` for macOS or `LexiFlowiOS` with an 
 
 On the iPhone home screen, tap **Tra từ hoặc cụm từ tiếng Anh**, enter a word or phrase and tap **Tra từ**. Tap the speaker to hear the pronunciation or a Vietnamese meaning to save it. Dictionary lookup works offline. On supported devices running iOS 26 or later with Apple Intelligence available, you can also enter an example sentence and tap **Giải thích bằng AI** for an on-device explanation.
 
+For automatic lookup in Safari, enable **Settings → Apps → Safari → Extensions → LexiFlow** (on iOS 17, go directly to **Settings → Safari**). In Safari's page menu, choose **LexiFlow** and grant access to the site you want to read. Reload the page if it was already open. Press and hold an English word or select a phrase of up to 150 characters in the main webpage. Tap **Nghe** for speech, **+** beside a meaning to save it, or **Đóng** to dismiss. Open LexiFlow to import saved meanings. The extension looks up selections locally and skips editable fields. It does not run in other apps, embedded frames or Safari's PDF viewer.
+
 In Safari or another app, select English text and choose **Share → LexiFlow** (look under **More** if needed). Share the selection, not the page URL. Edit the phrase if needed, then tap a Vietnamese meaning to save it locally and choose **Xong**. The extension reads the offline dictionary bundled in the containing app. Opening LexiFlow imports queued meanings into the library, where the existing iCloud preference applies. Only the selected term and dictionary entry are queued, without the page URL or surrounding text.
 
 Under **Cài đặt → Nhắc mỗi ngày**, enable local notifications and choose a time. The reminder repeats daily even when there are no due cards. It is off by default.
 
 Add the **LexiFlow → Ôn tập** widget from the iPhone Home Screen. Tap it to open the review tab. For the Lock Screen, customize the area below the clock and select the rectangular LexiFlow widget. It shows up to two distinct English words with Vietnamese meanings. It changes pairs on the hour and half hour when at least three words are available. Long text may be shortened and iOS privacy settings can hide words while locked.
 
-The app shares due dates, the new card count and up to 48 distinct words with short meanings through the local App Group, prioritizing due cards and then new ones. Open the app to pick up library changes from iCloud. WidgetKit controls when updates appear. For device signing, the iOS app, widget and share extension need the App Group `group.com.nguyencongthu.lexiflow.ios`.
+The app shares due dates, the new card count and up to 48 distinct words with short meanings through the local App Group, prioritizing due cards and then new ones. Open the app to pick up library changes from iCloud. WidgetKit controls when updates appear. For device signing, the iOS app, widget, Safari extension and share extension need the App Group `group.com.nguyencongthu.lexiflow.ios`.
 
 See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test membership. Run `xcodegen generate` when changing the file layout.
 
