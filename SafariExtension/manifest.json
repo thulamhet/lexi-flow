@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "LexiFlow",
+  "version": "1.0",
+  "description": "Tra từ Anh–Việt và lưu nghĩa ngay trên trang web.",
+  "permissions": ["nativeMessaging"],
+  "background": { "scripts": ["background.js"], "persistent": false },
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "js": ["lookup.js"],
+    "run_at": "document_idle"
+  }]
+}

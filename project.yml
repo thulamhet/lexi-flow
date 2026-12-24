@@ -43,6 +43,7 @@ targets:
     dependencies:
       - target: LexiFlowWidget
       - target: LexiFlowShare
+      - target: LexiFlowSafari
       - package: swift-fsrs
         product: FSRS
     settings:
@@ -51,6 +52,25 @@ targets:
       INFOPLIST_FILE: iOS/Resources/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      TARGETED_DEVICE_FAMILY: "1"
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+  LexiFlowSafari:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - SafariExtension
+      - iOS/Share/SafariLookup.swift
+      - WidgetShared
+      - iOS/Share/SharedLookup.swift
+      - Shared/Domain/Models/Vocabulary.swift
+      - Shared/Data/Dictionary/SQLiteDictionary.swift
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.safari
+      INFOPLIST_FILE: SafariExtension/Info.plist
+      INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
+      CODE_SIGN_ENTITLEMENTS: Widget.entitlements
       TARGETED_DEVICE_FAMILY: "1"
       MARKETING_VERSION: "1.0"
       CURRENT_PROJECT_VERSION: "1"
