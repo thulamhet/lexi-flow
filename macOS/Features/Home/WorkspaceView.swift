@@ -82,7 +82,7 @@ struct WorkspaceView: View {
                                         .sheet(isPresented: $showingQuiz) { QuizView(model: app.library) }
                                 }
                                 if app.page == .review, let activity = app.library.activity {
-                                    ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords),
+                                    ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords, items: items),
                                                    streak: activity.streak(asOf: now).current)
                                 }
                             }
@@ -135,13 +135,13 @@ struct WorkspaceView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if let activity = app.library.activity {
                     let day = activity.counts(on: now)
-                    let goal = DailyGoal(target: target, learned: day.newWords)
+                    let goal = DailyGoal(target: target, learned: day.newWords, items: items)
                     let streak = activity.streak(asOf: now).current
                     HStack(spacing: 12) {
                         Label("Chuỗi \(streak) ngày", systemImage: "flame.fill").foregroundStyle(.orange)
                         Text("Hôm nay · \(day.reviews) lượt ôn").foregroundStyle(.mint)
                     }.font(.headline)
-                    Text(items.isEmpty ? "Lưu từ đầu tiên" : goal.remaining == 0 ? "Đã đạt mục tiêu hôm nay!" :
+                    Text(items.isEmpty ? "Lưu từ đầu tiên" : goal.target == 0 ? "Chưa có từ mới" : goal.remaining == 0 ? "Đã đạt mục tiêu từ mới!" :
                         "Còn \(goal.remaining) từ mới để đạt mục tiêu").font(.title.bold())
                     if day.reviews == 0 && streak > 0 {
                         Text("Chấm một thẻ hôm nay để giữ chuỗi.").font(.callout)
@@ -171,7 +171,7 @@ struct WorkspaceView: View {
             Spacer()
             if let activity = app.library.activity {
                 Button { navigate(.settings) } label: {
-                    GoalRing(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords))
+                    GoalRing(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords, items: items))
                 }.buttonStyle(.plain).help("Đổi mục tiêu hằng ngày").padding(.horizontal, 12)
             }
         }.padding(26).foregroundStyle(.white).environment(\.colorScheme, .dark)

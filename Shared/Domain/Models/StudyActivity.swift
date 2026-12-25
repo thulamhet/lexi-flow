@@ -41,8 +41,14 @@ struct DailyGoal: Sendable {
         self.learned = learned
     }
 
+    init(target: Int, learned: Int, items: [VocabularySense]) {
+        let available = DailyLearningPlan.newWordTarget(target, items: items, learned: learned)
+        self.target = available
+        self.learned = learned
+    }
+
     var remaining: Int { max(0, target - learned) }
-    var fraction: Double { min(1, Double(learned) / Double(target)) }
+    var fraction: Double { target == 0 ? 0 : min(1, Double(learned) / Double(target)) }
 }
 
 extension StudyActivity {

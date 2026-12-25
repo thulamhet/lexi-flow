@@ -12,7 +12,7 @@ struct GoalRing: View {
                 .rotationEffect(.degrees(-90))
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: goal.fraction)
             VStack(spacing: 3) {
-                Text("\(goal.learned)/\(goal.target)")
+                Text(goal.target == 0 ? "–" : "\(goal.learned)/\(goal.target)")
                     .font(.system(size: 24, weight: .bold, design: .rounded))
                     .monospacedDigit().lineLimit(1).minimumScaleFactor(0.55)
                 Text("từ mới").font(.callout).foregroundStyle(.mint)
@@ -34,7 +34,7 @@ struct ReviewProgress: View {
                 .foregroundStyle(.orange).accessibilityLabel("Chuỗi \(streak) ngày")
             ProgressView(value: goal.fraction).tint(.teal).frame(width: 90)
                 .accessibilityHidden(true)
-            Text("\(goal.learned)/\(goal.target) từ mới").monospacedDigit()
+            Text(goal.target == 0 ? "Chưa có từ mới" : "\(goal.learned)/\(goal.target) từ mới").monospacedDigit()
             if goal.remaining == 0 {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.teal)
                     .accessibilityLabel("Đã đạt mục tiêu")

@@ -70,3 +70,28 @@ import Testing
     #expect(next.missions.allSatisfy { $0.done == 0 })
     #expect(next.retry.first?.id == cards[0].id)
 }
+
+@Test func dailyReviewProgressTracksPreviouslyLearnedCardsOnly() {
+    let now = Date(timeIntervalSince1970: 1700000000)
+    let yesterday = now.addingTimeInterval(-86400)
+    let word = DictionaryEntry(lemma: "rain", part: "noun", ipa: "", meanings: ["mưa"], definitions: [])
+    let entry = VocabularyEntry(id: UUID(), lemma: "rain", favorite: false, created: yesterday, updated: now)
+    var card = VocabularySense(id: UUID(), entry: entry, explanation: word.card("mưa"), contexts: [])
+    var activity = StudyActivity()
+    func plan() -> DailyLearningPlan {
+        DailyLearningPlan(items: [card], activity: activity, history: LearningHistory(), now: now,
+                          newTarget: 10, quizTarget: 0, writingTarget: 0, retryTarget: 0)
+    }
+    #expect(DailyGoal(target: 10, learned: 0, items: [card]).target == 1)
+    #expect(plan().next?.id == .fresh)
+    activity.record(entryID: entry.id, at: yesterday)
+    card.review = ReviewState(senseID: card.id, lastReview: yesterday, due: now, stability: 1,
+                              difficulty: 6, phase: .review, count: 1)
+    #expect(plan().next?.id == .review)
+    #expect(DailyGoal(target: 10, learned: 0, items: [card]).fraction == 0)
+    activity.record(entryID: entry.id, at: now)
+    card.review = ReviewState(senseID: card.id, lastReview: now, due: now.addingTimeInterval(600),
+                              stability: 2, difficulty: 5, phase: .review, count: 2)
+    #expect(plan().next == nil)
+    #expect(plan().missions.first?.done == 1)
+}

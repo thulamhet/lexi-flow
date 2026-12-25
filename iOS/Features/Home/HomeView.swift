@@ -14,7 +14,7 @@ struct HomeView: View {
             TimelineView(.everyMinute) { timeline in
                 let now = timeline.date
                 let queue = GetDueReviews(model.items, at: now)
-                let goal = DailyGoal(target: target, learned: model.activity?.counts(on: now).newWords ?? 0)
+                let goal = DailyGoal(target: target, learned: model.activity?.counts(on: now).newWords ?? 0, items: model.items)
                 let ready = queue.due.count + queue.fresh.count
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -37,11 +37,11 @@ struct HomeView: View {
                                     Circle().trim(from: 0, to: goal.fraction)
                                         .stroke(.mint, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                                         .rotationEffect(.degrees(-90))
-                                    Text("\(goal.learned)/\(goal.target)").font(.headline.monospacedDigit())
+                                    Text(goal.target == 0 ? "–" : "\(goal.learned)/\(goal.target)").font(.headline.monospacedDigit())
                                 }.frame(width: 88, height: 88)
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text("TỪ MỚI HÔM NAY").font(.caption.bold()).foregroundStyle(.mint)
-                                    Text(goal.remaining == 0 ? "Đã đạt mục tiêu" : "Còn \(goal.remaining) từ").font(.title2.bold())
+                                    Text(goal.target == 0 ? "Chưa có từ mới" : goal.remaining == 0 ? "Đã đạt mục tiêu" : "Còn \(goal.remaining) từ").font(.title2.bold())
                                 }
                             }
                             Divider().overlay(.white.opacity(0.25))
