@@ -43,21 +43,25 @@ struct DailyLearningView: View {
                     Spacer()
                     Text("\(plan.missions.filter(\.complete).count)/\(plan.missions.count) mục").foregroundStyle(.secondary)
                 }
+                ProgressView(value: Double(plan.missions.filter(\.complete).count), total: Double(plan.missions.count))
+                    .tint(.teal).accessibilityLabel("Tiến độ kế hoạch")
                 ForEach(plan.missions) { mission in
                     Button { open(mission, plan) } label: {
                         HStack {
-                            Image(systemName: mission.complete ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(mission.complete ? Color.teal : Color.secondary)
+                            Image(systemName: mission.complete ? "checkmark.circle.fill" : mission.id.symbol)
+                                .frame(width: 34, height: 34)
+                                .background(.teal.opacity(0.11), in: RoundedRectangle(cornerRadius: 10))
+                                .foregroundStyle(mission.complete ? Color.teal : Color.primary)
                             Text(mission.id.rawValue)
                             Spacer()
                             Text("\(mission.done)/\(mission.target)").monospacedDigit().foregroundStyle(.secondary)
-                        }.padding(.vertical, 5).contentShape(Rectangle())
+                        }.frame(minHeight: 44).contentShape(Rectangle())
                     }.buttonStyle(.plain).disabled(mission.complete)
                 }
                 if let next = plan.next {
                     Button { open(next, plan) } label: {
                         Text("Tiếp tục học · \(next.id.rawValue)").frame(maxWidth: .infinity)
-                    }.buttonStyle(.borderedProminent).controlSize(.large)
+                    }.buttonStyle(.borderedProminent).controlSize(.large).tint(StudyStyle.ink)
                 } else {
                     Label("Đã hoàn thành kế hoạch hôm nay", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(.teal)
@@ -82,5 +86,41 @@ struct DailyLearningView: View {
         }
         route = Session(id: mission.id, cards: mission.id == .retry ? plan.retry : plan.writing,
                         direction: plan.direction, limit: mission.target - mission.done)
+    }
+}
+
+private extension DailyLearningPlan.Kind {
+    var symbol: String {
+        switch self {
+        case .review: "clock.arrow.circlepath"
+        case .fresh: "sparkles"
+        case .quiz: "list.bullet.rectangle"
+        case .writing: "pencil"
+        case .retry: "arrow.counterclockwise"
+        }
+    }
+}
+
+enum StudyStyle {
+    static let ink = Color(red: 0.02, green: 0.39, blue: 0.37)
+    static let banner = LinearGradient(colors: [Color(red: 0.02, green: 0.22, blue: 0.25), ink],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing)
+}
+
+struct NotebookShortcut: View {
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: 12) {
+                Image(systemName: "book.closed.fill").foregroundStyle(.indigo)
+                    .frame(width: 38, height: 38).background(.indigo.opacity(0.12), in: Circle())
+                Text("Sổ tay lỗi sai").font(.headline)
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+            }
+            .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+            .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel("Sổ tay lỗi sai")
     }
 }

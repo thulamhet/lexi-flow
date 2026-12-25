@@ -28,7 +28,8 @@ struct HomeView: View {
                                 .foregroundStyle(.secondary)
                             Spacer()
                             Label("\(model.activity?.streak(asOf: now).current ?? 0) ngày", systemImage: "flame.fill")
-                                .foregroundStyle(.orange).bold()
+                                .bold().padding(.horizontal, 10).padding(.vertical, 6)
+                                .background(.orange.opacity(0.16), in: Capsule())
                         }.font(.subheadline)
                         VStack(alignment: .leading, spacing: 20) {
                             HStack(spacing: 20) {
@@ -41,7 +42,7 @@ struct HomeView: View {
                                 }.frame(width: 88, height: 88)
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text("TỪ MỚI HÔM NAY").font(.caption.bold()).foregroundStyle(.mint)
-                                    Text(goal.target == 0 ? "Chưa có từ mới" : goal.remaining == 0 ? "Đã đạt mục tiêu" : "Còn \(goal.remaining) từ").font(.title2.bold())
+                                    Text(goal.target == 0 ? "Chưa có từ mới" : goal.remaining == 0 ? "Đã đạt mục tiêu" : "Còn \(goal.remaining) từ").font(.system(.title2, design: .rounded, weight: .bold))
                                 }
                             }
                             Divider().overlay(.white.opacity(0.25))
@@ -60,8 +61,8 @@ struct HomeView: View {
                                     .background(.white, in: Capsule())
                             }
                         }.padding(22).foregroundStyle(.white)
-                            .background(LinearGradient(colors: [Color(red: 0.02, green: 0.25, blue: 0.26), AppColors.accent], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 26))
-                        Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
+                            .background(StudyStyle.banner, in: RoundedRectangle(cornerRadius: 26))
+                        NotebookShortcut { notebook = true }
                             .sheet(isPresented: $notebook) { MistakeNotebook(model: model) }
                         if !model.items.isEmpty {
                             DailyLearningView(model: model, now: now, target: target) { tab = .review }

@@ -40,7 +40,7 @@ struct WorkspaceView: View {
                     Image(systemName: "book.pages.fill").font(.title2)
                         .frame(width: 36, height: 36).foregroundStyle(.white)
                         .background(.teal.gradient, in: RoundedRectangle(cornerRadius: 10))
-                    Text("LexiFlow").font(.title2.bold())
+                    Text("LexiFlow").font(.system(.title2, design: .rounded, weight: .bold))
                 }.padding(.leading, 10).padding(.bottom, 24)
                 ForEach(WorkspacePage.allCases, id: \.self) { page in
                     if page == .settings { Spacer(); Divider() }
@@ -179,8 +179,8 @@ struct WorkspaceView: View {
                 }.buttonStyle(.plain).help("Đổi mục tiêu hằng ngày").padding(.horizontal, 12)
             }
         }.padding(26).foregroundStyle(.white).environment(\.colorScheme, .dark)
-            .background(Color(red: 0.05, green: 0.23, blue: 0.26), in: RoundedRectangle(cornerRadius: 18))
-        Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
+            .background(StudyStyle.banner, in: RoundedRectangle(cornerRadius: 18))
+        NotebookShortcut { notebook = true }
             .sheet(isPresented: $notebook) { MistakeNotebook(model: app.library) }
         if !items.isEmpty {
             DailyLearningView(model: app.library, now: now, target: target) { navigate(.review) }
@@ -191,7 +191,7 @@ struct WorkspaceView: View {
             metric("Yêu thích", "star.fill", .orange, Set(items.filter(\.entry.favorite).map(\.entry.id)).count)
         }
         HStack {
-            Text("Gần đây").font(.title2.bold())
+            Text("Gần đây").font(.system(.title2, design: .rounded, weight: .bold))
             Spacer()
             Button("Xem tất cả") { navigate(.library) }.buttonStyle(.link)
         }
