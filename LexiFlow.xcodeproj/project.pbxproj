@@ -35,6 +35,7 @@
 		1E9D26168AE29B4ACDF49DF0 /* ReviewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE959180D1AAAC809758DBF /* ReviewUITests.swift */; };
 		1F498D80675B60E5945E73D6 /* SenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */; };
 		1FCC1D8A4D4EA32BCD8F956F /* AccessibilityPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E3DC657C94981E5255AFFE7 /* AccessibilityPermission.swift */; };
+		2302A4E275E0A0F5BAB506A1 /* CollocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FAB8A2D932049B24D751EA /* CollocationView.swift */; };
 		234289CF6B5B8E829476DEF6 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FCADD1FFE00EC11D345443 /* LearningTests.swift */; };
 		23704B4E1548E9A48B849F21 /* FSRSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117B902105259E4A3A69454D /* FSRSTests.swift */; };
 		255CA7083214BC1E5FCB4B9F /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
@@ -158,9 +159,11 @@
 		CB9AC3259A8F6FCECCAED9FE /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		CC59F3835DFADF905BC78B90 /* SharedLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2303CC1C53304247379B4C3 /* SharedLookup.swift */; };
 		CE084FA56DD96DF9276F4CC4 /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */; };
+		CEF0768D449BBF6D7F8A84FC /* CollocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FAB8A2D932049B24D751EA /* CollocationView.swift */; };
 		CF0189130D9129FBB689AF11 /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */; };
 		D0296F76ADC938FF91B730CB /* DictionaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6BF18C2D0FA7D9A733AF453 /* DictionaryTests.swift */; };
 		D2CA0DB4BA7CA0DB91434677 /* WordFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E8BCA8A2EA11C56FC78031 /* WordFormView.swift */; };
+		D2DCE473E67B8A5809E3A917 /* CollocationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049AA5D23859025200229D28 /* CollocationUITests.swift */; };
 		D6B1883CE3A1296D0FAF054E /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFCD5CA80CF5E0A3945027C /* LookupViewModel.swift */; };
 		D73B1553CE190017B91D7FDF /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C5E3135AC0B3C8FF245163 /* HomeView.swift */; };
 		D96B9DC25A19AE3028E58A1A /* SenseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F92B0B94EACF12D89B2EFA3 /* SenseEditor.swift */; };
@@ -252,6 +255,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		049AA5D23859025200229D28 /* CollocationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollocationUITests.swift; sourceTree = "<group>"; };
 		04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularyRepository.swift; sourceTree = "<group>"; };
 		06FC8DCD376474AB09D91233 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		09E5CA05134C0BA56FF0B267 /* ManualEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEntry.swift; sourceTree = "<group>"; };
@@ -261,6 +265,7 @@
 		117B902105259E4A3A69454D /* FSRSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRSTests.swift; sourceTree = "<group>"; };
 		11E2368E4DF27C5DDADAB500 /* GlobalMouseMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalMouseMonitor.swift; sourceTree = "<group>"; };
 		13E0FDB9C85B9D1FE9018FF0 /* LookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupView.swift; sourceTree = "<group>"; };
+		13FAB8A2D932049B24D751EA /* CollocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollocationView.swift; sourceTree = "<group>"; };
 		148A0A9D1427636BCDE883AC /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		198D56BB8C5DC9EF1F2459DA /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		1C7B21D7EEB67173CF06E610 /* LexiFlowShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LexiFlowShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -421,6 +426,7 @@
 		0F2BBBB00251695030B92E81 /* iOSUI */ = {
 			isa = PBXGroup;
 			children = (
+				049AA5D23859025200229D28 /* CollocationUITests.swift */,
 				5D6B5D6469C9DD4640569F43 /* LookupUITests.swift */,
 				DF314066B4D0BA4E6BC437FD /* QuizUITests.swift */,
 				9CE959180D1AAAC809758DBF /* ReviewUITests.swift */,
@@ -924,6 +930,7 @@
 		E35C8B1646782AC5BCEBFE9B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				13FAB8A2D932049B24D751EA /* CollocationView.swift */,
 				8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */,
 				D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */,
 				198D56BB8C5DC9EF1F2459DA /* QuizView.swift */,
@@ -1285,6 +1292,7 @@
 				F5BE1D239D516D00838FAE08 /* CloudSyncStatus.swift in Sources */,
 				0D43DC1BAA0E14E8EBB545F5 /* ClozeExercise.swift in Sources */,
 				7F51E966F5F0AB6B252AEEBA /* CollocationPractice.swift in Sources */,
+				2302A4E275E0A0F5BAB506A1 /* CollocationView.swift in Sources */,
 				199B1A2F8F8625072C4A73ED /* ContextRecord.swift in Sources */,
 				0ABBF31515DB2F071264189E /* DailyLearningPlan.swift in Sources */,
 				262D83AE45E989F59800B4EF /* DailyLearningView.swift in Sources */,
@@ -1355,6 +1363,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D2DCE473E67B8A5809E3A917 /* CollocationUITests.swift in Sources */,
 				EFEF73582A9CE2DAB24AC513 /* LookupUITests.swift in Sources */,
 				7F54FBCAFBA5B8D96D6AA1CE /* QuizUITests.swift in Sources */,
 				1E9D26168AE29B4ACDF49DF0 /* ReviewUITests.swift in Sources */,
@@ -1385,6 +1394,7 @@
 				9FC05F8FAEC5F7455C055A70 /* CloudSyncStatus.swift in Sources */,
 				5BB1FF5DE7315400A1EDB296 /* ClozeExercise.swift in Sources */,
 				518E2D1AA89E023C2577A253 /* CollocationPractice.swift in Sources */,
+				CEF0768D449BBF6D7F8A84FC /* CollocationView.swift in Sources */,
 				50AF52AFEA5EC57E776B1609 /* ContextRecord.swift in Sources */,
 				102A0FE34699CBBB6A510C61 /* DailyLearningPlan.swift in Sources */,
 				04E3233D624A960ACD49410A /* DailyLearningView.swift in Sources */,

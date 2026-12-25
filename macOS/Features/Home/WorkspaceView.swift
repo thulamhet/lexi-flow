@@ -23,6 +23,7 @@ enum WorkspacePage: String, CaseIterable {
 }
 
 struct WorkspaceView: View {
+    @State private var showingPhrases = false
     @State private var showingQuiz = false
     @Bindable var app: AppCoordinator
     @State private var notebook = false
@@ -77,6 +78,9 @@ struct WorkspaceView: View {
                                 Text(app.page.rawValue).font(.largeTitle.bold())
                                 Spacer()
                                 if app.page == .review || app.page == .practice {
+                                    Button("Cụm từ") { showingPhrases = true }
+                                        .disabled(app.library.reviewing)
+                                        .sheet(isPresented: $showingPhrases) { CollocationView(model: app.library) }
                                     Button("Trắc nghiệm", systemImage: "list.bullet.rectangle") { showingQuiz = true }
                                         .disabled(app.library.reviewing)
                                         .sheet(isPresented: $showingQuiz) { QuizView(model: app.library) }

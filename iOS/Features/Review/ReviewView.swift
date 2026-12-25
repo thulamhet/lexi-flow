@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ReviewView: View {
     let model: LibraryViewModel
+    @State private var showingPhrases = false
     @State private var showingQuiz = false
     @State private var pinned: VocabularySense?
     @State private var error: String?
@@ -27,11 +28,16 @@ struct ReviewView: View {
             }
             .navigationTitle("Ôn tập")
             .toolbar {
+                Button("Cụm từ") {
+                    speaker.stop()
+                    showingPhrases = true
+                }.disabled(busy || model.loading)
                 Button("Trắc nghiệm") {
                     speaker.stop()
                     showingQuiz = true
                 }.disabled(busy || model.loading)
             }
+            .sheet(isPresented: $showingPhrases) { CollocationView(model: model) }
             .sheet(isPresented: $showingQuiz) { QuizView(model: model) }
             .safeAreaInset(edge: .top) {
                 if let message = error ?? model.failure {
