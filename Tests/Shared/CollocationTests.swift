@@ -44,3 +44,20 @@ import Testing
     #expect(retry.correct == true)
     #expect(CollocationPractice(Collocation.examples, mode: .phrase).questions.count == 10)
 }
+
+@Test func savedExampleReopensAsPersonalPhraseAndSupportsCloze() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let url = folder.appendingPathComponent("Library.store")
+    let repo = LocalVocabulary(url: url)
+    let sample = try #require(Collocation.examples.first)
+    let entry = DictionaryEntry(lemma: sample.phrase, part: "phrase", ipa: "", meanings: [sample.hint], definitions: [])
+    let source = CapturedText(text: sample.phrase, source: "LexiFlow", method: .manual, sentence: sample.example)
+    try await SaveVocabulary(repository: repo).saveDictionary(entry, meaning: sample.hint, selection: source)
+    let cards = try await LocalVocabulary(url: url).all()
+    #expect(Collocation.personal(cards).map(\.id) == [sample.id])
+    let card = try #require(cards.first)
+    #expect(ClozeExercise(contexts: card.contexts)?.answer == sample.phrase)
+    #expect(card.review == nil)
+}
