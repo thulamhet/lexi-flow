@@ -54,3 +54,16 @@ private let bank = DictionaryEntry(lemma: "bank", part: "noun", ipa: "/bæŋk/",
     #expect(saved.review == state)
     #expect(try await reopened.history(senseID: original.id).count == 1)
 }
+
+@Test func collocationsCanBeEditedSearchedAndCleared() throws {
+    var draft = SenseEdit(bank.card("bờ"))
+    draft.phrases = "  river   bank\nRiver bank\n\n steep bank "
+    let value = try draft.applying(to: bank.card("bờ"))
+    #expect(value.collocations == ["river bank", "steep bank"])
+    let entry = VocabularyEntry(id: UUID(), lemma: "bank", favorite: false, created: .now, updated: .now)
+    let card = VocabularySense(id: UUID(), entry: entry, explanation: value, contexts: [])
+    #expect(card.matches("steep"))
+    draft = SenseEdit(value)
+    draft.phrases = ""
+    #expect(try draft.applying(to: value).collocations.isEmpty)
+}

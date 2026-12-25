@@ -7,6 +7,7 @@ struct WordFormView: View {
     @State private var lemma = ""
     @State private var part = ""
     @State private var meaning = ""
+    @State private var phrases = ""
     @State private var sentence = ""
     @State private var error: String?
     @State private var saving = false
@@ -18,6 +19,12 @@ struct WordFormView: View {
                     TextField("Từ tiếng Anh", text: $lemma).textInputAutocapitalization(.never).disabled(item != nil)
                     TextField("Từ loại", text: $part).textInputAutocapitalization(.never).disabled(item != nil)
                     TextField("Nghĩa tiếng Việt", text: $meaning, axis: .vertical)
+                }
+                if item != nil {
+                    Section("Cụm từ thường dùng") {
+                        TextField("Mỗi dòng một cụm từ", text: $phrases, axis: .vertical)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    }
                 }
                 if item == nil {
                     Section("Ngữ cảnh") {
@@ -43,6 +50,7 @@ struct WordFormView: View {
                     lemma = item.entry.lemma
                     part = item.explanation.partOfSpeech
                     meaning = item.explanation.meaningVI
+                    phrases = SenseEdit(item.explanation).phrases
                 }
             }
         }
@@ -54,6 +62,7 @@ struct WordFormView: View {
             if let item {
                 var changes = SenseEdit(item.explanation)
                 changes.meaning = meaning
+                changes.phrases = phrases
                 try await model.edit(item.id, changes: changes)
             } else {
                 try await model.saveManual(lemma: lemma, part: part, meaning: meaning, sentence: sentence)

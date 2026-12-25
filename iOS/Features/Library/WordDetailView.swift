@@ -13,6 +13,9 @@ struct WordDetailView: View {
                 List {
                     Section(item.explanation.partOfSpeech) {
                         Text(item.explanation.meaningVI).font(AppTypography.meaning)
+                        if !item.explanation.collocations.isEmpty {
+                            Text(item.explanation.collocations.joined(separator: " · ")).textSelection(.enabled)
+                        }
                         let lines = [item.explanation.phonetic, item.explanation.definitionEN,
                                      item.explanation.example, item.explanation.exampleTranslation]
                         ForEach(lines.indices, id: \.self) { index in

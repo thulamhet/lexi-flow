@@ -22,7 +22,7 @@ struct VocabularySense: Identifiable, Sendable {
     var review: ReviewState? = nil
 
     func matches(_ term: String) -> Bool {
-        let values = [entry.lemma, explanation.meaningVI, explanation.definitionEN] + explanation.topics
+        let values = [entry.lemma, explanation.meaningVI, explanation.definitionEN] + explanation.topics + explanation.collocations
         return term.isEmpty || values.contains { $0.localizedStandardContains(term) }
             || contexts.contains { $0.selectedText.localizedStandardContains(term) }
     }

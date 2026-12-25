@@ -92,6 +92,9 @@ struct LibraryView: View {
                     Button { deleting = item } label: { Image(systemName: "trash") }.accessibilityLabel("Xóa nghĩa")
                 }
                 Text(verbatim: item.explanation.meaningVI).font(.title2.bold()).foregroundStyle(.teal)
+                if !item.explanation.collocations.isEmpty {
+                    Text(item.explanation.collocations.joined(separator: " · ")).textSelection(.enabled)
+                }
                 if let state = item.review {
                     ReviewHistoryView(model: model, state: state)
                 }

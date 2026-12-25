@@ -22,6 +22,9 @@ struct SenseEditor: View {
                     TextField("Tiếng Việt", text: $draft.meaning, axis: .vertical).lineLimit(1...4)
                     TextField("Định nghĩa tiếng Anh", text: $draft.definition, axis: .vertical).lineLimit(1...5)
                 }
+                Section("Cụm từ thường dùng") {
+                    TextField("Mỗi dòng một cụm từ", text: $draft.phrases, axis: .vertical).lineLimit(2...5)
+                }
                 Section("Ví dụ") {
                     TextField("Câu tiếng Anh", text: $draft.example, axis: .vertical).lineLimit(1...4)
                     TextField("Bản dịch", text: $draft.translation, axis: .vertical).lineLimit(1...4)
