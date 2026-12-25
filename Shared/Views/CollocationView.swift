@@ -14,6 +14,7 @@ struct CollocationView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var query = ""
+    @State private var pool = [Collocation]()
     private var accent: Color { scheme == .dark ? .mint : Color(red: 0.02, green: 0.39, blue: 0.37) }
     private var surface: Color { scheme == .dark ? Color(white: 0.14) : .white }
     private var canvas: Color { scheme == .dark ? Color(white: 0.08) : Color(red: 0.95, green: 0.97, blue: 0.97) }
@@ -76,13 +77,6 @@ struct CollocationView: View {
                 description: Text("Lưu cụm từ mẫu hoặc mở một từ trong thư viện và chọn Sửa nghĩa để thêm cụm từ."))
             Button("Xem cụm từ mẫu") { personal = false }.frame(maxWidth: .infinity)
         } else {
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
-            layout {
-                ForEach(CollocationPractice.Mode.allCases, id: \.self) { mode in
-                    let count = mode == .verb ? cards.filter { !$0.alternatives.isEmpty }.count : cards.count
-                    if count > 0 { modeCard(mode, count: count) { start(cards, mode: mode) } }
-                }
-            }
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField("Tìm cụm từ hoặc nghĩa", text: $query).textFieldStyle(.plain)
@@ -93,7 +87,14 @@ struct CollocationView: View {
                     }.accessibilityLabel("Xóa tìm kiếm").buttonStyle(.plain)
                 }
             }.padding(.horizontal, 14).frame(minHeight: 44).background(surface, in: RoundedRectangle(cornerRadius: 14))
-            Text("\(visible.count) cụm từ").font(.headline).foregroundStyle(.secondary)
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            layout {
+                ForEach(CollocationPractice.Mode.allCases, id: \.self) { mode in
+                    let count = mode == .verb ? visible.filter { !$0.alternatives.isEmpty }.count : visible.count
+                    if count > 0 { modeCard(mode, count: count) { pool = visible; start(visible, mode: mode) } }
+                }
+            }
+            Text("\(visible.count) cụm từ").font(.headline).foregroundStyle(.primary.opacity(0.75))
             if visible.isEmpty { ContentUnavailableView.search(text: term) }
             LazyVStack(spacing: 12) {
                 ForEach(visible) { card in
@@ -108,8 +109,10 @@ struct CollocationView: View {
                             if !personal {
                                 let exists = saved.contains(card.id)
                                 Button { save(card) } label: {
-                                    Image(systemName: exists ? "bookmark.fill" : "bookmark")
-                                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                                    Group {
+                                        if saving == card.id { ProgressView().controlSize(.small) }
+                                        else { Image(systemName: exists ? "bookmark.fill" : "bookmark") }
+                                    }.frame(width: 44, height: 44).contentShape(Rectangle())
                                 }.buttonStyle(.plain).foregroundStyle(accent)
                                     .accessibilityLabel(exists ? "Đã có trong thư viện" : "Lưu cụm từ")
                                     .disabled(exists || saving != nil)
@@ -271,7 +274,7 @@ struct CollocationView: View {
             action("Luyện lại câu sai") { start(quiz.missed, mode: quiz.mode) }
         }
         Button("Làm lượt mới") {
-            start(personal ? Collocation.personal(model.items) : Collocation.examples, mode: quiz.mode)
+            start(pool, mode: quiz.mode)
         }.buttonStyle(.bordered).controlSize(.large).frame(maxWidth: .infinity)
         ForEach(quiz.missed) { item in
             VStack(alignment: .leading, spacing: 6) {
