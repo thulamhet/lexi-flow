@@ -79,6 +79,7 @@
 		55E9171A0AAA4EC557C02473 /* LookupPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591FAF6850FC54B8EE23552F /* LookupPanelController.swift */; };
 		56659BD7ED8AB09EE89133A0 /* LearningHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE82FDA10B7DBAC02F44F50B /* LearningHistory.swift */; };
 		581882769F56C9CF4C5E97D2 /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
+		5A120B64B2317478331A1AE0 /* PracticeLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA840FE9EDB7C40F86B3546 /* PracticeLauncher.swift */; };
 		5A8C7733A0A7A30047C49C1F /* CloudSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6C66ACD77827536CD9337E1 /* CloudSettingsView.swift */; };
 		5AC4EFB50FF7109242EA4617 /* SenseEditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC2E32397E4B0F9EA29F896 /* SenseEditTests.swift */; };
 		5ACD787B14EBFFF9C7D90950 /* OllamaStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDD309ED1F8A2F0F2130726 /* OllamaStream.swift */; };
@@ -174,6 +175,7 @@
 		DE99280CF7E836E2D9E74A54 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */; };
 		E0FC0D46C4FD4AD3D27E85F7 /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		E3F4AB9482ECDD0693445772 /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
+		E58C3184ABFAD71BA60A5F6D /* PracticeLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA840FE9EDB7C40F86B3546 /* PracticeLauncher.swift */; };
 		E5F1E7D861F5B5CFE598DA89 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E0FDB9C85B9D1FE9018FF0 /* LookupView.swift */; };
 		E8028E3B9544F66ED1124513 /* SenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */; };
 		EA918D9035D53F9DE63F1A5E /* SwiftFSRSLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = 86252E86B136D04C35D95BEB /* SwiftFSRSLicense.txt */; };
@@ -317,6 +319,7 @@
 		79C5FA628483679F3CFDF907 /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
 		7B3656E51BDCCB29B1D15967 /* LookupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupTests.swift; sourceTree = "<group>"; };
 		7C3C633164C51F27E0E22823 /* LookupVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookupVocabulary.swift; sourceTree = "<group>"; };
+		7FA840FE9EDB7C40F86B3546 /* PracticeLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeLauncher.swift; sourceTree = "<group>"; };
 		820450B209706CE058070259 /* CloudSyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncStatus.swift; sourceTree = "<group>"; };
 		827BBD45F14FBBB5C7D1778A /* StudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTests.swift; sourceTree = "<group>"; };
 		83F641A501E5C7378851E47E /* StudyActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyActivity.swift; sourceTree = "<group>"; };
@@ -933,6 +936,7 @@
 				13FAB8A2D932049B24D751EA /* CollocationView.swift */,
 				8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */,
 				D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */,
+				7FA840FE9EDB7C40F86B3546 /* PracticeLauncher.swift */,
 				198D56BB8C5DC9EF1F2459DA /* QuizView.swift */,
 				04140E1DB58175CFE45EEFD7 /* WordRowView.swift */,
 				75B311D00003222D7600E0CB /* WritingPracticeView.swift */,
@@ -1316,6 +1320,7 @@
 				854F8219EE24B57FA06F3B7B /* MemoryCache.swift in Sources */,
 				B3DFE0058095E4933EDAB8BB /* MistakeNotebook.swift in Sources */,
 				9D80A22F4E14DA9E2968532A /* OnboardingView.swift in Sources */,
+				E58C3184ABFAD71BA60A5F6D /* PracticeLauncher.swift in Sources */,
 				7F62F2FF6F364615F8A3136C /* PracticeRecord.swift in Sources */,
 				DD7479B880CE02C1FCD0365B /* ProgressRecord.swift in Sources */,
 				14EC0EBFDE36325D2038857A /* Pronunciation.swift in Sources */,
@@ -1421,6 +1426,7 @@
 				B8EC6FE9B2D7404C5656E873 /* MistakeNotebook.swift in Sources */,
 				B5B566C6219F9C10EB74B5FF /* Ollama.swift in Sources */,
 				5ACD787B14EBFFF9C7D90950 /* OllamaStream.swift in Sources */,
+				5A120B64B2317478331A1AE0 /* PracticeLauncher.swift in Sources */,
 				94F55AF177643BCCA6C5252D /* PracticeRecord.swift in Sources */,
 				8D8ECD874701A3F75643CA6D /* ProgressRecord.swift in Sources */,
 				2C04B3E568402589ECDC49A9 /* Pronunciation.swift in Sources */,

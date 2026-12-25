@@ -77,18 +77,16 @@ struct WorkspaceView: View {
                             HStack {
                                 Text(app.page.rawValue).font(.largeTitle.bold())
                                 Spacer()
-                                if app.page == .review || app.page == .practice {
-                                    Button("Cụm từ") { showingPhrases = true }
-                                        .disabled(app.library.reviewing)
-                                        .sheet(isPresented: $showingPhrases) { CollocationView(model: app.library) }
-                                    Button("Trắc nghiệm", systemImage: "list.bullet.rectangle") { showingQuiz = true }
-                                        .disabled(app.library.reviewing)
-                                        .sheet(isPresented: $showingQuiz) { QuizView(model: app.library) }
-                                }
                                 if app.page == .review, let activity = app.library.activity {
                                     ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords, items: items),
                                                    streak: activity.streak(asOf: now).current)
                                 }
+                            }
+                            if app.page == .review || app.page == .practice {
+                                PracticeLauncher(phrases: { showingPhrases = true }, quiz: { showingQuiz = true })
+                                    .disabled(app.library.reviewing)
+                                    .sheet(isPresented: $showingPhrases) { CollocationView(model: app.library) }
+                                    .sheet(isPresented: $showingQuiz) { QuizView(model: app.library) }
                             }
                             switch app.page {
                             case .overview: overview(queue)

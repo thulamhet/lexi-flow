@@ -27,15 +27,17 @@ struct ReviewView: View {
                 }
             }
             .navigationTitle("Ôn tập")
-            .toolbar {
-                Button("Cụm từ") {
+            .safeAreaInset(edge: .top, spacing: 0) {
+                PracticeLauncher {
                     speaker.stop()
                     showingPhrases = true
-                }.disabled(busy || model.loading)
-                Button("Trắc nghiệm") {
+                } quiz: {
                     speaker.stop()
                     showingQuiz = true
-                }.disabled(busy || model.loading)
+                }
+                .disabled(busy || model.loading)
+                .padding(.horizontal).padding(.vertical, 8)
+                .background(.bar)
             }
             .sheet(isPresented: $showingPhrases) { CollocationView(model: model) }
             .sheet(isPresented: $showingQuiz) { QuizView(model: model) }
@@ -99,7 +101,9 @@ private struct ReviewCard: View {
                     Text("Điền từ").tag(true)
                 }.pickerStyle(.segmented)
                 VStack(spacing: 18) {
-                    Text(item.review == nil ? "THẺ MỚI" : "ĐẾN HẠN").font(.caption.bold()).foregroundStyle(AppColors.accent)
+                    Text(item.review == nil ? "THẺ MỚI" : "ĐẾN HẠN").font(.caption.bold())
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(.teal.opacity(0.13), in: Capsule())
                     if let exercise {
                         Text(exercise.prompt).font(.title3)
                         if revealed {
@@ -114,7 +118,7 @@ private struct ReviewCard: View {
                         Text("Chưa có câu phù hợp, ôn bằng thẻ từ.").font(.footnote)
                     }
                     if exercise == nil || revealed {
-                        Text(item.entry.lemma).font(.largeTitle.bold())
+                        Text(item.entry.lemma).font(.system(.largeTitle, design: .rounded, weight: .bold))
                         Button("Phát âm", systemImage: "speaker.wave.2.fill") { speaker.play(item.entry.lemma) }
                         Text([item.explanation.partOfSpeech, item.explanation.phonetic].filter { !$0.isEmpty }.joined(separator: " · "))
                             .foregroundStyle(.secondary)
