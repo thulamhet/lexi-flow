@@ -11,20 +11,30 @@ struct CollocationView: View {
     @State private var failure: String?
     @FocusState private var focused: Bool
 
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var query = ""
+    private var accent: Color { scheme == .dark ? .mint : Color(red: 0.02, green: 0.39, blue: 0.37) }
+    private var surface: Color { scheme == .dark ? Color(white: 0.14) : .white }
+    private var canvas: Color { scheme == .dark ? Color(white: 0.08) : Color(red: 0.95, green: 0.97, blue: 0.97) }
+
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Text("Học cụm từ").font(.title2.bold())
-                Spacer()
+            HStack(spacing: 10) {
                 if round != nil {
-                    Button("Danh sách") {
+                    Button("Danh sách", systemImage: "chevron.backward") {
                         speaker.stop()
                         round = nil
-                    }
+                    }.labelStyle(.iconOnly).frame(minWidth: 36, minHeight: 44)
                 }
-                Button("Đóng") { dismiss() }.keyboardShortcut(.cancelAction)
-            }.padding()
-            Divider()
+                Text("Học cụm từ").font(.system(.title2, design: .rounded, weight: .bold))
+                Spacer()
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.callout.bold())
+                        .frame(width: 34, height: 34).background(.secondary.opacity(0.12), in: Circle())
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }.accessibilityLabel("Đóng").keyboardShortcut(.cancelAction)
+            }.buttonStyle(.plain).padding(.horizontal, 18).padding(.vertical, 8)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if let failure { Text(failure).foregroundStyle(.red) }
@@ -35,54 +45,106 @@ struct CollocationView: View {
                     } else {
                         library
                     }
-                }.frame(maxWidth: 520, alignment: .leading).padding()
+                }.frame(maxWidth: 600, alignment: .leading).padding(.horizontal, 18).padding(.bottom, 24)
             }
+            .scrollDismissesKeyboard(.interactively)
             .id(round?.index)
         }
+        .background(canvas)
+        .tint(accent)
         .onDisappear { speaker.stop() }
         #if os(macOS)
-        .frame(width: 540, height: 580)
+        .frame(width: 620, height: 620)
         #endif
     }
 
     @ViewBuilder private var library: some View {
         let cards = personal ? Collocation.personal(model.items) : Collocation.examples
         let saved = Set(model.items.map { Collocation.key($0.entry.lemma) })
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let visible = cards.filter { term.isEmpty || $0.phrase.localizedStandardContains(term) || $0.hint.localizedStandardContains(term) }
         Picker("Nguồn cụm từ", selection: $personal) {
             Text("Mẫu").tag(false)
             Text("Của tôi").tag(true)
         }.pickerStyle(.segmented).labelsHidden()
+            .onChange(of: personal) { query = ""; speaker.stop() }
         if cards.isEmpty {
             ContentUnavailableView("Chưa có cụm từ", systemImage: "text.book.closed",
                 description: Text("Lưu cụm từ mẫu hoặc mở một từ trong thư viện và chọn Sửa nghĩa để thêm cụm từ."))
+            Button("Xem cụm từ mẫu") { personal = false }.frame(maxWidth: .infinity)
         } else {
-            Text("\(cards.count) cụm từ · Tối đa 10 câu mỗi lượt").foregroundStyle(.secondary)
-            if cards.contains(where: { !$0.alternatives.isEmpty }) {
-                action("Chọn động từ") { start(cards, mode: .verb) }
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            layout {
+                ForEach(CollocationPractice.Mode.allCases, id: \.self) { mode in
+                    let count = mode == .verb ? cards.filter { !$0.alternatives.isEmpty }.count : cards.count
+                    if count > 0 { modeCard(mode, count: count) { start(cards, mode: mode) } }
+                }
             }
-            action("Điền cả cụm") { start(cards, mode: .phrase) }
-            ForEach(cards) { card in
-                Divider()
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text(card.phrase).font(.headline)
-                        Spacer()
-                        listen(card)
-                    }
-                    Text(card.hint)
-                    if !card.example.isEmpty {
-                        Text(card.example).foregroundStyle(.secondary)
-                    }
-                    if !personal {
-                        let exists = saved.contains(card.id)
-                        Button(exists ? "Đã có trong thư viện" : "Lưu cụm từ",
-                               systemImage: exists ? "checkmark" : "plus.circle") {
-                            save(card)
-                        }.disabled(exists || saving != nil)
-                    }
+            HStack {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Tìm cụm từ hoặc nghĩa", text: $query).textFieldStyle(.plain)
+                    .autocorrectionDisabled()
+                if !query.isEmpty {
+                    Button("Xóa tìm kiếm", systemImage: "xmark.circle.fill") { query = "" }
+                        .labelStyle(.iconOnly).buttonStyle(.plain)
+                }
+            }.padding(.horizontal, 14).frame(minHeight: 44).background(surface, in: RoundedRectangle(cornerRadius: 14))
+            Text("\(visible.count) cụm từ").font(.headline).foregroundStyle(.secondary)
+            if visible.isEmpty { ContentUnavailableView.search(text: term) }
+            LazyVStack(spacing: 12) {
+                ForEach(visible) { card in
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 4) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(card.phrase).font(.system(.title3, design: .rounded, weight: .bold))
+                                Text(card.hint).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            listen(card)
+                            if !personal {
+                                let exists = saved.contains(card.id)
+                                Button { save(card) } label: {
+                                    Image(systemName: exists ? "bookmark.fill" : "bookmark")
+                                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                                }.buttonStyle(.plain).foregroundStyle(accent)
+                                    .accessibilityLabel(exists ? "Đã có trong thư viện" : "Lưu cụm từ")
+                                    .disabled(exists || saving != nil)
+                            }
+                        }
+                        if !card.example.isEmpty {
+                            Divider()
+                            example(card).font(.callout).lineSpacing(3)
+                        }
+                    }.padding(16).background(surface, in: RoundedRectangle(cornerRadius: 18))
                 }
             }
         }
+    }
+
+    private func example(_ card: Collocation) -> Text {
+        var text = AttributedString(card.example)
+        if let range = text.range(of: card.phrase) {
+            text[range].foregroundColor = accent
+            text[range].inlinePresentationIntent = .stronglyEmphasized
+        }
+        return Text(text)
+    }
+
+    private func modeCard(_ mode: CollocationPractice.Mode, count: Int, run: @escaping () -> Void) -> some View {
+        let verb = mode == .verb
+        let base = verb ? Color(red: 0.02, green: 0.32, blue: 0.32) : Color(red: 0.24, green: 0.24, blue: 0.52)
+        return Button(action: run) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Image(systemName: verb ? "checklist" : "pencil.line").font(.title2.bold())
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(.footnote.bold())
+                }.foregroundStyle(verb ? Color.mint : Color(red: 0.83, green: 0.82, blue: 1))
+                Text(mode.rawValue).font(.headline).minimumScaleFactor(0.86)
+                Text("\(min(count, 10)) câu").font(.subheadline).foregroundStyle(.white.opacity(0.86))
+            }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(.white).background(base.gradient, in: RoundedRectangle(cornerRadius: 18))
+        }.buttonStyle(.plain).accessibilityLabel(mode.rawValue)
     }
 
     @ViewBuilder private func exercise(_ quiz: CollocationPractice, _ q: CollocationPractice.Question) -> some View {
@@ -165,7 +227,9 @@ struct CollocationView: View {
 
     private func listen(_ card: Collocation) -> some View {
         Button("Nghe", systemImage: "speaker.wave.2") { speaker.play(card.phrase) }
-            .labelStyle(.iconOnly).padding(4)
+            .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(accent)
+            .frame(width: 36, height: 36).background(accent.opacity(0.1), in: Circle())
+            .frame(width: 44, height: 44)
     }
 
     private func start(_ cards: [Collocation], mode: CollocationPractice.Mode) {
