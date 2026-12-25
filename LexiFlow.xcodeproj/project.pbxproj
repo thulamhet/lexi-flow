@@ -41,6 +41,7 @@
 		255CA7083214BC1E5FCB4B9F /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
 		262D83AE45E989F59800B4EF /* DailyLearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */; };
 		2651A435815F48482C9AFD5A /* SafariLookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CC669E36CC4B7D2182377E /* SafariLookupTests.swift */; };
+		26C23B6062FDCE33B1557ABC /* WeeklyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65FC455112C3BFE371F5668 /* WeeklyProgress.swift */; };
 		29A3A136308FB7DB4E6C41E2 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
 		29B1886674C9BA4BC2197461 /* SwiftFSRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E1303344ECD807BE1702F0 /* SwiftFSRSScheduler.swift */; };
 		2A5E8466C1F18B93CE9D0E8F /* ReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737C19CC42E0FAC3EC50F2D4 /* ReviewRepository.swift */; };
@@ -90,6 +91,7 @@
 		60A7EAB3EB81CAC238A13877 /* LexiFlowShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1C7B21D7EEB67173CF06E610 /* LexiFlowShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		61435E47F9D67791B25884BD /* Dictionary.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = ECB4BA129C9F1C2D9EA47FB0 /* Dictionary.sqlite */; };
 		61705FF452FD8EE5A5D61ABD /* LibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9204E7FB01CE5A3F285F58 /* LibraryTests.swift */; };
+		62FE3AFDB26B66B5D893637A /* WeeklyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65FC455112C3BFE371F5668 /* WeeklyProgress.swift */; };
 		6434D5016CC49FD1D0CB13D1 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FCADD1FFE00EC11D345443 /* LearningTests.swift */; };
 		6532C2C6E4F73763EBEE6A00 /* QuizTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3886E8DC0B87F9148DCA93 /* QuizTests.swift */; };
 		66A5750D9AD628AB34DB822C /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61AC852CC3B4A6513BBBD3 /* LibraryViewModel.swift */; };
@@ -364,6 +366,7 @@
 		CC3886E8DC0B87F9148DCA93 /* QuizTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizTests.swift; sourceTree = "<group>"; };
 		D40814E09064FB756DAF9241 /* ActivityCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCalendar.swift; sourceTree = "<group>"; };
 		D4B521BCA6CC1E04C374E6C4 /* LexiFlowiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiFlowiOSApp.swift; sourceTree = "<group>"; };
+		D65FC455112C3BFE371F5668 /* WeeklyProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyProgress.swift; sourceTree = "<group>"; };
 		D6B8232343EFBCD0D9D6DEF3 /* ManualEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEntryTests.swift; sourceTree = "<group>"; };
 		D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistakeNotebook.swift; sourceTree = "<group>"; };
 		D9A2DA86646EC6A66BF35851 /* ClipboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardTests.swift; sourceTree = "<group>"; };
@@ -938,6 +941,7 @@
 				D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */,
 				7FA840FE9EDB7C40F86B3546 /* PracticeLauncher.swift */,
 				198D56BB8C5DC9EF1F2459DA /* QuizView.swift */,
+				D65FC455112C3BFE371F5668 /* WeeklyProgress.swift */,
 				04140E1DB58175CFE45EEFD7 /* WordRowView.swift */,
 				75B311D00003222D7600E0CB /* WritingPracticeView.swift */,
 			);
@@ -1345,6 +1349,7 @@
 				12152AD0E494FAA2C7710310 /* Vocabulary.swift in Sources */,
 				EDF9B61638338101FC36F728 /* VocabularyQuiz.swift in Sources */,
 				CF0189130D9129FBB689AF11 /* VocabularyRepository.swift in Sources */,
+				26C23B6062FDCE33B1557ABC /* WeeklyProgress.swift in Sources */,
 				44EED3B569BA62D2C1AAE341 /* WordDetailView.swift in Sources */,
 				D2CA0DB4BA7CA0DB91434677 /* WordFormView.swift in Sources */,
 				9C54EFD17D3D1FF640040DDE /* WordRowView.swift in Sources */,
@@ -1446,6 +1451,7 @@
 				0187E5242C834999FBE171BC /* Vocabulary.swift in Sources */,
 				48953111825010966CAD97B8 /* VocabularyQuiz.swift in Sources */,
 				CE084FA56DD96DF9276F4CC4 /* VocabularyRepository.swift in Sources */,
+				62FE3AFDB26B66B5D893637A /* WeeklyProgress.swift in Sources */,
 				EB5523C39D2D1CE042C19C56 /* WordRowView.swift in Sources */,
 				C476E7C8505E0AC67E47CC75 /* WorkspaceSettings.swift in Sources */,
 				09B9C8BADAC2637107651952 /* WorkspaceView.swift in Sources */,

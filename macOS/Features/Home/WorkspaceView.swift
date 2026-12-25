@@ -95,6 +95,7 @@ struct WorkspaceView: View {
                             case .review: DailyReviewView(model: app.library, queue: queue)
                             case .statistics:
                                 if let activity = app.library.activity {
+                                    WeeklyProgress(activity: activity, now: now)
                                     ActivityCalendar(activity: activity, now: now)
                                 }
                                 LibraryStatistics(items: items)
