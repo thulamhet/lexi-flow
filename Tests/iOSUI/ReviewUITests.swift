@@ -16,3 +16,25 @@ final class ReviewUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Ôn tập"].waitForExistence(timeout: 8))
     }
 }
+
+extension ReviewUITests {
+    @MainActor func testLibraryFiltersAndWeeklyMetrics() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-syncLibraryWithCloudKit", "NO"]
+        app.launch()
+        app.tabBars.buttons["Thư viện"].tap()
+        let favorites = app.segmentedControls.buttons["Yêu thích"]
+        XCTAssertTrue(favorites.waitForExistence(timeout: 8))
+        favorites.tap()
+        XCTAssertTrue(favorites.isSelected)
+        app.tabBars.buttons["Thống kê"].tap()
+        let words = app.segmentedControls.buttons["Từ mới"]
+        XCTAssertTrue(words.waitForExistence(timeout: 8))
+        words.tap()
+        XCTAssertTrue(words.isSelected)
+        let reviews = app.segmentedControls.buttons["Lượt ôn"]
+        reviews.tap()
+        XCTAssertTrue(reviews.isSelected)
+    }
+}
