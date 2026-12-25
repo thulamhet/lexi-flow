@@ -76,7 +76,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
 
     static func makeContainer(configuration: ModelConfiguration) throws -> ModelContainer {
         try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,
-                           ReviewRecord.self, ProgressRecord.self, configurations: configuration)
+                           ReviewRecord.self, ProgressRecord.self, PracticeRecord.self, configurations: configuration)
     }
 
     private let url: URL?
@@ -256,11 +256,14 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         for row in try db.fetch(FetchDescriptor<ProgressRecord>(predicate: #Predicate { ids.contains($0.senseID) })) {
             db.delete(row)
         }
+        for row in try db.fetch(FetchDescriptor<PracticeRecord>(predicate: #Predicate { ids.contains($0.senseID) })) {
+            db.delete(row)
+        }
         for row in rows { db.delete(row) }
         try db.save()
     }
 
-    func submit(senseID: UUID, expectedCount: Int, rating: ReviewRating, at date: Date) throws -> ReviewState {
+    func submit(senseID: UUID, expectedCount: Int, rating: ReviewRating, at date: Date, linkedAttempt: UUID? = nil) throws -> ReviewState {
         let db = try context()
         guard try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == senseID })) == 1
         else { throw ReviewError.stale }
@@ -280,9 +283,38 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let progress = row ?? ProgressRecord(senseID)
         progress.payload = try JSONEncoder().encode(next)
         if row == nil { db.insert(progress) }
-        db.insert(ReviewRecord(next, previous: previous, rating: rating))
+        let review = ReviewRecord(next, previous: previous, rating: rating)
+        review.linkedAttempt = linkedAttempt
+        db.insert(review)
         try db.save()
         return next
+    }
+
+    func record(_ event: LearningAttempt) throws {
+        let db = try context()
+        let id = event.senseID
+        guard event.kind != .flash,
+              try db.fetchCount(FetchDescriptor<SenseRecord>(predicate: #Predicate { $0.id == id })) > 0
+        else { throw ReviewError.stale }
+        db.insert(PracticeRecord(event))
+        try db.save()
+    }
+
+    func learningHistory() throws -> LearningHistory {
+        let db = try context()
+        let aliases = try LibraryGroups(db).canonical
+        var events = [LearningAttempt]()
+        try db.enumerate(FetchDescriptor<PracticeRecord>(), batchSize: 500) { row in
+            guard let id = aliases[row.senseID], let kind = LearningAttempt.Kind(rawValue: row.kind) else { return }
+            events.append(LearningAttempt(id: row.id, senseID: id, date: row.date, kind: kind, correct: row.correct,
+                                          response: row.response, expected: row.expected, session: row.session))
+        }
+        try db.enumerate(FetchDescriptor<ReviewRecord>(), batchSize: 500) { row in
+            guard let id = aliases[row.senseID], let rating = ReviewRating(rawValue: row.rating) else { return }
+            events.append(LearningAttempt(id: row.id, senseID: id, date: row.date, kind: .flash,
+                                          correct: rating != .again, linkedAttempt: row.linkedAttempt))
+        }
+        return LearningHistory(events)
     }
 
     func activity(calendar: Calendar) throws -> StudyActivity {

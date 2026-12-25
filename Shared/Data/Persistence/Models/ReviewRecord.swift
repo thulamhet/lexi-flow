@@ -5,6 +5,7 @@ import SwiftData
     var id = UUID()
     var senseID = UUID()
     var date = Date()
+    var linkedAttempt: UUID?
     var rating = 0
     var elapsedDays = 0
     var scheduledDays = 0.0

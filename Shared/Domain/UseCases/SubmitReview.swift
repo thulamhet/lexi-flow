@@ -3,8 +3,8 @@ import Foundation
 struct SubmitReview {
     let repository: any ReviewRepository
 
-    func callAsFunction(_ card: VocabularySense, rating: ReviewRating, at date: Date) async throws -> ReviewState {
-        try await repository.submit(senseID: card.id, expectedCount: card.review?.count ?? 0, rating: rating, at: date)
+    func callAsFunction(_ card: VocabularySense, rating: ReviewRating, at date: Date, linkedAttempt: UUID? = nil) async throws -> ReviewState {
+        try await repository.submit(senseID: card.id, expectedCount: card.review?.count ?? 0, rating: rating, at: date, linkedAttempt: linkedAttempt)
     }
 }
 
