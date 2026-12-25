@@ -20,12 +20,17 @@ struct LibraryView: View {
         let current = rows.first { $0.id == selected } ?? rows.first
         HSplitView {
             VStack(spacing: 8) {
+                HStack {
+                    Label("Thư viện", systemImage: "books.vertical.fill").font(.headline)
+                    Spacer()
+                    Text("\(rows.count) nghĩa").foregroundStyle(.secondary).monospacedDigit()
+                }.padding(.vertical, 6)
                 if let topic {
                     Button { self.topic = nil } label: {
                         Label(topic, systemImage: "xmark.circle.fill").lineLimit(1)
                     }.help("Bỏ lọc chủ đề")
                 }
-                TextField("Tìm từ, nghĩa hoặc chủ đề", text: $search)
+                TextField("Tìm từ, nghĩa hoặc chủ đề", text: $search).textFieldStyle(.roundedBorder).controlSize(.large)
                 HStack {
                     Toggle("Yêu thích", isOn: $favorites).toggleStyle(.button)
                     Spacer()
@@ -35,15 +40,8 @@ struct LibraryView: View {
                     }.labelsHidden().fixedSize()
                 }
                 List(rows, selection: Binding(get: { current?.id }, set: { selected = $0 })) { item in
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(verbatim: item.entry.lemma).font(.headline)
-                            if item.entry.favorite { Image(systemName: "star.fill").foregroundStyle(.orange) }
-                        }
-                        Text(verbatim: item.explanation.meaningVI).foregroundStyle(.secondary).lineLimit(2)
-                    }.padding(.vertical, 5).tag(item.id)
+                    WordRowView(item: item).tag(item.id)
                 }.listStyle(.sidebar)
-                Text("\(rows.count) nghĩa").font(.caption).foregroundStyle(.secondary)
             }.padding(12).frame(minWidth: 240, idealWidth: 270, maxWidth: 380)
             Group {
                 if let failure = model.failure {

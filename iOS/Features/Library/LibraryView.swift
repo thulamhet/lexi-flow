@@ -14,6 +14,7 @@ struct LibraryView: View {
     }
 
     var body: some View {
+        let rows = results
         NavigationStack(path: $path) {
             List {
                 Picker("Bộ lọc", selection: $favorites) {
@@ -23,14 +24,14 @@ struct LibraryView: View {
                 if let failure = model.failure { ErrorMessage(message: failure) }
                 if model.loading && model.items.isEmpty {
                     ProgressView().frame(maxWidth: .infinity)
-                } else if results.isEmpty {
+                } else if rows.isEmpty {
                     ContentUnavailableView(model.items.isEmpty ? "Thư viện trống" : "Không có kết quả",
                         systemImage: "books.vertical",
                         description: Text(model.items.isEmpty ? "Thêm từ mới hoặc kiểm tra đồng bộ iCloud." : "Thử đổi từ khóa hoặc bộ lọc."))
                         .listRowBackground(Color.clear)
                 } else {
-                    Section("\(results.count) nghĩa") {
-                        ForEach(results) { item in
+                    Section("\(Set(rows.map(\.entry.id)).count) từ · \(rows.count) nghĩa") {
+                        ForEach(rows) { item in
                             NavigationLink(value: item.id) {
                                 WordRowView(item: item)
                             }
