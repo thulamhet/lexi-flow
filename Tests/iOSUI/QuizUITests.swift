@@ -18,3 +18,20 @@ final class QuizUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Ôn tập"].waitForExistence(timeout: 5))
     }
 }
+
+extension QuizUITests {
+    @MainActor func testOpenNotebookAndFilterResolvedWords() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-syncLibraryWithCloudKit", "NO"]
+        app.launch()
+        let notebook = app.buttons["Sổ tay lỗi sai"]
+        XCTAssertTrue(notebook.waitForExistence(timeout: 10))
+        notebook.tap()
+        let resolved = app.segmentedControls.buttons["Đã khắc phục"]
+        XCTAssertTrue(resolved.waitForExistence(timeout: 5))
+        resolved.tap()
+        XCTAssertTrue(resolved.isSelected)
+        app.buttons["Đóng"].tap()
+    }
+}
