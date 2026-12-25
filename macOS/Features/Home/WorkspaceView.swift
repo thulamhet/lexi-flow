@@ -78,7 +78,7 @@ struct WorkspaceView: View {
                                 if app.page == .review || app.page == .practice {
                                     Button("Trắc nghiệm", systemImage: "list.bullet.rectangle") { showingQuiz = true }
                                         .disabled(app.library.reviewing)
-                                        .sheet(isPresented: $showingQuiz) { QuizView(items: items) }
+                                        .sheet(isPresented: $showingQuiz) { QuizView(model: app.library) }
                                 }
                                 if app.page == .review, let activity = app.library.activity {
                                     ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords),
@@ -88,7 +88,7 @@ struct WorkspaceView: View {
                             switch app.page {
                             case .overview: overview(queue)
                             case .topics: topics
-                            case .practice: StudyView(items: items)
+                            case .practice: StudyView(model: app.library)
                             case .review: DailyReviewView(model: app.library, queue: queue)
                             case .statistics:
                                 if let activity = app.library.activity {

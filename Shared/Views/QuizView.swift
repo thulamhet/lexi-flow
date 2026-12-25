@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct QuizView: View {
-    let items: [VocabularySense]
+    let model: LibraryViewModel
+    private var items: [VocabularySense] { model.items }
+    @State private var session = UUID()
     @Environment(\.dismiss) private var dismiss
     @State private var direction = VocabularyQuiz.Direction.english
     @State private var round: VocabularyQuiz?
@@ -14,6 +16,7 @@ struct QuizView: View {
                 Button("Đóng") { dismiss() }.keyboardShortcut(.cancelAction)
             }.padding()
             Divider()
+            if let error = model.learningFailure { Text(error).foregroundStyle(.red) }
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     if let round, let question = round.current {
@@ -67,7 +70,10 @@ struct QuizView: View {
             let incorrect = quiz.selected == choice && !correct
             let color: Color = correct ? .green : incorrect ? .red : .secondary
             Button {
+                guard round?.current?.id == question.id, round?.selected == nil else { return }
                 round?.choose(choice)
+                model.record(LearningAttempt(senseID: question.id, kind: .quiz, correct: choice == question.answer,
+                                             response: choice, expected: question.answer, session: session))
             } label: {
                 HStack(spacing: 12) {
                     Image(systemName: correct ? "checkmark.circle.fill" : incorrect ? "xmark.circle.fill" : "circle")
@@ -118,6 +124,7 @@ struct QuizView: View {
     }
 
     private func start() {
+        session = UUID()
         round = VocabularyQuiz(items: items, direction: direction)
     }
 }

@@ -25,7 +25,9 @@ struct StudySession {
 }
 
 struct StudyView: View {
-    let items: [VocabularySense]
+    let model: LibraryViewModel
+    private var items: [VocabularySense] { model.items }
+    @State private var sessionID = UUID()
     @State private var session = StudySession([])
     @State private var revealed = false
     @State private var answer = ""
@@ -83,10 +85,16 @@ struct StudyView: View {
                 }.padding(50).frame(maxWidth: .infinity).surface()
             }
         }.onAppear { start(items) }
+            .onChange(of: revealed) {
+                guard revealed, let card = session.current else { return }
+                model.record(LearningAttempt(senseID: card.id, kind: .writing, correct: session.matches(answer),
+                                             response: answer, expected: card.entry.lemma, session: sessionID))
+            }
             .onChange(of: items.isEmpty) { _, empty in if !empty { start(items) } }
     }
 
     private func start(_ cards: [VocabularySense]) {
+        sessionID = UUID()
         session = StudySession(Array(cards.shuffled().prefix(10)))
         resetAnswer()
     }

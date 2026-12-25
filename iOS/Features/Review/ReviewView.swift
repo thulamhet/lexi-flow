@@ -14,7 +14,7 @@ struct ReviewView: View {
         NavigationStack {
             Group {
                 if let item = pinned {
-                    ReviewCard(item: item, speaker: speaker, busy: busy, rate: rate)
+                    ReviewCard(model: model, item: item, speaker: speaker, busy: busy, rate: rate)
                         .id(item.id)
                 } else if model.loading {
                     ProgressView()
@@ -32,7 +32,7 @@ struct ReviewView: View {
                     showingQuiz = true
                 }.disabled(busy || model.loading)
             }
-            .sheet(isPresented: $showingQuiz) { QuizView(items: model.items) }
+            .sheet(isPresented: $showingQuiz) { QuizView(model: model) }
             .safeAreaInset(edge: .top) {
                 if let message = error ?? model.failure {
                     ErrorMessage(message: message).padding()
@@ -57,14 +57,14 @@ struct ReviewView: View {
         pinned = queue.due.first ?? queue.fresh.first
     }
 
-    private func rate(_ rating: ReviewRating) {
+    private func rate(_ rating: ReviewRating, linked: UUID?) {
         guard let pinned, !busy else { return }
         busy = true
         error = nil
         speaker.stop()
         Task {
             defer { busy = false }
-            do { try await model.rate(pinned, rating) }
+            do { try await model.rate(pinned, rating, linkedAttempt: linked) }
             catch ReviewError.stale { error = "Thẻ đã thay đổi. Danh sách vừa được cập nhật." }
             catch { self.error = "Chưa lưu được lượt ôn. Vui lòng thử lại." }
             selectCard()
@@ -73,10 +73,12 @@ struct ReviewView: View {
 }
 
 private struct ReviewCard: View {
+    let model: LibraryViewModel
     let item: VocabularySense
     let speaker: Pronunciation
     let busy: Bool
-    let rate: (ReviewRating) -> Void
+    let rate: (ReviewRating, UUID?) -> Void
+    @State private var linked: UUID?
     @State private var revealed = false
     @State private var answer = ""
     @AppStorage("mobileCloze") private var cloze = false
@@ -124,7 +126,7 @@ private struct ReviewCard: View {
                     Text("Bạn nhớ từ này đến mức nào?").font(.subheadline)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())]) {
                         ForEach(ReviewRating.allCases, id: \.rawValue) { rating in
-                            Button { rate(rating) } label: {
+                            Button { rate(rating, linked) } label: {
                                 Text(rating.mobileLabel).frame(maxWidth: .infinity).padding(.vertical, 6)
                             }.buttonStyle(.bordered).tint(rating == .again ? .red : AppColors.accent)
                         }
@@ -140,7 +142,15 @@ private struct ReviewCard: View {
             }.padding()
         }
         .background(Color(.systemGroupedBackground))
-        .onChange(of: cloze) { answer = ""; revealed = false }
+        .onChange(of: revealed) {
+            guard revealed, cloze, !SaveVocabulary.key(answer).isEmpty,
+                  let exercise = ClozeExercise(contexts: item.contexts) else { return }
+            let event = LearningAttempt(senseID: item.id, kind: .cloze, correct: exercise.matches(answer),
+                                        response: answer, expected: exercise.answer)
+            linked = event.id
+            model.record(event)
+        }
+        .onChange(of: cloze) { answer = ""; revealed = false; linked = nil }
     }
 }
 

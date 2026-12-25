@@ -3,6 +3,34 @@ import SwiftUI
 @MainActor @Observable final class LibraryViewModel {
     private let repository: any VocabularyRepository & ReviewRepository
     private var revision = 0
+    private var historyRevision = 0
+    private(set) var learning = LearningHistory()
+    private(set) var learningFailure: String?
+
+    private func reloadLearning() async {
+        historyRevision += 1
+        let version = historyRevision
+        do {
+            let history = try await repository.learningHistory()
+            guard version == historyRevision else { return }
+            learning = history
+            learningFailure = nil
+        } catch {
+            if version == historyRevision { learningFailure = "Không đọc được lịch sử luyện tập." }
+        }
+    }
+
+    func record(_ attempt: LearningAttempt) {
+        Task {
+            do {
+                try await repository.record(attempt)
+                await reloadLearning()
+            } catch {
+                learningFailure = "Không lưu được lượt luyện tập. Hãy kiểm tra lại thẻ."
+            }
+        }
+    }
+
     private(set) var savedRevision = 0
 
     func saved(lemmas: [String]) async throws -> [SavedMeaning] {
@@ -42,6 +70,8 @@ import SwiftUI
             items = results
             savedRevision += 1
             failure = nil
+            await reloadLearning()
+            guard request == revision else { return }
             let calendar = Calendar.current
             if activity?.calendar != calendar {
                 let summary = try? await repository.activity(calendar: calendar)
@@ -56,12 +86,12 @@ import SwiftUI
 
     private(set) var reviewing = false
 
-    func rate(_ card: VocabularySense, _ rating: ReviewRating) async throws {
+    func rate(_ card: VocabularySense, _ rating: ReviewRating, linkedAttempt: UUID? = nil) async throws {
         guard !reviewing else { throw ReviewError.stale }
         reviewing = true
         defer { reviewing = false }
         do {
-            let next = try await SubmitReview(repository: repository)(card, rating: rating, at: Date())
+            let next = try await SubmitReview(repository: repository)(card, rating: rating, at: Date(), linkedAttempt: linkedAttempt)
             if loading || activity?.calendar != Calendar.current {
                 activity = nil
                 await refresh()
@@ -69,6 +99,7 @@ import SwiftUI
                 items[index].review = next
                 activity?.record(entryID: card.entry.id, at: next.lastReview)
                 savedRevision += 1
+                await reloadLearning()
             }
         } catch {
             await refresh()

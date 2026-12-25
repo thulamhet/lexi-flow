@@ -42,10 +42,10 @@ struct DailyReviewView: View {
                     .disabled(model.reviewing)
             }
             if let card = current {
-                ReviewCard(card: card, useContext: useContext, scheduler: model.scheduler, onRate: { rating in
+                ReviewCard(model: model, card: card, useContext: useContext, scheduler: model.scheduler, onRate: { rating, linked in
                     Task {
                         do {
-                            try await model.rate(card, rating)
+                            try await model.rate(card, rating, linkedAttempt: linked)
                             active = nil
                         } catch {
                             failure = "Chưa ghi được đánh giá. Hãy kiểm tra thẻ hiện tại và thử lại."
@@ -67,10 +67,12 @@ struct DailyReviewView: View {
 }
 
 private struct ReviewCard: View {
+    let model: LibraryViewModel
     let card: VocabularySense
     let useContext: Bool
     let scheduler: any ReviewScheduler
-    let onRate: (ReviewRating) -> Void
+    let onRate: (ReviewRating, UUID?) -> Void
+    @State private var linked: UUID?
     @State private var revealed = false
 
     var body: some View {
@@ -79,7 +81,12 @@ private struct ReviewCard: View {
         VStack(spacing: 18) {
             Text(card.review == nil ? "THẺ MỚI" : "ĐẾN HẠN").font(.caption.bold()).tracking(1.4).foregroundStyle(.teal)
             if let exercise {
-                ClozePrompt(exercise: exercise, revealed: $revealed)
+                ClozePrompt(exercise: exercise, revealed: $revealed) { response in
+                    let event = LearningAttempt(senseID: card.id, kind: .cloze, correct: exercise.matches(response),
+                                                response: response, expected: exercise.answer)
+                    linked = event.id
+                    model.record(event)
+                }
             } else {
                 if useContext {
                     Label("Chưa có câu gốc phù hợp. Ôn bằng thẻ từ.", systemImage: "info.circle")
@@ -103,7 +110,7 @@ private struct ReviewCard: View {
             HStack(spacing: 12) {
                 ForEach(ReviewRating.allCases, id: \.self) { rating in
                     let preview = try? scheduler.schedule(card.id, previous: card.review, rating: rating, at: now)
-                    Button { onRate(rating) } label: {
+                    Button { onRate(rating, linked) } label: {
                         VStack(spacing: 6) {
                             Text("\(rating.rawValue) · \(rating.title)").bold()
                             Text(preview.map { interval($0.due.timeIntervalSince(now)) } ?? "Không khả dụng").font(.callout)
@@ -132,6 +139,7 @@ private struct ReviewCard: View {
 private struct ClozePrompt: View {
     let exercise: ClozeExercise
     @Binding var revealed: Bool
+    let checked: (String) -> Void
     @State private var response = ""
     @FocusState private var focused: Bool
 
@@ -157,14 +165,14 @@ private struct ClozePrompt: View {
                 .textFieldStyle(.roundedBorder).controlSize(.large)
                 .frame(maxWidth: 380).focused($focused)
                 .autocorrectionDisabled()
-                .onSubmit { if !empty { revealed = true } }
+                .onSubmit { if !empty { checked(response); revealed = true } }
                 .onAppear { focused = true }
             HStack(spacing: 16) {
                 Button("Xem đáp án") {
                     response = ""
                     revealed = true
                 }.buttonStyle(.link)
-                Button("Kiểm tra") { revealed = true }
+                Button("Kiểm tra") { checked(response); revealed = true }
                     .buttonStyle(.borderedProminent).controlSize(.large)
                     .keyboardShortcut(.defaultAction).disabled(empty)
             }
