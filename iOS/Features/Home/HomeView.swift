@@ -63,6 +63,9 @@ struct HomeView: View {
                             .background(LinearGradient(colors: [Color(red: 0.02, green: 0.25, blue: 0.26), AppColors.accent], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 26))
                         Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
                             .sheet(isPresented: $notebook) { MistakeNotebook(model: model) }
+                        if !model.items.isEmpty {
+                            DailyLearningView(model: model, now: now, target: target) { tab = .review }
+                        }
                         if let failure = model.failure { ErrorMessage(message: failure) }
                         if ready == 0, let next = queue.next {
                             Text("Lần ôn tiếp theo \(next.formatted())").foregroundStyle(.secondary)

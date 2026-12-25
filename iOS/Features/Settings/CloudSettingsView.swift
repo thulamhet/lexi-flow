@@ -14,7 +14,7 @@ struct CloudSettingsView: View {
                         Text("Đóng hẳn và mở lại LexiFlow để áp dụng.").foregroundStyle(AppColors.warning)
                     }
                 } footer: {
-                    Text("Từ vựng, câu nguồn và lịch sử ôn được đồng bộ với Mac. Thao tác xóa cũng được đồng bộ.")
+                    Text("Từ vựng, câu nguồn, lịch sử ôn và câu trả lời luyện tập được đồng bộ với Mac. Thao tác xóa cũng được đồng bộ.")
                 }
                 Section("Tài khoản Apple") {
                     Text(cloud.checking ? "Đang kiểm tra…" : cloud.account)

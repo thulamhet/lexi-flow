@@ -13,6 +13,7 @@
 		0293602C0B0D64B95586366C /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB96BBE133ACA86344B8CB46 /* SQLiteDictionary.swift */; };
 		02DBCDEDEF7FE83EF1056C1D /* DictionaryCredits.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9D70FEF6DA21690DC7A98986 /* DictionaryCredits.txt */; };
 		03CEE826899B3726C0120C04 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB09C153F186E91F8F32B55 /* ReviewView.swift */; };
+		04E3233D624A960ACD49410A /* DailyLearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */; };
 		05108028A868605CF3EA7650 /* ReviewRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26E56C1494C25B183CAD7B0 /* ReviewRecord.swift */; };
 		08575CE12641E55D67F32313 /* LookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3656E51BDCCB29B1D15967 /* LookupTests.swift */; };
 		09B9C8BADAC2637107651952 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4E62102B51E2E9C289E33E /* WorkspaceView.swift */; };
@@ -36,6 +37,7 @@
 		234289CF6B5B8E829476DEF6 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FCADD1FFE00EC11D345443 /* LearningTests.swift */; };
 		23704B4E1548E9A48B849F21 /* FSRSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117B902105259E4A3A69454D /* FSRSTests.swift */; };
 		255CA7083214BC1E5FCB4B9F /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
+		262D83AE45E989F59800B4EF /* DailyLearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */; };
 		2651A435815F48482C9AFD5A /* SafariLookupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CC669E36CC4B7D2182377E /* SafariLookupTests.swift */; };
 		29A3A136308FB7DB4E6C41E2 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
 		29B1886674C9BA4BC2197461 /* SwiftFSRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E1303344ECD807BE1702F0 /* SwiftFSRSScheduler.swift */; };
@@ -313,6 +315,7 @@
 		88CC669E36CC4B7D2182377E /* SafariLookupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariLookupTests.swift; sourceTree = "<group>"; };
 		8B24B61C60C02BBF79D22D53 /* ErrorMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorMessage.swift; sourceTree = "<group>"; };
 		8B92C5DCB5CEE60EEA9B50B0 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLearningView.swift; sourceTree = "<group>"; };
 		8F508FA5FA0C9344BBF49D1A /* WorkspaceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSettings.swift; sourceTree = "<group>"; };
 		91E8BCA8A2EA11C56FC78031 /* WordFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordFormView.swift; sourceTree = "<group>"; };
 		921FA083157B52B2B70B9658 /* LibraryStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStatistics.swift; sourceTree = "<group>"; };
@@ -913,6 +916,7 @@
 		E35C8B1646782AC5BCEBFE9B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				8C0BB9D25B22FE4FECF3EBE6 /* DailyLearningView.swift */,
 				D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */,
 				198D56BB8C5DC9EF1F2459DA /* QuizView.swift */,
 				75B311D00003222D7600E0CB /* WritingPracticeView.swift */,
@@ -1273,6 +1277,7 @@
 				0D43DC1BAA0E14E8EBB545F5 /* ClozeExercise.swift in Sources */,
 				199B1A2F8F8625072C4A73ED /* ContextRecord.swift in Sources */,
 				0ABBF31515DB2F071264189E /* DailyLearningPlan.swift in Sources */,
+				262D83AE45E989F59800B4EF /* DailyLearningView.swift in Sources */,
 				F752B45AB04A2161FE90B363 /* EntryRecord.swift in Sources */,
 				CA3E26BED09E5CE7EF424F30 /* ErrorMessage.swift in Sources */,
 				A0A1972C4FD005F3CE3423B4 /* FSRS.swift in Sources */,
@@ -1371,6 +1376,7 @@
 				5BB1FF5DE7315400A1EDB296 /* ClozeExercise.swift in Sources */,
 				50AF52AFEA5EC57E776B1609 /* ContextRecord.swift in Sources */,
 				102A0FE34699CBBB6A510C61 /* DailyLearningPlan.swift in Sources */,
+				04E3233D624A960ACD49410A /* DailyLearningView.swift in Sources */,
 				0AC3F2704AFE0D07F4135BE0 /* DailyReviewView.swift in Sources */,
 				29A3A136308FB7DB4E6C41E2 /* EntryRecord.swift in Sources */,
 				5BD189602CD3F701DB3200AC /* FSRS.swift in Sources */,

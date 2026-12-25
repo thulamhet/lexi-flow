@@ -24,6 +24,7 @@ struct MainTabs: View {
                 Form {
                     Section {
                         Stepper("Học \(target) từ mới mỗi ngày", value: $target, in: DailyGoal.limits)
+                        PracticeTargets()
                     } header: { Text("Mục tiêu trên iPhone") } footer: {
                         Text("Từ mới được tính khi bạn chấm thẻ lần đầu. Ôn một thẻ bất kỳ mỗi ngày để duy trì chuỗi.")
                     }

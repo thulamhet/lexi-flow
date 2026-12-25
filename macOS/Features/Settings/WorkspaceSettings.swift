@@ -11,6 +11,7 @@ struct WorkspaceSettings: View {
             Form {
                 Section("Mục tiêu hằng ngày") {
                     Stepper("Học \(target) từ mới mỗi ngày", value: $target, in: DailyGoal.limits)
+                    PracticeTargets()
                     Text("Mỗi từ được tính khi bạn chấm thẻ lần đầu. Nhiều nghĩa của cùng một từ chỉ tính một lần.")
                     Text("Chấm ít nhất một thẻ mỗi ngày để giữ chuỗi, kể cả khi chỉ ôn từ cũ.")
                         .foregroundStyle(.secondary)
@@ -23,7 +24,7 @@ struct WorkspaceSettings: View {
                             Task { await model.cloud.checkAccount() }
                         }.disabled(model.cloud.checking)
                         Toggle("Đồng bộ thư viện qua iCloud", isOn: $sync)
-                        Text("Từ vựng, câu nguồn, tên ứng dụng và lịch sử ôn sẽ đồng bộ giữa các máy Mac dùng cùng tài khoản. Xóa trên một máy cũng sẽ xóa trên máy khác.")
+                        Text("Từ vựng, câu nguồn, tên ứng dụng lịch sử ôn và câu trả lời luyện tập sẽ đồng bộ giữa các thiết bị dùng cùng tài khoản. Xóa trên một máy cũng sẽ xóa trên máy khác.")
                         if LibrarySync.enabled {
                             LabeledContent("Trạng thái", value: model.cloud.status)
                             LabeledContent("Tải lên thành công gần nhất", value: model.cloud.lastExport?.formatted() ?? "Chưa có")

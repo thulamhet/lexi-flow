@@ -2,6 +2,14 @@ import SwiftUI
 
 struct QuizView: View {
     let model: LibraryViewModel
+    let limit: Int
+
+    init(model: LibraryViewModel, direction: VocabularyQuiz.Direction = .english, limit: Int = 10) {
+        self.model = model
+        self.limit = limit
+        _direction = State(initialValue: direction)
+    }
+
     private var items: [VocabularySense] { model.items }
     @State private var session = UUID()
     @Environment(\.dismiss) private var dismiss
@@ -45,7 +53,7 @@ struct QuizView: View {
             }
             .labelsHidden().pickerStyle(.segmented)
             .onChange(of: direction) { round = nil }
-            Text("Tối đa 10 câu từ thư viện. Ưu tiên từ đang học lại, đến hạn và từ khó.")
+            Text("Tối đa \(limit) câu từ thư viện. Ưu tiên từ đang học lại, đến hạn và từ khó.")
             Text("Kết quả không thay đổi lịch ôn.").foregroundStyle(.secondary)
             if round != nil || items.count < 4 {
                 Label("Cần ít nhất 4 đáp án khác nhau. Hãy thêm từ hoặc đổi chiều luyện tập.",
@@ -125,6 +133,6 @@ struct QuizView: View {
 
     private func start() {
         session = UUID()
-        round = VocabularyQuiz(items: items, direction: direction)
+        round = VocabularyQuiz(items: items, direction: direction, limit: limit)
     }
 }

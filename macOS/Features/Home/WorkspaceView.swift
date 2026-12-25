@@ -178,6 +178,9 @@ struct WorkspaceView: View {
             .background(Color(red: 0.05, green: 0.23, blue: 0.26), in: RoundedRectangle(cornerRadius: 18))
         Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
             .sheet(isPresented: $notebook) { MistakeNotebook(model: app.library) }
+        if !items.isEmpty {
+            DailyLearningView(model: app.library, now: now, target: target) { navigate(.review) }
+        }
         HStack(spacing: 14) {
             metric("Từ đã lưu", "book.closed", .teal, Set(items.map(\.entry.id)).count)
             metric("Nghĩa", "text.quote", .indigo, items.count)
