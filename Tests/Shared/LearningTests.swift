@@ -44,3 +44,29 @@ import Testing
     try await reopened.delete(senseID: id)
     #expect(try await reopened.learningHistory().attempts.isEmpty)
 }
+
+@Test func dailyPlanAdaptsAndResetsWithoutLosingMistakes() {
+    let date = Date(timeIntervalSince1970: 1700000000)
+    let tomorrow = date.addingTimeInterval(86400)
+    let cards = (0..<4).map { i in
+        let word = DictionaryEntry(lemma: "term \(i)", part: "", ipa: "", meanings: ["nghĩa \(i)"], definitions: [])
+        return VocabularySense(id: UUID(), entry: VocabularyEntry(id: UUID(), lemma: word.lemma,
+            favorite: false, created: date, updated: date), explanation: word.card(word.meanings[0]), contexts: [])
+    }
+    let bad = LearningAttempt(senseID: cards[0].id, date: date, kind: .quiz, correct: false)
+    let typed = LearningAttempt(senseID: cards[1].id, date: date, kind: .writing, correct: true)
+    let retried = LearningAttempt(senseID: cards[0].id, date: date.addingTimeInterval(1), kind: .retry, correct: true, session: UUID())
+    func plan(_ items: [VocabularySense], _ date: Date, _ events: [LearningAttempt]) -> DailyLearningPlan {
+        DailyLearningPlan(items: items, activity: nil, history: LearningHistory(events), now: date,
+                          newTarget: 10, quizTarget: 10, writingTarget: 5, retryTarget: 3)
+    }
+    #expect(plan([], date, []).missions.isEmpty)
+    #expect(plan([cards[0]], date, []).missions.map(\.id) == [.fresh, .writing])
+    let today = plan(cards, date, [bad, typed, typed, retried])
+    #expect(today.missions.map(\.target) == [4, 4, 4, 1])
+    #expect(today.missions.map(\.done) == [0, 1, 1, 1])
+    #expect(today.writing.count == 3 && today.retry.isEmpty)
+    let next = plan(cards, tomorrow, [bad, typed, retried])
+    #expect(next.missions.allSatisfy { $0.done == 0 })
+    #expect(next.retry.first?.id == cards[0].id)
+}

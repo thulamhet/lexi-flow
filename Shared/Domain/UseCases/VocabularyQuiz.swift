@@ -20,7 +20,22 @@ struct VocabularyQuiz {
     var current: Question? { questions.indices.contains(index) ? questions[index] : nil }
     var score: Int { index + (selected == nil ? 0 : 1) - mistakes.count }
 
-    init(items: [VocabularySense], direction: Direction, now: Date = .now) {
+    static func capacity(_ items: [VocabularySense], direction: Direction) -> Int {
+        var known = [String: Set<String>]()
+        var answers = Set<String>()
+        for item in items {
+            let english = SaveVocabulary.key(item.entry.lemma)
+            let vietnamese = SaveVocabulary.key(item.explanation.meaningVI)
+            guard !english.isEmpty, !vietnamese.isEmpty else { continue }
+            let prompt = direction == .english ? english : vietnamese
+            let answer = direction == .english ? vietnamese : english
+            answers.insert(answer)
+            known[prompt, default: []].insert(answer)
+        }
+        return known.values.filter { answers.count - $0.count >= 3 }.count
+    }
+
+    init(items: [VocabularySense], direction: Direction, now: Date = .now, limit: Int = 10) {
         struct Pair {
             let id: UUID
             let prompt: String
@@ -51,7 +66,7 @@ struct VocabularyQuiz {
             let wrong = answers.filter { !valid.contains($0.key) }.values.shuffled().prefix(3)
             result.append(Question(id: pair.id, prompt: pair.prompt, answer: pair.answer,
                                    choices: ([pair.answer] + wrong).shuffled()))
-            if result.count == 10 { break }
+            if result.count == max(1, min(10, limit)) { break }
         }
         questions = result
     }

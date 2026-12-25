@@ -67,3 +67,10 @@ extension StudyActivity {
         return result
     }
 }
+
+extension StudyActivity {
+    func learnedBeforeToday(_ entryID: UUID, at date: Date) -> Bool {
+        guard let first = firstDays[entryID] else { return false }
+        return first < calendar.startOfDay(for: date)
+    }
+}
