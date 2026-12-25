@@ -79,7 +79,7 @@ struct CollocationView: View {
         } else {
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Tìm cụm từ hoặc nghĩa", text: $query).textFieldStyle(.plain)
+                TextField("Tìm cụm từ hoặc nghĩa", text: $query, prompt: Text("Tìm cụm từ hoặc nghĩa").foregroundColor(.primary.opacity(0.65))).textFieldStyle(.plain)
                     .autocorrectionDisabled()
                 if !query.isEmpty {
                     Button { query = "" } label: {
@@ -158,7 +158,7 @@ struct CollocationView: View {
         HStack {
             Text("Câu \(quiz.index + 1)/\(quiz.questions.count)").font(.headline.monospacedDigit())
             Spacer()
-            Text(quiz.mode.rawValue).font(.subheadline).foregroundStyle(.secondary)
+            Text(quiz.mode.rawValue).font(.subheadline).foregroundStyle(.primary.opacity(0.72))
         }
         HStack(spacing: 4) {
             ForEach(quiz.questions.indices, id: \.self) { index in
@@ -203,7 +203,7 @@ struct CollocationView: View {
                             .background(surface, in: RoundedRectangle(cornerRadius: 16))
                             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(solved || wrong ? tone : .clear, lineWidth: 2))
                             .contentShape(Rectangle())
-                    }.buttonStyle(.plain).disabled(quiz.correct != nil)
+                    }.buttonStyle(.plain).allowsHitTesting(quiz.correct == nil)
                         .accessibilityLabel(choice)
                         .accessibilityValue(solved ? "Đáp án đúng" : wrong ? "Đã chọn sai" : "")
                 }
@@ -226,6 +226,10 @@ struct CollocationView: View {
         if let correct = quiz.correct {
             let tone = correct ? accent : errorTone
             VStack(alignment: .leading, spacing: 6) {
+                if !correct {
+                    Text(quiz.mode == .verb ? "Bạn chọn “\(response)”" : "Bạn nhập “\(response)”")
+                        .font(.subheadline).foregroundStyle(.primary)
+                }
                 Label(correct ? "Chính xác!" : "Cụm từ cần nhớ", systemImage: correct ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill")
                     .font(.subheadline.bold()).foregroundStyle(tone)
                 HStack {

@@ -37,6 +37,7 @@ final class CollocationUITests: XCTestCase {
         app.buttons["Chọn động từ"].tap()
         XCTAssertTrue(app.staticTexts["Câu 1/1"].waitForExistence(timeout: 4))
         app.buttons["do"].tap()
+        XCTAssertTrue(app.staticTexts["Bạn chọn “do”"].waitForExistence(timeout: 4))
         app.buttons["Xem kết quả"].tap()
         XCTAssertTrue(app.staticTexts["0/1"].waitForExistence(timeout: 4))
         app.buttons["Luyện lại câu sai"].tap()
