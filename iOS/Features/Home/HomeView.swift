@@ -20,9 +20,10 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         Button { lookingUp = true } label: {
                             Label("Tra từ hoặc cụm từ tiếng Anh", systemImage: "magnifyingglass")
+                                .foregroundStyle(.primary)
                                 .frame(maxWidth: .infinity, alignment: .leading).padding()
-                                .background(.background, in: RoundedRectangle(cornerRadius: 16))
-                        }
+                                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+                        }.buttonStyle(.plain)
                         HStack {
                             Text(now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "vi_VN"))).capitalized)
                                 .foregroundStyle(.secondary)
@@ -82,7 +83,7 @@ struct HomeView: View {
                                         WordRowView(item: item)
                                         Spacer()
                                         Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
-                                    }.padding().background(.background, in: RoundedRectangle(cornerRadius: 16))
+                                    }.padding().background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
                                 }.buttonStyle(.plain)
                             }
                         }
