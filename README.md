@@ -40,6 +40,14 @@ Any FSRS rating keeps your streak going, including Quên and reviews of older wo
 
 Activity is calculated from review history still in the library. Deleting a meaning also deletes its ratings and may change past totals or streaks. Dates follow the Mac's current time zone.
 
+## Collocations
+
+Choose **Ôn tập → Cụm từ** on iPhone or Mac, or **Luyện tập → Cụm từ** on Mac. **Mẫu** contains 25 offline phrases with Vietnamese glosses and example sentences. Tap the speaker to listen or **Lưu cụm từ** to add a phrase and its sentence to the normal review library.
+
+**Của tôi** combines saved multi-word entries with collocations from saved explanations. To add your own, edit a meaning in the library and enter one phrase per line under **Cụm từ thường dùng**. Saving a meaning through the offline dictionary alone does not generate new collocations.
+
+**Chọn động từ** uses four options for phrases with prepared verb exercises. **Điền cả cụm** asks for the complete saved phrase, with an initial-letter pattern and a context sentence when available. Each round has up to ten questions. Review the answers or retry missed items at the end. Round results are temporary and do not change FSRS ratings or the mistake notebook.
+
 ## Multiple-choice practice
 
 Open **Ôn tập → Trắc nghiệm** on iPhone or Mac. On Mac, quizzes are also available under **Luyện tập**. Pick English to Vietnamese or Vietnamese to English. Each round uses up to ten prompts from your library, prioritizing cards in relearning, due cards and high FSRS difficulty. Each question needs three distinct incorrect options. LexiFlow excludes other saved answers for the same prompt, so a small library may need more words before a round is available.
