@@ -22,10 +22,12 @@ struct CollocationView: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 if round != nil {
-                    Button("Danh sách", systemImage: "chevron.backward") {
+                    Button {
                         speaker.stop()
                         round = nil
-                    }.labelStyle(.iconOnly).frame(minWidth: 36, minHeight: 44)
+                    } label: {
+                        Image(systemName: "chevron.backward").frame(width: 44, height: 44).contentShape(Rectangle())
+                    }.accessibilityLabel("Danh sách")
                 }
                 Text("Học cụm từ").font(.system(.title2, design: .rounded, weight: .bold))
                 Spacer()
@@ -49,6 +51,7 @@ struct CollocationView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .id(round?.index)
+            footer.padding(.horizontal, 18).padding(.bottom, 12)
         }
         .background(canvas)
         .tint(accent)
@@ -85,8 +88,9 @@ struct CollocationView: View {
                 TextField("Tìm cụm từ hoặc nghĩa", text: $query).textFieldStyle(.plain)
                     .autocorrectionDisabled()
                 if !query.isEmpty {
-                    Button("Xóa tìm kiếm", systemImage: "xmark.circle.fill") { query = "" }
-                        .labelStyle(.iconOnly).buttonStyle(.plain)
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44).contentShape(Rectangle())
+                    }.accessibilityLabel("Xóa tìm kiếm").buttonStyle(.plain)
                 }
             }.padding(.horizontal, 14).frame(minHeight: 44).background(surface, in: RoundedRectangle(cornerRadius: 14))
             Text("\(visible.count) cụm từ").font(.headline).foregroundStyle(.secondary)
@@ -149,87 +153,151 @@ struct CollocationView: View {
 
     @ViewBuilder private func exercise(_ quiz: CollocationPractice, _ q: CollocationPractice.Question) -> some View {
         HStack {
-            Text("Câu \(quiz.index + 1)/\(quiz.questions.count)").bold()
+            Text("Câu \(quiz.index + 1)/\(quiz.questions.count)").font(.headline.monospacedDigit())
             Spacer()
-            Text(quiz.mode.rawValue).foregroundStyle(.secondary)
+            Text(quiz.mode.rawValue).font(.subheadline).foregroundStyle(.secondary)
         }
-        ProgressView(value: Double(quiz.index + 1), total: Double(quiz.questions.count))
-        Text(q.item.hint).foregroundStyle(.secondary)
-        if !q.prompt.isEmpty {
-            Text(q.prompt).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
-        }
+        HStack(spacing: 4) {
+            ForEach(quiz.questions.indices, id: \.self) { index in
+                Capsule().fill(index <= quiz.index ? accent : Color.secondary.opacity(0.2)).frame(height: 6)
+            }
+        }.accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(q.item.hint).font(.headline).foregroundStyle(accent)
+            if !q.prompt.isEmpty {
+                Text(q.prompt).font(.system(.title2, design: .rounded, weight: .semibold))
+                    .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+            }
+            if quiz.mode == .phrase {
+                Text(q.item.pattern).font(.body.monospaced()).foregroundStyle(.secondary)
+            }
+        }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+            .background(surface, in: RoundedRectangle(cornerRadius: 20))
         if quiz.mode == .verb {
-            ForEach(q.choices, id: \.self) { choice in
-                let solved = quiz.correct != nil && choice == q.answer
-                let wrong = quiz.correct == false && choice == response
-                Button {
-                    guard round?.current?.item.id == q.item.id, round?.correct == nil else { return }
-                    response = choice
-                    round?.check(choice)
-                } label: {
-                    HStack {
-                        Image(systemName: solved ? "checkmark.circle.fill" : wrong ? "xmark.circle.fill" : "circle")
-                            .foregroundStyle(solved ? Color.teal : wrong ? .orange : .secondary)
-                        Text(choice)
-                        Spacer()
-                    }.padding(12).background(.quaternary, in: RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
-                }.buttonStyle(.plain).disabled(quiz.correct != nil)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 12) {
+                ForEach(q.choices.indices, id: \.self) { index in
+                    let choice = q.choices[index]
+                    let solved = quiz.correct != nil && choice == q.answer
+                    let wrong = quiz.correct == false && choice == response
+                    let tone = wrong ? errorTone : accent
+                    Button {
+                        guard round?.current?.item.id == q.item.id, round?.correct == nil else { return }
+                        response = choice
+                        round?.check(choice)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Group {
+                                if solved || wrong {
+                                    Image(systemName: solved ? "checkmark" : "xmark")
+                                } else {
+                                    Text(["A", "B", "C", "D"][index])
+                                }
+                            }.font(.footnote.bold()).frame(width: 28, height: 28)
+                                .foregroundStyle(tone).background(tone.opacity(0.12), in: Circle())
+                            Text(choice).font(.headline)
+                            Spacer(minLength: 0)
+                        }.padding(12).frame(minHeight: 60)
+                            .background(surface, in: RoundedRectangle(cornerRadius: 16))
+                            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(solved || wrong ? tone : .clear, lineWidth: 2))
+                            .contentShape(Rectangle())
+                    }.buttonStyle(.plain).disabled(quiz.correct != nil)
+                        .accessibilityLabel(choice)
+                        .accessibilityValue(solved ? "Đáp án đúng" : wrong ? "Đã chọn sai" : "")
+                }
             }
         } else {
-            Text(q.item.pattern).font(.body.monospaced()).foregroundStyle(.secondary)
-            TextField("Nhập cả cụm từ", text: $response)
-                .textFieldStyle(.roundedBorder).controlSize(.large).autocorrectionDisabled()
-                #if os(iOS)
-                .textInputAutocapitalization(.never)
-                #endif
-                .focused($focused).disabled(quiz.correct != nil)
-                .onSubmit(check).onAppear { focused = true }
-            if quiz.correct == nil {
-                action("Kiểm tra", run: check).disabled(Collocation.key(response).isEmpty)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Câu trả lời").font(.subheadline.bold())
+                TextField("Nhập cả cụm từ", text: $response)
+                    .textFieldStyle(.plain).padding(14)
+                    .background(surface, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(focused ? accent : .secondary.opacity(0.35)))
+                    .autocorrectionDisabled()
+                    #if os(iOS)
+                    .textInputAutocapitalization(.never).submitLabel(.done)
+                    #endif
+                    .focused($focused).disabled(quiz.correct != nil)
+                    .onSubmit(check).onAppear { focused = true }
             }
         }
         if let correct = quiz.correct {
-            Label(correct ? "Chính xác!" : "Cụm từ cần nhớ", systemImage: correct ? "checkmark.circle" : "xmark.circle")
-                .foregroundStyle(correct ? Color.teal : .orange)
-            HStack {
-                Text(q.item.phrase).font(.title3.bold())
-                Spacer()
-                listen(q.item)
-            }
-            if !q.item.example.isEmpty { Text(q.item.example) }
-            action(quiz.index + 1 == quiz.questions.count ? "Xem kết quả" : "Câu tiếp theo") {
-                speaker.stop()
-                response = ""
-                round?.advance()
+            let tone = correct ? accent : errorTone
+            VStack(alignment: .leading, spacing: 6) {
+                Label(correct ? "Chính xác!" : "Cụm từ cần nhớ", systemImage: correct ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill")
+                    .font(.subheadline.bold()).foregroundStyle(tone)
+                HStack {
+                    Text(q.item.phrase).font(.title3.bold())
+                    Spacer()
+                    listen(q.item)
+                }
+                if !q.item.example.isEmpty { example(q.item).lineSpacing(3) }
+            }.padding(16).background(tone.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+        }
+    }
+
+    private var errorTone: Color {
+        scheme == .dark ? Color.orange : Color(red: 0.61, green: 0.25, blue: 0.04)
+    }
+
+    @ViewBuilder private var footer: some View {
+        if let quiz = round, quiz.current != nil {
+            if quiz.correct != nil {
+                action(quiz.index + 1 == quiz.questions.count ? "Xem kết quả" : "Câu tiếp theo") {
+                    speaker.stop()
+                    response = ""
+                    round?.advance()
+                }
+            } else if quiz.mode == .phrase {
+                action("Kiểm tra", run: check).disabled(Collocation.key(response).isEmpty)
             }
         }
     }
 
     @ViewBuilder private func results(_ quiz: CollocationPractice) -> some View {
-        Text("\(quiz.questions.count - quiz.missed.count)/\(quiz.questions.count) câu đúng").font(.largeTitle.bold())
+        let total = quiz.questions.count
+        let score = total - quiz.missed.count
+        VStack(spacing: 14) {
+            ZStack {
+                Circle().stroke(accent.opacity(0.14), lineWidth: 10)
+                Circle().trim(from: 0, to: Double(score) / Double(total))
+                    .stroke(accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text("\(score)/\(total)").font(.system(.title, design: .rounded, weight: .bold)).minimumScaleFactor(0.6)
+            }.frame(width: 110, height: 110).padding(8)
+            Text(score == total ? "Đúng tất cả!" : "Hoàn thành lượt luyện").font(.title3.bold())
+            Text("\(score) câu đúng · \(quiz.missed.count) câu sai").foregroundStyle(.secondary)
+        }.padding(20).frame(maxWidth: .infinity).background(surface, in: RoundedRectangle(cornerRadius: 20))
         if !quiz.missed.isEmpty {
             action("Luyện lại câu sai") { start(quiz.missed, mode: quiz.mode) }
-            ForEach(quiz.missed) { item in
-                Text(item.phrase).bold()
-                Text(item.hint).foregroundStyle(.secondary)
-                Divider()
-            }
         }
-        action("Làm lượt mới") {
+        Button("Làm lượt mới") {
             start(personal ? Collocation.personal(model.items) : Collocation.examples, mode: quiz.mode)
+        }.buttonStyle(.bordered).controlSize(.large).frame(maxWidth: .infinity)
+        ForEach(quiz.missed) { item in
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text(item.phrase).font(.headline)
+                    Spacer()
+                    listen(item)
+                }
+                Text(item.hint).foregroundStyle(.secondary)
+                if !item.example.isEmpty { example(item) }
+            }.padding(16).background(surface, in: RoundedRectangle(cornerRadius: 16))
         }
     }
 
     private func action(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) { Text(title).frame(maxWidth: .infinity) }
+        Button(action: run) { Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: 26) }
             .buttonStyle(.borderedProminent).controlSize(.large)
+            .tint(Color(red: 0.02, green: 0.38, blue: 0.36)).foregroundStyle(.white)
     }
 
     private func listen(_ card: Collocation) -> some View {
-        Button("Nghe", systemImage: "speaker.wave.2") { speaker.play(card.phrase) }
-            .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(accent)
-            .frame(width: 36, height: 36).background(accent.opacity(0.1), in: Circle())
-            .frame(width: 44, height: 44)
+        Button { speaker.play(card.phrase) } label: {
+            Image(systemName: "speaker.wave.2.fill").foregroundStyle(accent)
+                .frame(width: 36, height: 36).background(accent.opacity(0.1), in: Circle())
+                .frame(width: 44, height: 44).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel("Nghe " + card.phrase)
     }
 
     private func start(_ cards: [Collocation], mode: CollocationPractice.Mode) {
