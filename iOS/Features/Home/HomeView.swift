@@ -4,6 +4,7 @@ struct HomeView: View {
     let model: LibraryViewModel
     let target: Int
     @Binding var tab: MobileTab
+    @State private var notebook = false
     @State private var lookingUp = false
     @State private var adding = false
     @State private var path = [UUID]()
@@ -60,6 +61,8 @@ struct HomeView: View {
                             }
                         }.padding(22).foregroundStyle(.white)
                             .background(LinearGradient(colors: [Color(red: 0.02, green: 0.25, blue: 0.26), AppColors.accent], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 26))
+                        Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
+                            .sheet(isPresented: $notebook) { MistakeNotebook(model: model) }
                         if let failure = model.failure { ErrorMessage(message: failure) }
                         if ready == 0, let next = queue.next {
                             Text("Lần ôn tiếp theo \(next.formatted())").foregroundStyle(.secondary)

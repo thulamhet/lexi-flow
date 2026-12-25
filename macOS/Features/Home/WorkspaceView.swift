@@ -25,6 +25,7 @@ enum WorkspacePage: String, CaseIterable {
 struct WorkspaceView: View {
     @State private var showingQuiz = false
     @Bindable var app: AppCoordinator
+    @State private var notebook = false
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
     @State private var now = Date()
 
@@ -175,6 +176,8 @@ struct WorkspaceView: View {
             }
         }.padding(26).foregroundStyle(.white).environment(\.colorScheme, .dark)
             .background(Color(red: 0.05, green: 0.23, blue: 0.26), in: RoundedRectangle(cornerRadius: 18))
+        Button("Sổ tay lỗi sai", systemImage: "book.closed") { notebook = true }
+            .sheet(isPresented: $notebook) { MistakeNotebook(model: app.library) }
         HStack(spacing: 14) {
             metric("Từ đã lưu", "book.closed", .teal, Set(items.map(\.entry.id)).count)
             metric("Nghĩa", "text.quote", .indigo, items.count)

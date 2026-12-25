@@ -77,3 +77,24 @@ struct LearningHistory: Sendable {
         }
     }
 }
+
+extension LearningHistory {
+    func recentErrorCount(at date: Date, calendar: Calendar = .current) -> Int {
+        let start = calendar.date(byAdding: .day, value: -6, to: calendar.startOfDay(for: date)) ?? date
+        return attempts.filter { !$0.correct && $0.date >= start && $0.date <= date }.count
+    }
+
+    var confusions: [(pair: String, count: Int)] {
+        var counts = [String: Int]()
+        for event in attempts where event.kind == .quiz && !event.correct {
+            let pair = [event.response, event.expected].sorted().joined(separator: " ↔ ")
+            counts[pair, default: 0] += 1
+        }
+        var results: [(pair: String, count: Int)] = counts.map { ($0.key, $0.value) }
+        results.sort { a, b in
+            if a.count != b.count { return a.count > b.count }
+            return a.pair < b.pair
+        }
+        return Array(results.prefix(5))
+    }
+}
