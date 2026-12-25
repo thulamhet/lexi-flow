@@ -24,9 +24,17 @@ See [project layout](Docs/ARCHITECTURE.md#project-layout) for source and test me
 
 Open the book menu → **Mở LexiFlow** for the overview or **Thư viện từ vựng** for direct access. If the menu icon is hidden, open the running app again from Finder to show the overview. Click a recent meaning or an IELTS topic to browse the library. **Luyện tập** checks typed English against the saved lemma. Each practice session samples up to ten saved meanings and leaves the review schedule unchanged.
 
+## Daily learning and mistake notebook
+
+On iPhone open **Trang chủ**, or on Mac open **Tổng quan**. **Kế hoạch hôm nay** shows due reviews, new words, multiple-choice questions, writing and mistake retries when available. Tap an unfinished task or choose **Tiếp tục học**. Both review tasks open the existing FSRS queue, with due cards first. The plan counts previously studied cards once per day, even if FSRS schedules another repetition. A quiz choice counts as one question. Writing and retries count distinct meanings attempted that day, regardless of correctness.
+
+In **Cài đặt**, choose a new-word goal and practice targets. Defaults are 10 new words, 10 quiz answers, 5 written responses and 3 mistake retries. Set a practice target to zero to hide it. Targets stay on each device and are capped by available cards. Progress is recalculated from stored events using the local calendar. When private iCloud sync is enabled on both devices, imported history contributes to the current plan. An unfinished screen or quiz round does not transfer.
+
+Open **Sổ tay lỗi sai** for unresolved or resolved meanings, the last seven days of errors, frequent quiz confusions and the ten most frequently missed meanings. Expanding a repeated error shows previous responses. **Luyện lại lỗi sai** asks you to type the English word from its Vietnamese meaning. A meaning is resolved after three successful sessions in a row. A new error reopens it. Each quiz, writing or retry round is a session. Regular flashcard and cloze successes count at most once per day. An incorrect cloze followed by **Quên** counts as one error. Earlier **Quên** ratings are included, but practice answers from before this version cannot be recovered.
+
 ## Daily goal and streak
 
-Open **Cài đặt → Mục tiêu hằng ngày** or click the progress ring on **Tổng quan**. This Mac starts with a goal of 10 new words per day, adjustable from 1 to 100. The first FSRS rating for a word counts once across its meanings. Saving a word, revealing an answer or doing typing practice does not add progress. You can continue past the goal.
+Open **Cài đặt → Mục tiêu hằng ngày** or click the progress ring on **Tổng quan**. This Mac starts with a goal of 10 new words per day, adjustable from 1 to 100. The first FSRS rating for a word counts once across its meanings. Saving a word, revealing an answer or doing typing practice does not add new-word progress. You can continue past the goal.
 
 Any FSRS rating keeps your streak going, including Quên and reviews of older words. Yesterday's streak remains active until the end of today. Missing a whole local day resets it. **Thống kê** shows the current and longest streaks. Hover over a day in the 20-week calendar to see ratings and new words. The seven-day bar chart counts words saved.
 
@@ -36,7 +44,7 @@ Activity is calculated from review history still in the library. Deleting a mean
 
 Open **Ôn tập → Trắc nghiệm** on iPhone or Mac. On Mac, quizzes are also available under **Luyện tập**. Pick English to Vietnamese or Vietnamese to English. Each round uses up to ten prompts from your library, prioritizing cards in relearning, due cards and high FSRS difficulty. Each question needs three distinct incorrect options. LexiFlow excludes other saved answers for the same prompt, so a small library may need more words before a round is available.
 
-Check the correct answer after each choice and review missed prompts at the end. Scores last for the current round only. Quizzes do not change FSRS scheduling, daily goals or streaks.
+Check the correct answer after each choice and review missed prompts at the end. The score is shown for the current round. Each answer contributes to daily quiz progress and the mistake notebook. Quiz answers do not change FSRS scheduling or streaks.
 
 ## Spaced repetition
 
@@ -68,6 +76,8 @@ On macOS 26+ with Apple Intelligence enabled and Vietnamese support, choose AI �
 Automatic capture applies to Edge, Chrome, Safari, TextEdit, Preview and 360Chrome. Disable it or exclude apps in the menu. Context depends on the source. Without a reliable sentence, the panel indicates that it uses the common meaning. A cold model may take longer to answer.
 
 ## Privacy
+
+Practice history includes the selected or typed answer, expected answer, result, session identifier, date and related meaning. SwiftData stores these locally and includes them in private iCloud sync when enabled. Deleting the meaning removes its practice history. The new CloudKit schema includes PracticeRecord and the optional ReviewRecord.linkedAttempt field. Verify these changes in the development container before deploying the schema to production.
 
 The Ollama provider sends the selection and optional sentence to Ollama on 127.0.0.1. Apple Intelligence uses the on-device system model. Use a trusted local server and local models. It skips cloud tags and HTTP redirects. Up to 100 successful lookups are cached in RAM until eviction or quit. Avoid sensitive pages. Clipboard fallback is off on every launch. It simulates Copy and can affect Universal Clipboard. Restoration is best effort. Concurrent changes, app switches and timeouts can cause clipboard data loss.
 
@@ -105,7 +115,7 @@ Saved explanations, selection, source app identifier, optional sentence and time
 
 Sync is off by default. Debug and Release builds use automatic development signing with team `TJXGBYQSW8` and `LexiFlow.entitlements`. The app ID needs iCloud and Push Notifications, with the container `iCloud.com.nguyencongthu.lexiflow` attached. For a local-only build with a Personal Team, override `DEVELOPMENT_TEAM` and clear `CODE_SIGN_ENTITLEMENTS`. If the team uses a different container, update both the entitlement and LibrarySync.identifier. Use the development CloudKit environment on both Macs.
 
-In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. The daily target stays on each Mac. Turning sync off takes effect after relaunch and does not erase the cloud copy. Use **Kiểm tra tài khoản** to check whether iCloud is available. This button does not force a transfer. Settings shows current operations, transfer errors and the most recent successful import and export observed by this installation. A successful operation can cover an empty batch. To verify a specific change, look for it on the other Mac.
+In **Cài đặt → iCloud**, enable sync and quit and reopen LexiFlow. The existing library, including saved source text, application identifiers, favorites and ratings, can then upload to the private database. Deletions propagate. Daily targets stay on each device. Turning sync off takes effect after relaunch and does not erase the cloud copy. Use **Kiểm tra tài khoản** to check whether iCloud is available. This button does not force a transfer. Settings shows current operations, transfer errors and the most recent successful import and export observed by this installation. A successful operation can cover an empty batch. To verify a specific change, look for it on the other Mac.
 
 Matching normalized lemmas, parts of speech and Vietnamese glosses share one card. Distinct contexts and rating events from both devices contribute to it. Editing or deleting that card affects all matching copies currently present. Other meanings stay separate.
 
