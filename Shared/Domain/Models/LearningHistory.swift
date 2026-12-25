@@ -45,7 +45,13 @@ struct LearningHistory: Sendable {
         var seen = Set<UUID>()
         let ordered = events.sorted { ($0.date, $0.id.uuidString) < ($1.date, $1.id.uuidString) }
             .filter { seen.insert($0.id).inserted }
-        attempts = ordered.filter { !($0.linkedAttempt.map(seen.contains) ?? false) }
+        let cloze = Dictionary(uniqueKeysWithValues: ordered.filter { $0.kind == .cloze }.map { ($0.id, $0) })
+        attempts = ordered.filter { event in
+            guard let linked = event.linkedAttempt, let answer = cloze[linked], answer.senseID == event.senseID else {
+                return true
+            }
+            return answer.correct && !event.correct
+        }
         var records = [UUID: LearningMistake]()
         var sessions = [UUID: Set<UUID>]()
         var days = [UUID: Date]()

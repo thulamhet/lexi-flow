@@ -95,3 +95,23 @@ import Testing
     #expect(plan().next == nil)
     #expect(plan().missions.first?.done == 1)
 }
+
+@Test func correctSpellingDoesNotHideAnExplicitForgottenRating() {
+    let id = UUID()
+    let answer = LearningAttempt(senseID: id, kind: .cloze, correct: true)
+    let grade = LearningAttempt(senseID: id, kind: .flash, correct: false, linkedAttempt: answer.id)
+    let history = LearningHistory([grade, answer, grade])
+    #expect(history.mistakes.first?.count == 1)
+    #expect(history.mistakes.first?.last.kind == .flash)
+}
+
+@Test func historyCombinesConfusionsAndLimitsWeeklyCounts() {
+    let date = Date(timeIntervalSince1970: 1700000000)
+    let first = LearningAttempt(senseID: UUID(), date: date, kind: .quiz, correct: false,
+                                response: "weather", expected: "whether")
+    let second = LearningAttempt(senseID: UUID(), date: date.addingTimeInterval(-8 * 86400), kind: .quiz,
+                                 correct: false, response: "whether", expected: "weather")
+    let history = LearningHistory([first, second, first])
+    #expect(history.recentErrorCount(at: date) == 1)
+    #expect(history.confusions.first?.count == 2)
+}

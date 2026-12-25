@@ -12,6 +12,7 @@ struct MistakeNotebook: View {
         let all = history.mistakes
         let active = all.filter { !$0.resolved }
         let filtered = filter == 0 ? all : all.filter { $0.resolved == (filter == 2) }
+        let errors = Dictionary(grouping: history.attempts.filter { !$0.correct }, by: \.senseID)
         let cards = Dictionary(uniqueKeysWithValues: model.items.map { ($0.id, $0) })
         VStack(spacing: 12) {
             HStack {
@@ -48,7 +49,7 @@ struct MistakeNotebook: View {
                         Toggle("10 từ hay sai nhất", isOn: $limitToTop)
                         ForEach(Array(filtered.prefix(limitToTop ? 10 : filtered.count))) { mistake in
                             if let card = cards[mistake.id] {
-                                row(card, mistake)
+                                row(card, mistake, errors: errors[mistake.id] ?? [])
                             }
                         }
                     }
@@ -69,7 +70,7 @@ struct MistakeNotebook: View {
         #endif
     }
 
-    private func row(_ card: VocabularySense, _ mistake: LearningMistake) -> some View {
+    private func row(_ card: VocabularySense, _ mistake: LearningMistake, errors: [LearningAttempt]) -> some View {
         let last = mistake.last
         return VStack(alignment: .leading, spacing: 5) {
             HStack {
@@ -83,10 +84,36 @@ struct MistakeNotebook: View {
                 Text("Đáp án: \(last.expected)")
             }
             HStack {
-                Text(last.date, style: .relative)
+                Text(last.kind.title)
+                Text(last.date, format: .dateTime.day().month().hour().minute().locale(Locale(identifier: "vi_VN")))
                 Spacer()
                 Text(mistake.resolved ? "Đã khắc phục" : "Đúng \(mistake.streak)/3 buổi")
             }.font(.caption).foregroundStyle(.secondary)
+            if errors.count > 1 {
+                DisclosureGroup("Lịch sử lỗi sai") {
+                    ForEach(errors.reversed()) { error in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(error.kind.title).bold()
+                            Text(error.date, format: .dateTime.day().month().year().hour().minute().locale(Locale(identifier: "vi_VN")))
+                            if !error.expected.isEmpty {
+                                Text("\(error.response) → \(error.expected)")
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
+                    }
+                }.font(.callout)
+            }
         }.padding(.vertical, 6)
+    }
+}
+
+private extension LearningAttempt.Kind {
+    var title: String {
+        switch self {
+        case .flash: "Thẻ từ"
+        case .quiz: "Trắc nghiệm"
+        case .cloze: "Điền từ"
+        case .writing: "Luyện viết"
+        case .retry: "Luyện lại"
+        }
     }
 }
