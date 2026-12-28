@@ -172,14 +172,36 @@ struct LookupView: View {
             }.font(.callout.bold())
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    savedRows
                     ForEach(result.entries.indices, id: \.self) { index in
                         let entry = result.entries[index]
-                        Text(verbatim: [entry.lemma, entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
-                            .font(.callout).foregroundStyle(LookupInk.detail)
-                        ForEach(entry.meanings.indices, id: \.self) { i in
-                            DictionaryRow(library: library, selection: selection, entry: entry, meaning: entry.meanings[i])
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 8) {
+                                if entry.lemma.lowercased() != selection.text.lowercased() {
+                                    Text(verbatim: entry.lemma).font(.headline)
+                                }
+                                if !entry.part.isEmpty {
+                                    Text(verbatim: entry.part).font(.callout.bold())
+                                        .foregroundStyle(LookupInk.accent)
+                                        .padding(.horizontal, 8).padding(.vertical, 3)
+                                        .background(LookupInk.inset, in: Capsule())
+                                }
+                                Text(verbatim: entry.ipa).font(.body).foregroundStyle(LookupInk.detail)
+                            }
+                            ForEach(entry.meanings.indices, id: \.self) { i in
+                                if i > 0 { Divider().padding(.leading, 25) }
+                                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                    Text(String(i + 1)).monospacedDigit().font(.callout.bold())
+                                        .foregroundStyle(LookupInk.detail).frame(minWidth: 18)
+                                    DictionaryRow(library: library, selection: selection, entry: entry, meaning: entry.meanings[i])
+                                }
+                            }
                         }
+                        if index + 1 < result.entries.count { Divider() }
+                    }
+                    if !saved.isEmpty {
+                        DisclosureGroup("Trong thư viện (\(saved.count))") {
+                            savedRows.padding(.top, 6)
+                        }.font(.callout.bold())
                     }
                     source
                     if let value = result.explanation {
@@ -214,7 +236,7 @@ struct LookupView: View {
                 Divider()
                 Group {
                     if let value = result.explanation {
-                        SaveButton(library: library, selection: selection, entry: value, title: "Lưu giải thích AI")
+                        SaveButton(library: library, selection: selection, entry: value, isSupplement: true)
                     } else if let message = result.failure {
                         Text(message).font(.caption).foregroundStyle(LookupInk.detail).lineLimit(2)
                     } else {
@@ -226,9 +248,16 @@ struct LookupView: View {
     }
 
     private var source: some View {
-        Text(verbatim: selection.sentence ?? "Không có câu gốc · Nghĩa phổ biến")
-            .font(.callout).foregroundStyle(LookupInk.detail).lineLimit(4)
-            .padding(.leading, 10).overlay(alignment: .leading) { Capsule().fill(LookupInk.accent).frame(width: 3) }
+        Group {
+            if let sentence = selection.sentence, !sentence.isEmpty {
+                Text(verbatim: sentence).font(.body).lineSpacing(3).lineLimit(4)
+                    .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(LookupInk.inset, in: RoundedRectangle(cornerRadius: 9))
+                    .help(sentence)
+            } else {
+                Text("Nghĩa phổ biến · Không có câu gốc").font(.callout)
+            }
+        }.foregroundStyle(LookupInk.detail)
     }
 
     private func progress(_ label: String) -> some View {
@@ -251,7 +280,8 @@ private struct DictionaryRow: View {
 
     var body: some View {
         HStack {
-            Text(verbatim: meaning).font(.system(.body, weight: .semibold)).foregroundStyle(LookupInk.text)
+            Text(verbatim: meaning).font(.title3.weight(.medium)).foregroundStyle(LookupInk.text)
+                .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
             Spacer()
             Button {
                 saving = true
@@ -278,7 +308,7 @@ private struct SaveButton: View {
     let library: LibraryViewModel
     let selection: CapturedText
     let entry: Explanation
-    var title = "Lưu từ"
+    var isSupplement = false
     enum Status { case idle, saving, saved, failed }
     @State private var status = Status.idle
 
@@ -296,13 +326,13 @@ private struct SaveButton: View {
                 }
             } label: {
                 switch status {
-                case .idle: Label(title, systemImage: "bookmark")
+                case .idle: Label(isSupplement ? "Lưu giải thích AI" : "Lưu từ", systemImage: "bookmark")
                 case .saving: Text("Đang lưu…")
                 case .saved: Label("Đã lưu", systemImage: "checkmark")
                 case .failed: Text("Thử lại")
                 }
             }
-            .buttonStyle(LookupButtonStyle(prominent: title == "Lưu từ"))
+            .buttonStyle(LookupButtonStyle(prominent: !isSupplement))
             .disabled(status == .saving || status == .saved)
             .help("Lưu nghĩa, ví dụ, câu gốc và ứng dụng nguồn trên máy")
         }
