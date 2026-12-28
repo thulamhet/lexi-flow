@@ -112,6 +112,7 @@ targets:
     sources:
       - TranslationExtension
       - iOS/Features/Lookup/AppleExplanationView.swift
+      - iOS/Features/Lookup/GeminiVocabulary.swift
       - Shared/Data/AI/AppleVocabulary.swift
       - Shared/Data/AI/MemoryCache.swift
       - Shared/Domain/UseCases/LookupVocabulary.swift
