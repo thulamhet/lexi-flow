@@ -8,6 +8,8 @@ struct LookupView: View {
     let close: () -> Void
     let openSense: (UUID) -> Void
     @State private var saved: [SavedMeaning] = []
+    @State private var savingAll = false
+    @State private var batchFailed = false
 
     private struct Request: Equatable {
         let lemmas: [String]
@@ -140,18 +142,40 @@ struct LookupView: View {
                         ExplanationDetails(entry: value)
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
-            }.frame(height: result.offline ? 190 : 290)
+            }.frame(height: result.offline ? 190 : 290).disabled(savingAll)
+            Button {
+                guard !savingAll else { return }
+                savingAll = true
+                batchFailed = false
+                Task {
+                    do {
+                        try await library.saveAllMeanings(result.entries, selection: selection)
+                        close()
+                    } catch {
+                        batchFailed = true
+                        savingAll = false
+                    }
+                }
+            } label: {
+                Label(savingAll ? "Đang lưu…" : batchFailed ? "Lưu thất bại · Thử lại" : "Lưu tất cả nghĩa",
+                      systemImage: batchFailed ? "arrow.clockwise" : "bookmark.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(savingAll || !result.entries.contains { !$0.meanings.isEmpty })
+            .help("Lưu tất cả nghĩa từ điển kèm câu gốc rồi đóng bảng tra")
             if !result.offline {
                 Divider()
                 Group {
                     if let value = result.explanation {
-                        SaveButton(library: library, selection: selection, entry: value)
+                        SaveButton(library: library, selection: selection, entry: value, title: "Lưu giải thích AI")
                     } else if let message = result.failure {
                         Text(message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                     } else {
                         progress("Đang tải ví dụ và cách dùng…")
                     }
-                }.frame(height: 32)
+                }.frame(height: 32).disabled(savingAll)
             }
         }
     }
@@ -208,6 +232,7 @@ private struct SaveButton: View {
     let library: LibraryViewModel
     let selection: CapturedText
     let entry: Explanation
+    var title = "Lưu từ"
     enum Status { case idle, saving, saved, failed }
     @State private var status = Status.idle
 
@@ -225,7 +250,7 @@ private struct SaveButton: View {
                 }
             } label: {
                 switch status {
-                case .idle: Label("Lưu từ", systemImage: "bookmark")
+                case .idle: Label(title, systemImage: "bookmark")
                 case .saving: Text("Đang lưu…")
                 case .saved: Label("Đã lưu", systemImage: "checkmark")
                 case .failed: Text("Thử lại")

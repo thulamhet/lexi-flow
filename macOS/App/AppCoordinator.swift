@@ -108,7 +108,10 @@ import SwiftUI
     }
 
     private func display(_ item: CapturedText, target: Target, id: UUID) async {
-        let close = { [weak self] in self?.receive(nil) }
+        let close = { [weak self] in
+            guard let self, self.active == id else { return }
+            self.receive(nil)
+        }
         if item.text.lowercased() == "thichhoc", let credits = dictionaryCredits {
             panel.show(item, at: target.point, state: .credits(credits.summary)) { close() }
             return
