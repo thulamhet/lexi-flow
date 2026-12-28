@@ -6,7 +6,7 @@ struct ShareLookupView: View {
     @State private var entries = [DictionaryEntry]()
     @State private var message: String?
     @State private var loading = false
-    @State private var saved = false
+    @State private var saving = false
     @State private var resultTerm = ""
     let embedded: Bool
     let finish: () -> Void
@@ -65,21 +65,24 @@ struct ShareLookupView: View {
                     .disabled(!entries.contains { !$0.meanings.isEmpty })
                 }
             }
-            .disabled(saved)
+            .disabled(saving)
             .onDisappear { speaker.stop() }
             .task(id: term) { await search() }
         }
     }
 
     private func save(_ items: [SharedLookup]) {
-        guard !saved, resultTerm == SharedLookup.term(term) else { return }
-        do {
-            try SharedLookup.enqueue(items)
-            saved = true
-            speaker.stop()
-            finish()
-        } catch {
-            message = "Không lưu được từ. Hãy thử lại."
+        guard !saving, resultTerm == SharedLookup.term(term) else { return }
+        saving = true
+        speaker.stop()
+        Task {
+            do {
+                try await ExtensionVocabulary.shared.save(items)
+                finish()
+            } catch {
+                saving = false
+                message = "Không lưu được từ. Hãy thử lại."
+            }
         }
     }
 

@@ -85,12 +85,23 @@ targets:
       - WidgetShared
       - iOS/Share/SharedLookup.swift
       - Shared/Domain/Models/Vocabulary.swift
+      - Shared/Domain/Models/Library.swift
+      - Shared/Domain/Models/FSRS.swift
+      - Shared/Domain/Models/Review.swift
+      - Shared/Domain/Models/LearningHistory.swift
+      - Shared/Domain/Repositories/VocabularyRepository.swift
+      - Shared/Domain/UseCases/CaptureSelectedText.swift
+      - Shared/Domain/UseCases/SaveVocabulary.swift
+      - Shared/Domain/UseCases/SenseEdit.swift
+      - Shared/Data/Persistence/Models
+      - Shared/Data/Persistence/VocabularyStore.swift
+      - Shared/Services/CloudKit/LibrarySync.swift
       - Shared/Data/Dictionary/SQLiteDictionary.swift
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.share
       INFOPLIST_FILE: ShareExtension/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
-      CODE_SIGN_ENTITLEMENTS: Widget.entitlements
+      CODE_SIGN_ENTITLEMENTS: Lookup.entitlements
       TARGETED_DEVICE_FAMILY: "1"
       MARKETING_VERSION: "1.0"
       CURRENT_PROJECT_VERSION: "1"
@@ -101,16 +112,28 @@ targets:
     sources:
       - TranslationExtension
       - ShareExtension/ShareLookupView.swift
+      - ShareExtension/ExtensionVocabulary.swift
       - Shared/Services/Pronunciation/Pronunciation.swift
       - WidgetShared
       - iOS/Share/SharedLookup.swift
       - Shared/Domain/Models/Vocabulary.swift
+      - Shared/Domain/Models/Library.swift
+      - Shared/Domain/Models/FSRS.swift
+      - Shared/Domain/Models/Review.swift
+      - Shared/Domain/Models/LearningHistory.swift
+      - Shared/Domain/Repositories/VocabularyRepository.swift
+      - Shared/Domain/UseCases/CaptureSelectedText.swift
+      - Shared/Domain/UseCases/SaveVocabulary.swift
+      - Shared/Domain/UseCases/SenseEdit.swift
+      - Shared/Data/Persistence/Models
+      - Shared/Data/Persistence/VocabularyStore.swift
+      - Shared/Services/CloudKit/LibrarySync.swift
       - Shared/Data/Dictionary/SQLiteDictionary.swift
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.translation
       INFOPLIST_FILE: TranslationExtension/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
-      CODE_SIGN_ENTITLEMENTS: Widget.entitlements
+      CODE_SIGN_ENTITLEMENTS: Lookup.entitlements
       TARGETED_DEVICE_FAMILY: "1"
       MARKETING_VERSION: "1.0"
       CURRENT_PROJECT_VERSION: "1"
