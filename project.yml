@@ -111,6 +111,10 @@ targets:
     deploymentTarget: "18.4"
     sources:
       - TranslationExtension
+      - iOS/Features/Lookup/AppleExplanationView.swift
+      - Shared/Data/AI/AppleVocabulary.swift
+      - Shared/Data/AI/MemoryCache.swift
+      - Shared/Domain/UseCases/LookupVocabulary.swift
       - ShareExtension/ShareLookupView.swift
       - ShareExtension/ExtensionVocabulary.swift
       - Shared/Services/Pronunciation/Pronunciation.swift

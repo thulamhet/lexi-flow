@@ -18,6 +18,12 @@ private struct SelectedTextLookup: View {
         let selection = String((context.inputText ?? "").characters)
         ShareLookupView(text: selection, embedded: true) {
             context.finish(translation: nil)
+        } extra: { term, entries in
+            let request = CapturedText(text: term, source: "LexiFlow Translate", method: .manual)
+            AppleExplanationView(request: request, entries: entries) { explanation in
+                try await ExtensionVocabulary.shared.save(explanation, selection: request)
+                context.finish(translation: nil)
+            }
         }
         .id(selection)
     }

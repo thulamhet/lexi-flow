@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ShareLookupView: View {
+struct ShareLookupView<Extra: View>: View {
     @State private var speaker = Pronunciation()
     @State private var term: String
     @State private var entries = [DictionaryEntry]()
@@ -10,8 +10,11 @@ struct ShareLookupView: View {
     @State private var resultTerm = ""
     let embedded: Bool
     let finish: () -> Void
+    let extra: (String, [DictionaryEntry]) -> Extra
 
-    init(text: String, embedded: Bool = false, finish: @escaping () -> Void) {
+    init(text: String, embedded: Bool = false, finish: @escaping () -> Void,
+         @ViewBuilder extra: @escaping (String, [DictionaryEntry]) -> Extra = { _, _ in EmptyView() }) {
+        self.extra = extra
         _term = State(initialValue: SharedLookup.term(text))
         self.embedded = embedded
         self.finish = finish
@@ -24,6 +27,9 @@ struct ShareLookupView: View {
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                 if loading { ProgressView() }
                 if let message { Text(message).foregroundStyle(.secondary) }
+                if !loading, !resultTerm.isEmpty, resultTerm == SharedLookup.term(term) {
+                    extra(resultTerm, entries).id(resultTerm)
+                }
                 ForEach(entries, id: \.self) { entry in
                     Section {
                         ForEach(entry.meanings, id: \.self) { meaning in
@@ -88,6 +94,7 @@ struct ShareLookupView: View {
 
     private func search() async {
         speaker.stop()
+        resultTerm = ""
         entries = []
         message = nil
         loading = false
@@ -108,6 +115,7 @@ struct ShareLookupView: View {
             if matches.isEmpty { message = "Không tìm thấy từ. Bạn có thể sửa nội dung ở trên." }
         } catch {
             guard !Task.isCancelled else { return }
+            resultTerm = key
             message = "Không mở được từ điển."
         }
         loading = false

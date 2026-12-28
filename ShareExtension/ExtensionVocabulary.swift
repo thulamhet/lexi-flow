@@ -22,6 +22,14 @@ actor ExtensionVocabulary {
         }
     }
 
+    func save(_ explanation: Explanation, selection: CapturedText) throws {
+        let value = try explanation.validated()
+        let db = try ModelContext(container())
+        db.autosaveEnabled = false
+        try VocabularyStore.insert(value, selection: selection, into: db)
+        try db.save()
+    }
+
     private func container() throws -> ModelContainer {
         guard let root = VocabularyStore.groupRoot else { throw LookupFailure.unavailable }
         let marker = root.appendingPathComponent("LibraryStore.json")
