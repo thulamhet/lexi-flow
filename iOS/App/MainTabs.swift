@@ -37,7 +37,7 @@ struct MainTabs: View {
                     ReminderSection()
                     Section("Tra từ khi đọc sách") {
                         if #available(iOS 18.4, *) {
-                            Toggle("Ưu tiên từ vừa tra trên màn hình khóa", isOn: $recentLookups)
+                            Toggle("Ưu tiên từ vừa tra trên widget", isOn: $recentLookups)
                                 .onChange(of: recentLookups) {
                                     RecentLookups.setEnabled(recentLookups)
                                     WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)

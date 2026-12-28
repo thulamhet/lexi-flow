@@ -29,9 +29,10 @@ struct ReviewProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<ReviewEntry>) -> Void) {
         let first = current()
         var entries = [first]
-        if context.family == .accessoryRectangular {
-            let step = ReviewSnapshot.interval
-            let slot = floor(first.date.timeIntervalSince1970 / step)
+        let step = ReviewSnapshot.interval
+        let slot = floor(first.date.timeIntervalSince1970 / step)
+        let hasWords = !first.recent.pair(at: first.date, library: first.snapshot).isEmpty
+        if context.family == .accessoryRectangular || hasWords {
             for offset in 1...24 {
                 let date = Date(timeIntervalSince1970: (slot + Double(offset)) * step)
                 entries.append(ReviewEntry(date: date, snapshot: first.snapshot, recent: first.recent))
@@ -39,13 +40,7 @@ struct ReviewProvider: TimelineProvider {
             completion(Timeline(entries: entries, policy: .atEnd))
             return
         }
-        var next = first.date
-        for date in first.snapshot?.dates ?? [] where date > next {
-            next = max(date, next.addingTimeInterval(300))
-            entries.append(ReviewEntry(date: next, snapshot: first.snapshot))
-            if entries.count == 24 { break }
-        }
-        completion(Timeline(entries: entries, policy: entries.count == 24 ? .atEnd : .never))
+        completion(Timeline(entries: entries, policy: .never))
     }
 }
 
@@ -92,18 +87,48 @@ struct ReviewWidgetView: View {
         if family == .accessoryRectangular {
             LockScreenWords(entry: entry)
         } else {
-            VStack(alignment: .leading, spacing: 5) {
-                Label("LexiFlow", systemImage: "rectangle.stack.fill").font(.caption.bold()).foregroundStyle(.mint)
-                Spacer()
-                if let snapshot = entry.snapshot {
-                    Text("\(snapshot.due(at: entry.date))").font(.largeTitle.bold()).monospacedDigit()
-                    Text("Thẻ đến hạn").font(.subheadline.bold())
-                    Text("\(snapshot.fresh) thẻ mới").font(.caption).foregroundStyle(.mint)
+            let words = entry.recent.pair(at: entry.date, library: entry.snapshot)
+            let small = family == .systemSmall
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 4) {
+                    Image(systemName: "book.pages.fill")
+                    if !small { Text("LexiFlow") }
+                    Spacer(minLength: 0)
+                    if let snapshot = entry.snapshot {
+                        Text("\(snapshot.due(at: entry.date)) đến hạn").monospacedDigit()
+                        if !small { Text("· \(snapshot.fresh) thẻ mới") }
+                    } else if small {
+                        Text("LexiFlow")
+                    }
+                }
+                .font(.caption.bold()).foregroundStyle(.mint).lineLimit(1).minimumScaleFactor(0.8)
+                if words.isEmpty {
+                    Spacer()
+                    Text("Tra từ hoặc thêm từ vào LexiFlow").font(.subheadline.bold())
+                    Spacer()
                 } else {
-                    Text("Mở LexiFlow để cập nhật").font(.subheadline.bold())
+                    ForEach(words.indices, id: \.self) { index in
+                        let word = words[index]
+                        if index > 0 { Divider().overlay(.white.opacity(0.22)) }
+                        VStack(alignment: .leading, spacing: 1) {
+                            let layout = small ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                                               : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                            layout {
+                                Text(verbatim: word.lemma)
+                                    .font(.system(size: small ? 14 : 17, weight: .bold, design: .rounded))
+                                if let ipa = word.phonetic {
+                                    Text(verbatim: ipa).font(.system(size: small ? 11 : 13)).foregroundStyle(.mint)
+                                }
+                            }
+                            Text(verbatim: word.meaning).font(.system(size: small ? 12 : 14))
+                        }
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .accessibilityElement(children: .combine).privacySensitive()
+                    }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .foregroundStyle(.white)
             .containerBackground(for: .widget) { Color(red: 0.06, green: 0.16, blue: 0.23) }
         }
@@ -117,7 +142,7 @@ struct ReviewWidgetView: View {
                 .widgetURL(URL(string: "lexiflow://review"))
         }
         .configurationDisplayName("Ôn tập")
-        .description("Xem hai từ trên màn hình khóa hoặc số thẻ trên màn hình chính.")
+        .description("Xem từ, phiên âm và nghĩa trên màn hình chính và màn hình khóa.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
