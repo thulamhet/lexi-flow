@@ -1,5 +1,46 @@
 import SwiftUI
 
+private enum LookupInk {
+    static let paper = adaptive(0xFFFEFA, 0x171C1B)
+    static let inset = adaptive(0xF1F4EF, 0x242D2A)
+    static let text = adaptive(0x18221E, 0xF5F7F2)
+    static let detail = adaptive(0x485950, 0xBACBC2)
+    static let accent = adaptive(0x155C42, 0x94E7BE)
+    static let action = adaptive(0x14543E, 0xA0E7C4)
+    static let onAction = adaptive(0xFFFFFF, 0x112A20)
+
+    private static func adaptive(_ light: Int, _ dark: Int) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            let rgb = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: CGFloat(rgb >> 16) / 255,
+                           green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        })
+    }
+}
+
+private struct LookupButtonStyle: ButtonStyle {
+    var prominent = false
+    @Environment(\.isEnabled) private var enabled
+    @State private var hovering = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .padding(.horizontal, prominent ? 14 : 8)
+            .frame(minWidth: 30, minHeight: prominent ? 38 : 30)
+            .foregroundStyle(prominent ? LookupInk.onAction : LookupInk.accent)
+            .background(prominent ? LookupInk.action : LookupInk.inset, in: RoundedRectangle(cornerRadius: 9))
+            .overlay {
+                RoundedRectangle(cornerRadius: 9)
+                    .stroke(LookupInk.accent.opacity(hovering && enabled ? 0.75 : 0.14))
+            }
+            .contentShape(Rectangle())
+            .opacity(enabled ? (configuration.isPressed ? 0.76 : 1) : 0.65)
+            .onHover { hovering = $0 }
+    }
+}
+
 struct LookupView: View {
     let library: LibraryViewModel
     let selection: CapturedText
@@ -32,17 +73,20 @@ struct LookupView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 10) {
-                Text(verbatim: selection.text).font(.title2.bold()).lineLimit(2)
-                Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint) }
-                    .buttonStyle(.plain).accessibilityLabel("Nghe phát âm").help("Nghe phát âm")
+                Text(verbatim: selection.text).font(.system(.title, design: .rounded, weight: .bold)).lineLimit(2)
+                Button(action: pronounce) { Image(systemName: "speaker.wave.2.fill") }
+                    .buttonStyle(LookupButtonStyle()).accessibilityLabel("Nghe phát âm").help("Nghe phát âm")
                 Spacer()
                 if !saved.isEmpty {
                     Label("Đã lưu · \(saved.count)", systemImage: "bookmark.fill")
-                        .font(.caption.bold()).foregroundStyle(.teal).fixedSize()
+                        .font(.callout.bold()).foregroundStyle(LookupInk.accent).fixedSize()
+                        .padding(.horizontal, 9).padding(.vertical, 5)
+                        .background(LookupInk.inset, in: Capsule())
                 }
-                Button(action: close) { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                    .buttonStyle(.plain).accessibilityLabel("Đóng")
+                Button(action: close) { Image(systemName: "xmark").foregroundStyle(LookupInk.detail) }
+                    .buttonStyle(LookupButtonStyle()).accessibilityLabel("Đóng")
             }
+            Divider()
             switch state {
             case .credits(let text):
                 Text(verbatim: text).font(.callout).fixedSize(horizontal: false, vertical: true)
@@ -64,7 +108,7 @@ struct LookupView: View {
             case .failed(let message):
                 savedRows
                 source
-                Text(verbatim: message).foregroundStyle(.secondary)
+                Text(verbatim: message).foregroundStyle(LookupInk.detail)
             case .ready(let entry):
                 meaningText(entry.meaningVI)
                 ScrollView {
@@ -84,9 +128,11 @@ struct LookupView: View {
             guard !Task.isCancelled, query == request else { return }
             saved = results ?? []
         }
-        .padding(18).frame(width: 390, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(.primary.opacity(0.1)))
+        .foregroundStyle(LookupInk.text)
+        .tint(LookupInk.accent)
+        .padding(18).frame(width: 410, alignment: .leading)
+        .background(LookupInk.paper, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(LookupInk.detail.opacity(0.28)))
     }
 
     @ViewBuilder private var savedRows: some View {
@@ -100,14 +146,14 @@ struct LookupView: View {
                                 if let state = item.review {
                                     Text("\(state.count) lượt ôn · " + (state.due <= Date() ? "Đến hạn" :
                                         "Ôn tiếp " + state.due.formatted(date: .abbreviated, time: .shortened)))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(LookupInk.detail)
                                 } else {
-                                    Text("Chưa ôn").font(.caption).foregroundStyle(.secondary)
+                                    Text("Chưa ôn").font(.caption).foregroundStyle(LookupInk.detail)
                                 }
                             }
                             Spacer()
-                            Image(systemName: "arrow.up.right").foregroundStyle(.teal)
-                        }.padding(9).background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 8))
+                            Image(systemName: "arrow.up.right").foregroundStyle(LookupInk.accent)
+                        }.padding(9).background(LookupInk.inset, in: RoundedRectangle(cornerRadius: 8))
                     }.buttonStyle(.plain).help("Mở nghĩa này trong thư viện")
                 }
             }
@@ -117,11 +163,11 @@ struct LookupView: View {
     private func dictionaryBody(_ result: DictionaryResult) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label("Thích Học", systemImage: "book.closed").foregroundStyle(.secondary)
+                Label("Thích Học", systemImage: "book.closed").foregroundStyle(LookupInk.detail)
                 Spacer()
                 if let value = result.explanation?.meaningVI ?? result.preview,
                    result.entries.count > 1 || result.entries.first?.meanings.count != 1 {
-                    Text("AI · " + value).foregroundStyle(.teal).lineLimit(2).help(value)
+                    Text("AI · " + value).foregroundStyle(LookupInk.accent).lineLimit(2).help(value)
                 }
             }.font(.callout.bold())
             ScrollView {
@@ -130,7 +176,7 @@ struct LookupView: View {
                     ForEach(result.entries.indices, id: \.self) { index in
                         let entry = result.entries[index]
                         Text(verbatim: [entry.lemma, entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
-                            .font(.callout).foregroundStyle(.secondary)
+                            .font(.callout).foregroundStyle(LookupInk.detail)
                         ForEach(entry.meanings.indices, id: \.self) { i in
                             DictionaryRow(library: library, selection: selection, entry: entry, meaning: entry.meanings[i])
                         }
@@ -161,8 +207,7 @@ struct LookupView: View {
                       systemImage: batchFailed ? "arrow.clockwise" : "bookmark.fill")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(LookupButtonStyle(prominent: true))
             .disabled(savingAll || !result.entries.contains { !$0.meanings.isEmpty })
             .help("Lưu tất cả nghĩa từ điển kèm câu gốc rồi đóng bảng tra")
             if !result.offline {
@@ -171,7 +216,7 @@ struct LookupView: View {
                     if let value = result.explanation {
                         SaveButton(library: library, selection: selection, entry: value, title: "Lưu giải thích AI")
                     } else if let message = result.failure {
-                        Text(message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        Text(message).font(.caption).foregroundStyle(LookupInk.detail).lineLimit(2)
                     } else {
                         progress("Đang tải ví dụ và cách dùng…")
                     }
@@ -182,16 +227,16 @@ struct LookupView: View {
 
     private var source: some View {
         Text(verbatim: selection.sentence ?? "Không có câu gốc · Nghĩa phổ biến")
-            .font(.callout).foregroundStyle(.secondary).lineLimit(4)
-            .padding(.leading, 10).overlay(alignment: .leading) { Capsule().fill(.teal).frame(width: 3) }
+            .font(.callout).foregroundStyle(LookupInk.detail).lineLimit(4)
+            .padding(.leading, 10).overlay(alignment: .leading) { Capsule().fill(LookupInk.accent).frame(width: 3) }
     }
 
     private func progress(_ label: String) -> some View {
-        HStack { ProgressView().controlSize(.small); Text(label).foregroundStyle(.secondary) }
+        HStack { ProgressView().controlSize(.small); Text(label).foregroundStyle(LookupInk.detail) }
     }
 
     private func meaningText(_ meaning: String) -> some View {
-        Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(.teal).lineLimit(3)
+        Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(LookupInk.text).lineLimit(3)
     }
 }
 
@@ -206,7 +251,7 @@ private struct DictionaryRow: View {
 
     var body: some View {
         HStack {
-            Text(verbatim: meaning).font(.headline).foregroundStyle(.teal)
+            Text(verbatim: meaning).font(.system(.body, weight: .semibold)).foregroundStyle(LookupInk.text)
             Spacer()
             Button {
                 saving = true
@@ -221,6 +266,7 @@ private struct DictionaryRow: View {
             } label: {
                 Image(systemName: saved ? "checkmark" : failed ? "exclamationmark.arrow.triangle.2.circlepath" : "bookmark")
             }
+            .buttonStyle(LookupButtonStyle())
             .disabled(saving || saved)
             .help(saved ? "Đã lưu" : failed ? "Lưu thất bại, thử lại" : "Lưu nghĩa này ngay")
             .accessibilityLabel(saved ? "Đã lưu" : "Lưu nghĩa " + meaning)
@@ -238,7 +284,7 @@ private struct SaveButton: View {
 
     var body: some View {
         HStack {
-            Text(status == .failed ? "Lưu thất bại" : "Thư viện trên máy").font(.callout).foregroundStyle(.secondary)
+            Text(status == .failed ? "Lưu thất bại" : "Thư viện trên máy").font(.callout).foregroundStyle(LookupInk.detail)
             Spacer()
             Button {
                 status = .saving
@@ -256,7 +302,7 @@ private struct SaveButton: View {
                 case .failed: Text("Thử lại")
                 }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(LookupButtonStyle(prominent: title == "Lưu từ"))
             .disabled(status == .saving || status == .saved)
             .help("Lưu nghĩa, ví dụ, câu gốc và ứng dụng nguồn trên máy")
         }
