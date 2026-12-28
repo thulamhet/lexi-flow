@@ -42,6 +42,7 @@ targets:
       - Shared
     dependencies:
       - target: LexiFlowWidget
+      - target: LexiFlowTranslation
       - target: LexiFlowShare
       - target: LexiFlowSafari
       - package: swift-fsrs
@@ -88,6 +89,26 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.share
       INFOPLIST_FILE: ShareExtension/Info.plist
+      INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
+      CODE_SIGN_ENTITLEMENTS: Widget.entitlements
+      TARGETED_DEVICE_FAMILY: "1"
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+  LexiFlowTranslation:
+    type: extensionkit-extension
+    platform: iOS
+    deploymentTarget: "18.4"
+    sources:
+      - TranslationExtension
+      - ShareExtension/ShareLookupView.swift
+      - Shared/Services/Pronunciation/Pronunciation.swift
+      - WidgetShared
+      - iOS/Share/SharedLookup.swift
+      - Shared/Domain/Models/Vocabulary.swift
+      - Shared/Data/Dictionary/SQLiteDictionary.swift
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nguyencongthu.lexiflow.ios.translation
+      INFOPLIST_FILE: TranslationExtension/Info.plist
       INFOPLIST_KEY_CFBundleDisplayName: LexiFlow
       CODE_SIGN_ENTITLEMENTS: Widget.entitlements
       TARGETED_DEVICE_FAMILY: "1"
