@@ -12,9 +12,18 @@ import Foundation
             let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
             for url in files where url.pathExtension == "json" {
                 do {
-                    let item = try JSONDecoder().decode(SharedLookup.self, from: Data(contentsOf: url))
-                    let selection = CapturedText(text: item.text, source: "LexiFlow Share", method: .manual)
-                    try await model.saveDictionary(item.entry, meaning: item.meaning, selection: selection)
+                    let data = try Data(contentsOf: url)
+                    let decoder = JSONDecoder()
+                    var pending = try (try? decoder.decode([SharedLookup].self, from: data))
+                        ?? [decoder.decode(SharedLookup.self, from: data)]
+                    while let item = pending.last {
+                        let selection = CapturedText(text: item.text, source: "LexiFlow Share", method: .manual)
+                        try await model.saveDictionary(item.entry, meaning: item.meaning, selection: selection)
+                        pending.removeLast()
+                        if !pending.isEmpty {
+                            try JSONEncoder().encode(pending).write(to: url, options: .atomic)
+                        }
+                    }
                     try FileManager.default.removeItem(at: url)
                 } catch {
                     failed = true

@@ -16,9 +16,16 @@ struct SharedLookup: Codable {
     }
 
     func enqueue(in folder: URL? = inbox) throws {
-        guard let folder, entry.meanings.contains(meaning), !meaning.isEmpty else { throw LookupFailure.invalid }
+        try Self.enqueue([self], in: folder)
+    }
+
+    static func enqueue(_ items: [SharedLookup], in folder: URL? = inbox) throws {
+        guard let folder, !items.isEmpty,
+              items.allSatisfy({ !$0.meaning.isEmpty && $0.entry.meanings.contains($0.meaning) })
+        else { throw LookupFailure.invalid }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(UUID().uuidString).appendingPathExtension("json")
-        try JSONEncoder().encode(self).write(to: url, options: .atomic)
+        let data = try items.count == 1 ? JSONEncoder().encode(items[0]) : JSONEncoder().encode(items)
+        try data.write(to: url, options: .atomic)
     }
 }
