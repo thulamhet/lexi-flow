@@ -30,6 +30,15 @@ struct MainTabs: View {
                     }
                     ReminderSection()
                     Section("Tra từ khi đọc sách") {
+                        if #available(iOS 18.4, *) {
+                            DisclosureGroup("Dịch ngay trong Sách") {
+                                Text("Trong Cài đặt của iPhone, mở Ứng dụng → Ứng dụng mặc định → Dịch thuật rồi chọn LexiFlow.")
+                                Text("Trong Sách, chọn một từ hoặc cụm từ tiếng Anh rồi chạm Dịch. Nếu chưa thấy nút Dịch, chạm mũi tên trên menu.")
+                                Text("Chạm vào nghĩa tiếng Việt để lưu. Mở LexiFlow để nhập từ vào thư viện.")
+                                Text("Lựa chọn này áp dụng cho các ứng dụng dùng nút Dịch của iOS. Từ điển Anh–Việt hoạt động ngoại tuyến và chỉ tra từ hoặc cụm từ.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        }
                         DisclosureGroup("Chạm vào mặt sau iPhone") {
                             Text("1. Mở Phím tắt, nhấn + và tìm LexiFlow. Thêm tác vụ “Tra từ đã sao chép” rồi lưu phím tắt.")
                             Text("2. Vào Cài đặt → Trợ năng → Cảm ứng → Chạm vào mặt sau → Chạm hai lần. Chọn phím tắt vừa lưu.")
