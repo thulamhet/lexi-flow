@@ -54,9 +54,17 @@ import SwiftUI
         if revision > 0 { await refresh() } else { savedRevision += 1 }
     }
 
-    func saveAllMeanings(_ entries: [DictionaryEntry], selection: CapturedText) async throws {
-        let values = entries.flatMap { entry in
+    func saveAllMeanings(_ entries: [DictionaryEntry], explanation: Explanation?, selection: CapturedText) async throws {
+        var values = entries.flatMap { entry in
             entry.meanings.filter { !SaveVocabulary.key($0).isEmpty }.map { entry.card($0) }
+        }
+        if let explanation {
+            values.removeAll {
+                SaveVocabulary.key($0.lemma) == SaveVocabulary.key(explanation.lemma) &&
+                SaveVocabulary.key($0.partOfSpeech) == SaveVocabulary.key(explanation.partOfSpeech) &&
+                SaveVocabulary.key($0.meaningVI) == SaveVocabulary.key(explanation.meaningVI)
+            }
+            values.insert(explanation, at: 0)
         }
         try await repository.saveAll(values, selection: selection)
         if revision > 0 { await refresh() } else { savedRevision += 1 }

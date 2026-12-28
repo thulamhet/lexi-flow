@@ -119,7 +119,7 @@ struct LookupView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 6)
                 }.frame(height: 275)
                 Divider()
-                SaveButton(library: library, selection: selection, entry: entry)
+                saveButton([], explanation: entry)
             }
         }
         .task(id: request) {
@@ -192,7 +192,10 @@ struct LookupView: View {
                                 HStack(alignment: .firstTextBaseline, spacing: 7) {
                                     Text(String(i + 1)).monospacedDigit().font(.callout.bold())
                                         .foregroundStyle(LookupInk.detail).frame(minWidth: 18)
-                                    DictionaryRow(library: library, selection: selection, entry: entry, meaning: entry.meanings[i])
+                                    Text(verbatim: entry.meanings[i])
+                                        .font(.title3.weight(.medium))
+                                        .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                                        .padding(.vertical, 4)
                                 }
                             }
                         }
@@ -211,40 +214,39 @@ struct LookupView: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 8)
             }.frame(height: result.offline ? 190 : 290).disabled(savingAll)
-            Button {
-                guard !savingAll else { return }
-                savingAll = true
-                batchFailed = false
-                Task {
-                    do {
-                        try await library.saveAllMeanings(result.entries, selection: selection)
-                        close()
-                    } catch {
-                        batchFailed = true
-                        savingAll = false
-                    }
+            if !result.offline && result.explanation == nil {
+                if let message = result.failure {
+                    Text(message).font(.caption).foregroundStyle(LookupInk.detail).lineLimit(2)
+                } else {
+                    progress("AI đang tải · Lưu ngay sẽ chỉ lưu nghĩa từ điển")
                 }
-            } label: {
-                Label(savingAll ? "Đang lưu…" : batchFailed ? "Lưu thất bại · Thử lại" : "Lưu tất cả nghĩa",
-                      systemImage: batchFailed ? "arrow.clockwise" : "bookmark.fill")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(LookupButtonStyle(prominent: true))
-            .disabled(savingAll || !result.entries.contains { !$0.meanings.isEmpty })
-            .help("Lưu tất cả nghĩa từ điển kèm câu gốc rồi đóng bảng tra")
-            if !result.offline {
-                Divider()
-                Group {
-                    if let value = result.explanation {
-                        SaveButton(library: library, selection: selection, entry: value, isSupplement: true)
-                    } else if let message = result.failure {
-                        Text(message).font(.caption).foregroundStyle(LookupInk.detail).lineLimit(2)
-                    } else {
-                        progress("Đang tải ví dụ và cách dùng…")
-                    }
-                }.frame(height: 32).disabled(savingAll)
-            }
+            saveButton(result.entries, explanation: result.explanation)
         }
+    }
+
+    private func saveButton(_ entries: [DictionaryEntry], explanation: Explanation?) -> some View {
+        Button {
+            guard !savingAll else { return }
+            savingAll = true
+            batchFailed = false
+            Task {
+                do {
+                    try await library.saveAllMeanings(entries, explanation: explanation, selection: selection)
+                    close()
+                } catch {
+                    batchFailed = true
+                    savingAll = false
+                }
+            }
+        } label: {
+            Label(savingAll ? "Đang lưu…" : batchFailed ? "Lưu thất bại · Thử lại" : "Lưu từ",
+                  systemImage: batchFailed ? "arrow.clockwise" : "bookmark.fill")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(LookupButtonStyle(prominent: true))
+        .disabled(savingAll || (explanation == nil && !entries.contains { !$0.meanings.isEmpty }))
+        .help("Lưu tất cả nghĩa, câu gốc và giải thích AI đã có rồi đóng bảng tra")
     }
 
     private var source: some View {
@@ -266,76 +268,6 @@ struct LookupView: View {
 
     private func meaningText(_ meaning: String) -> some View {
         Text(verbatim: meaning).font(.title3.bold()).foregroundStyle(LookupInk.text).lineLimit(3)
-    }
-}
-
-private struct DictionaryRow: View {
-    let library: LibraryViewModel
-    let selection: CapturedText
-    let entry: DictionaryEntry
-    let meaning: String
-    @State private var saving = false
-    @State private var saved = false
-    @State private var failed = false
-
-    var body: some View {
-        HStack {
-            Text(verbatim: meaning).font(.title3.weight(.medium)).foregroundStyle(LookupInk.text)
-                .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-            Spacer()
-            Button {
-                saving = true
-                Task {
-                    defer { saving = false }
-                    do {
-                        try await library.saveDictionary(entry, meaning: meaning, selection: selection)
-                        saved = true
-                        failed = false
-                    } catch { failed = true }
-                }
-            } label: {
-                Image(systemName: saved ? "checkmark" : failed ? "exclamationmark.arrow.triangle.2.circlepath" : "bookmark")
-            }
-            .buttonStyle(LookupButtonStyle())
-            .disabled(saving || saved)
-            .help(saved ? "Đã lưu" : failed ? "Lưu thất bại, thử lại" : "Lưu nghĩa này ngay")
-            .accessibilityLabel(saved ? "Đã lưu" : "Lưu nghĩa " + meaning)
-        }
-    }
-}
-
-private struct SaveButton: View {
-    let library: LibraryViewModel
-    let selection: CapturedText
-    let entry: Explanation
-    var isSupplement = false
-    enum Status { case idle, saving, saved, failed }
-    @State private var status = Status.idle
-
-    var body: some View {
-        HStack {
-            Text(status == .failed ? "Lưu thất bại" : "Thư viện trên máy").font(.callout).foregroundStyle(LookupInk.detail)
-            Spacer()
-            Button {
-                status = .saving
-                Task {
-                    do {
-                        try await library.save(entry, selection: selection)
-                        status = .saved
-                    } catch { status = .failed }
-                }
-            } label: {
-                switch status {
-                case .idle: Label(isSupplement ? "Lưu giải thích AI" : "Lưu từ", systemImage: "bookmark")
-                case .saving: Text("Đang lưu…")
-                case .saved: Label("Đã lưu", systemImage: "checkmark")
-                case .failed: Text("Thử lại")
-                }
-            }
-            .buttonStyle(LookupButtonStyle(prominent: !isSupplement))
-            .disabled(status == .saving || status == .saved)
-            .help("Lưu nghĩa, ví dụ, câu gốc và ứng dụng nguồn trên máy")
-        }
     }
 }
 
