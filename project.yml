@@ -80,6 +80,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - ShareExtension
+      - Shared/Services/Pronunciation/Pronunciation.swift
       - WidgetShared
       - iOS/Share/SharedLookup.swift
       - Shared/Domain/Models/Vocabulary.swift
