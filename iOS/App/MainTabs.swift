@@ -34,7 +34,7 @@ struct MainTabs: View {
                             DisclosureGroup("Dịch ngay trong Sách") {
                                 Text("Trong Cài đặt của iPhone, mở Ứng dụng → Ứng dụng mặc định → Dịch thuật rồi chọn LexiFlow.")
                                 Text("Trong Sách, chọn một từ hoặc cụm từ tiếng Anh rồi chạm Dịch. Nếu chưa thấy nút Dịch, chạm mũi tên trên menu.")
-                                Text("Chạm vào nghĩa tiếng Việt để lưu. Mở LexiFlow để nhập từ vào thư viện.")
+                                Text("Nhấn Save để lưu tất cả nghĩa hoặc chạm + để chọn một nghĩa. Khi bật iCloud, các từ đã lưu sẽ tự đồng bộ theo lịch của hệ thống.")
                                 Text("Lựa chọn này áp dụng cho các ứng dụng dùng nút Dịch của iOS. Từ điển Anh–Việt hoạt động ngoại tuyến và chỉ tra từ hoặc cụm từ.")
                                     .font(.footnote).foregroundStyle(.secondary)
                             }
