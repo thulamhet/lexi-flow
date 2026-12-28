@@ -4,6 +4,7 @@ struct ReviewView: View {
     let model: LibraryViewModel
     @State private var showingPhrases = false
     @State private var showingQuiz = false
+    @State private var showingNotebook = false
     @State private var pinned: VocabularySense?
     @State private var error: String?
     @State private var busy = false
@@ -27,6 +28,17 @@ struct ReviewView: View {
                 }
             }
             .navigationTitle("Ôn tập")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        speaker.stop()
+                        showingNotebook = true
+                    } label: {
+                        Label("Ôn từ yếu · \(model.learning.mistakes.filter { !$0.resolved }.count)", systemImage: "book.closed")
+                    }
+                    .disabled(busy || model.loading || model.learning.mistakes.allSatisfy(\.resolved))
+                }
+            }
             .safeAreaInset(edge: .top, spacing: 0) {
                 PracticeLauncher {
                     speaker.stop()
@@ -41,6 +53,7 @@ struct ReviewView: View {
             }
             .sheet(isPresented: $showingPhrases) { CollocationView(model: model) }
             .sheet(isPresented: $showingQuiz) { QuizView(model: model) }
+            .sheet(isPresented: $showingNotebook) { MistakeNotebook(model: model) }
             .safeAreaInset(edge: .top) {
                 if let message = error ?? model.failure {
                     ErrorMessage(message: message).padding()

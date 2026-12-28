@@ -25,6 +25,7 @@ enum WorkspacePage: String, CaseIterable {
 struct WorkspaceView: View {
     @State private var showingPhrases = false
     @State private var showingQuiz = false
+    @State private var showingNotebook = false
     @Bindable var app: AppCoordinator
     @State private var notebook = false
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
@@ -77,6 +78,15 @@ struct WorkspaceView: View {
                             HStack {
                                 Text(app.page.rawValue).font(.largeTitle.bold())
                                 Spacer()
+                                if app.page == .review {
+                                    Button {
+                                        showingNotebook = true
+                                    } label: {
+                                        Label("Ôn từ yếu · \(app.library.learning.mistakes.filter { !$0.resolved }.count)", systemImage: "book.closed")
+                                    }
+                                    .disabled(app.library.learning.mistakes.allSatisfy(\.resolved))
+                                    .sheet(isPresented: $showingNotebook) { MistakeNotebook(model: app.library) }
+                                }
                                 if app.page == .review, let activity = app.library.activity {
                                     ReviewProgress(goal: DailyGoal(target: target, learned: activity.counts(on: now).newWords, items: items),
                                                    streak: activity.streak(asOf: now).current)
