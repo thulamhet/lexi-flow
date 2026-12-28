@@ -29,6 +29,13 @@ struct MainTabs: View {
                         Text("Từ mới được tính khi bạn chấm thẻ lần đầu. Ôn một thẻ bất kỳ mỗi ngày để duy trì chuỗi.")
                     }
                     ReminderSection()
+                    Section("Tra từ khi đọc sách") {
+                        DisclosureGroup("Chạm vào mặt sau iPhone") {
+                            Text("1. Mở Phím tắt, nhấn + và tìm LexiFlow. Thêm tác vụ “Tra từ đã sao chép” rồi lưu phím tắt.")
+                            Text("2. Vào Cài đặt → Trợ năng → Cảm ứng → Chạm vào mặt sau → Chạm hai lần. Chọn phím tắt vừa lưu.")
+                            Text("3. Trong Sách, chọn một từ hoặc cụm từ tiếng Anh, nhấn Sao chép rồi gõ hai lần vào mặt sau iPhone. Cho phép dán nếu được hỏi.")
+                        }
+                    }
                     Button { settings = true } label: {
                         Label("Đồng bộ iCloud", systemImage: "icloud")
                     }
