@@ -135,7 +135,7 @@ struct ReviewWidgetView: View {
     }
 }
 
-@main struct ReviewWidget: Widget {
+struct ReviewWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: ReviewSnapshot.kind, provider: ReviewProvider()) { entry in
             ReviewWidgetView(entry: entry)
@@ -144,5 +144,12 @@ struct ReviewWidgetView: View {
         .configurationDisplayName("Ôn tập")
         .description("Xem từ, phiên âm và nghĩa trên màn hình chính và màn hình khóa.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+    }
+}
+
+@main struct LexiFlowWidgets: WidgetBundle {
+    var body: some Widget {
+        ReviewWidget()
+        FlashcardWidget()
     }
 }

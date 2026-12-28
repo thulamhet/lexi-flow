@@ -167,6 +167,7 @@
 		8F3715292CDCEBC49056BCC3 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
 		8F739267EC64C783C0D714CF /* ShareLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D1491FCD590CA8EEC010DB /* ShareLookupView.swift */; };
 		9227A34D03E7D8B8BB1FA82D /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CE9C7E1C283761849EDD3 /* LocalVocabulary.swift */; };
+		92EABDC40738CFE1A8E392A0 /* FlashcardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD4F3322D6905A1AFD46445 /* FlashcardWidget.swift */; };
 		94F55AF177643BCCA6C5252D /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704465C59A5189783B4B0FF3 /* PracticeRecord.swift */; };
 		9559B79772E86F930FD7C104 /* FlashDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2796A17D250E139ED2CFE92 /* FlashDeck.swift */; };
 		95F6A4A1B59887F9132FE360 /* VocabularyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E714B3DB3FE2835E9C353609 /* VocabularyStore.swift */; };
@@ -462,6 +463,7 @@
 		B7F461F52D18CE17104094CC /* LexiFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LexiFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9014E7EA31A3F46976882E2 /* ShareImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareImporter.swift; sourceTree = "<group>"; };
 		BBD3A63698B57A90B8042B37 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		BCD4F3322D6905A1AFD46445 /* FlashcardWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardWidget.swift; sourceTree = "<group>"; };
 		C2F4D026FBD2D288ED987178 /* lookup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = lookup.js; sourceTree = "<group>"; };
 		C37CE9C7E1C283761849EDD3 /* LocalVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVocabulary.swift; sourceTree = "<group>"; };
 		C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRecord.swift; sourceTree = "<group>"; };
@@ -590,6 +592,7 @@
 		1D38252CC581D3BB1DF166B6 /* Widget */ = {
 			isa = PBXGroup;
 			children = (
+				BCD4F3322D6905A1AFD46445 /* FlashcardWidget.swift */,
 				B22BA3319FFCCDB5BBCFEAF8 /* Info.plist */,
 				F97DF25734F2ADF5C2F5B130 /* ReviewWidget.swift */,
 			);
@@ -1590,6 +1593,7 @@
 				8F3715292CDCEBC49056BCC3 /* EntryRecord.swift in Sources */,
 				4757DC78395B0F80C1F249F3 /* FSRS.swift in Sources */,
 				B163EFA08195C0456A2F20A9 /* FlashDeck.swift in Sources */,
+				92EABDC40738CFE1A8E392A0 /* FlashcardWidget.swift in Sources */,
 				7AD3816B73AA8DFE3BBFC638 /* LearningHistory.swift in Sources */,
 				EB46486EF9C8D7513F03DCC9 /* Library.swift in Sources */,
 				D425DC56948E17C15AD3F49E /* LibrarySync.swift in Sources */,
