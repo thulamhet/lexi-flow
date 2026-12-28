@@ -94,6 +94,12 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         }
     }
 
+    init(sharedStore: ModelContainer, replayReviews: Bool) {
+        url = nil
+        container = sharedStore
+        self.replayReviews = replayReviews
+    }
+
     private func context() throws -> ModelContext {
         if let container { return ModelContext(container) }
         let config = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }

@@ -24,6 +24,7 @@ enum VocabularyStore {
             try? FileManager.default.removeItem(at: marker)
             return
         }
+        UserDefaults(suiteName: ReviewSnapshot.group)?.set(UserDefaults.standard.bool(forKey: "libraryHasCloudHistory"), forKey: "replayWidgetReviews")
         try? JSONEncoder().encode(sync).write(to: marker, options: .atomic)
     }
     #endif

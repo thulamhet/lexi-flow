@@ -41,6 +41,7 @@
 		1E9D26168AE29B4ACDF49DF0 /* ReviewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE959180D1AAAC809758DBF /* ReviewUITests.swift */; };
 		1F498D80675B60E5945E73D6 /* SenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */; };
 		1FCC1D8A4D4EA32BCD8F956F /* AccessibilityPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E3DC657C94981E5255AFFE7 /* AccessibilityPermission.swift */; };
+		2032851202F79907DAE34C88 /* SubmitReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCCC33A7BE3E604BF4486967 /* SubmitReview.swift */; };
 		22C79BCD50DA257046DC6493 /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		2302A4E275E0A0F5BAB506A1 /* CollocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FAB8A2D932049B24D751EA /* CollocationView.swift */; };
 		234289CF6B5B8E829476DEF6 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FCADD1FFE00EC11D345443 /* LearningTests.swift */; };
@@ -67,7 +68,9 @@
 		35DAC1302EAF68045A841D3D /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		36D2FD09CD3935954133B1B9 /* CaptureSelectedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D92607D1B4DAF78B5965FC /* CaptureSelectedText.swift */; };
 		372FD8889C8ADCC1FF14E7ED /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148A0A9D1427636BCDE883AC /* AppCoordinator.swift */; };
+		385CFA561EAAA5D97781276D /* ReviewRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26E56C1494C25B183CAD7B0 /* ReviewRecord.swift */; };
 		3BF21BD03DB106D567DDF3D4 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
+		3C05C7D50AC9563E63BB2DC6 /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		3CEEEC697B460B400B2B148A /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198D56BB8C5DC9EF1F2459DA /* QuizView.swift */; };
 		3E55FCC246516FC3B6A1BE0B /* QuizTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3886E8DC0B87F9148DCA93 /* QuizTests.swift */; };
 		3E7690DE74409DACCD4A7684 /* AppleExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588B1D67EF52BDC8C932B90C /* AppleExplanationView.swift */; };
@@ -79,10 +82,13 @@
 		439D5877D76FA9C53039C4FB /* GeminiVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEBD94E83A2586BB409535B /* GeminiVocabulary.swift */; };
 		4477DB853FB0F57B86453363 /* LexiFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 955F1863CD206FAA6C6E18DF /* LexiFlowApp.swift */; };
 		44EED3B569BA62D2C1AAE341 /* WordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43BB3FBE8D36EBB5184B9574 /* WordDetailView.swift */; };
+		45148CF7B882288091221287 /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CE9C7E1C283761849EDD3 /* LocalVocabulary.swift */; };
 		45D58907ED4FF06035FC6536 /* CollocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B7E5F26979272FA6102F9F /* CollocationTests.swift */; };
 		474ECDB59FF330BAE5E5ED51 /* WidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20ECE28D05C776B03C577B39 /* WidgetTests.swift */; };
+		4757DC78395B0F80C1F249F3 /* FSRS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E03B90B34EC4C366A8E46F6 /* FSRS.swift */; };
 		484188B6BE431AD2C2D93491 /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704465C59A5189783B4B0FF3 /* PracticeRecord.swift */; };
 		48953111825010966CAD97B8 /* VocabularyQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAE828F1AAFE28D291DE31E /* VocabularyQuiz.swift */; };
+		48DE2CF96B3BE0456DBD817C /* ReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737C19CC42E0FAC3EC50F2D4 /* ReviewRepository.swift */; };
 		499E929A39CDC78E0CA28E11 /* ClozeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13E378AD999590DBF1175E4 /* ClozeTests.swift */; };
 		4AF4E615B8A0E47A47B2AF7A /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		4BB380D28353F8150E4B6B4B /* AppleVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD28831FDBA3FF7F0A70C959 /* AppleVocabulary.swift */; };
@@ -91,11 +97,13 @@
 		4ED263CB5417E3EAD3B6A91A /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CE9C7E1C283761849EDD3 /* LocalVocabulary.swift */; };
 		50AF52AFEA5EC57E776B1609 /* ContextRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FDCE23D1AB38C4A4ABFE052 /* ContextRecord.swift */; };
 		518E2D1AA89E023C2577A253 /* CollocationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100F8F63C8D7CB44BCBFACB5 /* CollocationPractice.swift */; };
+		5316DA5E1C64C9F44DDAC7E3 /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */; };
 		5345218C81D734721B13D15F /* AppSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E68AE556ADA446A1BD7749C /* AppSpacing.swift */; };
 		54BC783A9392FDDA7DED41FE /* ClipboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A2DA86646EC6A66BF35851 /* ClipboardTests.swift */; };
 		54DC71BE02C6F24125634346 /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
 		5560FD09E7260D1F748EE03C /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFCD5CA80CF5E0A3945027C /* LookupViewModel.swift */; };
 		55996B62F2DB94042547533E /* ReviewRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26E56C1494C25B183CAD7B0 /* ReviewRecord.swift */; };
+		55B4C1D1AD9E6BB1BED06466 /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C80D137B31010998275824 /* Vocabulary.swift */; };
 		55E9171A0AAA4EC557C02473 /* LookupPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591FAF6850FC54B8EE23552F /* LookupPanelController.swift */; };
 		56659BD7ED8AB09EE89133A0 /* LearningHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE82FDA10B7DBAC02F44F50B /* LearningHistory.swift */; };
 		581882769F56C9CF4C5E97D2 /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
@@ -112,6 +120,7 @@
 		61705FF452FD8EE5A5D61ABD /* LibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9204E7FB01CE5A3F285F58 /* LibraryTests.swift */; };
 		622D0780A01F2D51BDF4C002 /* Pronunciation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A273F538622015F0626FFE1 /* Pronunciation.swift */; };
 		62FE3AFDB26B66B5D893637A /* WeeklyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65FC455112C3BFE371F5668 /* WeeklyProgress.swift */; };
+		642D41FC2A6F9251AE4D0893 /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704465C59A5189783B4B0FF3 /* PracticeRecord.swift */; };
 		6434D5016CC49FD1D0CB13D1 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FCADD1FFE00EC11D345443 /* LearningTests.swift */; };
 		6532C2C6E4F73763EBEE6A00 /* QuizTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3886E8DC0B87F9148DCA93 /* QuizTests.swift */; };
 		66A5750D9AD628AB34DB822C /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA61AC852CC3B4A6513BBBD3 /* LibraryViewModel.swift */; };
@@ -120,6 +129,7 @@
 		6886FA1C70DDAE6138135E18 /* LearningHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE82FDA10B7DBAC02F44F50B /* LearningHistory.swift */; };
 		698CD77490701C21D47D86F3 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E7BFD8F90CD682DE532F /* MenuBarView.swift */; };
 		69A2A6DF4C95C2C69123FD54 /* FSRS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E03B90B34EC4C366A8E46F6 /* FSRS.swift */; };
+		69A56C8EDC6A1FDF2677A427 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
 		6A43E604384C956438EDB7CA /* CaptureSelectedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D92607D1B4DAF78B5965FC /* CaptureSelectedText.swift */; };
 		6A8093FB4985EFB866F5268D /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7CD79C6929C1E3357D6CDF /* StatisticsView.swift */; };
 		6CFCEA4AF3A2BE783B2629CB /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */; };
@@ -133,8 +143,10 @@
 		74E04FFD5D3D7B72DF17AD4B /* LexiFlowSafari.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F1D467E1FB27E1A1CD840EF2 /* LexiFlowSafari.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		753BA8E1D216DD9E8F46E9A6 /* ClipboardTextCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DF4D80DECF9884232EE1B1 /* ClipboardTextCapture.swift */; };
 		756035C9F313A2EFB66BFCB5 /* ClipboardSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF9C58F0C581D525E5851C5 /* ClipboardSnapshot.swift */; };
+		76A56B33D557DB6A31441C8F /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
 		7859BB27C57F1569E3E074EE /* ContextRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FDCE23D1AB38C4A4ABFE052 /* ContextRecord.swift */; };
 		7A8D17668D5ACD383BD62E0D /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
+		7AD3816B73AA8DFE3BBFC638 /* LearningHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE82FDA10B7DBAC02F44F50B /* LearningHistory.swift */; };
 		7D0A358542DB5C33688E3096 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		7D7EE414DDD7BCC0D88FCC4A /* ReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5151F8244F0EB84A8F2FFA45 /* ReminderTests.swift */; };
 		7F51E966F5F0AB6B252AEEBA /* CollocationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100F8F63C8D7CB44BCBFACB5 /* CollocationPractice.swift */; };
@@ -152,15 +164,22 @@
 		8A55C764D6259DC95842C4E3 /* FSRS in Frameworks */ = {isa = PBXBuildFile; productRef = 0322F5E3A4AC0A02693AAB2C /* FSRS */; };
 		8D8ECD874701A3F75643CA6D /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
 		8E4A1948501D7275FF325A90 /* SenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */; };
+		8F3715292CDCEBC49056BCC3 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
 		8F739267EC64C783C0D714CF /* ShareLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D1491FCD590CA8EEC010DB /* ShareLookupView.swift */; };
 		9227A34D03E7D8B8BB1FA82D /* LocalVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CE9C7E1C283761849EDD3 /* LocalVocabulary.swift */; };
 		94F55AF177643BCCA6C5252D /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704465C59A5189783B4B0FF3 /* PracticeRecord.swift */; };
+		9559B79772E86F930FD7C104 /* FlashDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2796A17D250E139ED2CFE92 /* FlashDeck.swift */; };
+		95F6A4A1B59887F9132FE360 /* VocabularyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E714B3DB3FE2835E9C353609 /* VocabularyStore.swift */; };
+		962EDEF139FB26FF88ECBB40 /* ClozeExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2F26EC6A76F9A7BF5555F2 /* ClozeExercise.swift */; };
 		9A0C4B89D553FFA9ACC77576 /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704465C59A5189783B4B0FF3 /* PracticeRecord.swift */; };
+		9AADC9C952C0A174EB820950 /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
 		9AB3AC8D7BA394A91CDCB69D /* ReviewWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F97DF25734F2ADF5C2F5B130 /* ReviewWidget.swift */; };
 		9BD40CE537AD56AA58BAD5BC /* VocabularyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E714B3DB3FE2835E9C353609 /* VocabularyStore.swift */; };
+		9C24AA16E844DE4A0BDF7964 /* SwiftFSRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E1303344ECD807BE1702F0 /* SwiftFSRSScheduler.swift */; };
 		9C54EFD17D3D1FF640040DDE /* WordRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04140E1DB58175CFE45EEFD7 /* WordRowView.swift */; };
 		9D80A22F4E14DA9E2968532A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06FC8DCD376474AB09D91233 /* OnboardingView.swift */; };
 		9DB8E4DBFFEF497B3A54D573 /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
+		9E3456657E9DF4B62BF67956 /* CollocationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100F8F63C8D7CB44BCBFACB5 /* CollocationPractice.swift */; };
 		9E5F76B67FC962C73BDAC58A /* LexiFlowiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B521BCA6CC1E04C374E6C4 /* LexiFlowiOSApp.swift */; };
 		9F2C37532B742F7420F4BFE0 /* LibraryStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 921FA083157B52B2B70B9658 /* LibraryStatistics.swift */; };
 		9FC05F8FAEC5F7455C055A70 /* CloudSyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820450B209706CE058070259 /* CloudSyncStatus.swift */; };
@@ -179,8 +198,10 @@
 		AC8822477F5F0EF87B631954 /* ActivityCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40814E09064FB756DAF9241 /* ActivityCalendar.swift */; };
 		AEEA83AE0299CE05C8C4301C /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
 		AF8CBCA4C2F31A3FD1C641D9 /* WritingPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B311D00003222D7600E0CB /* WritingPracticeView.swift */; };
+		B163EFA08195C0456A2F20A9 /* FlashDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2796A17D250E139ED2CFE92 /* FlashDeck.swift */; };
 		B2ECCDE5ADA3EE9F25C3A5B0 /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
 		B2F7074B7593DEB908C5DAB0 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAA1C00C99938DAD4536C3E /* SafariWebExtensionHandler.swift */; };
+		B32706FC9BB4988E06EA0480 /* ContextRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FDCE23D1AB38C4A4ABFE052 /* ContextRecord.swift */; };
 		B39BBFAE875896FA9AD6E64C /* SubmitReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCCC33A7BE3E604BF4486967 /* SubmitReview.swift */; };
 		B3DFE0058095E4933EDAB8BB /* MistakeNotebook.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8CF5B67069DF9BDA07BB366 /* MistakeNotebook.swift */; };
 		B5B566C6219F9C10EB74B5FF /* Ollama.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8877CEA6D608D0B3BB82FC9 /* Ollama.swift */; };
@@ -192,6 +213,7 @@
 		BD04468ED6CE9781E998C9B7 /* SQLiteDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB96BBE133ACA86344B8CB46 /* SQLiteDictionary.swift */; };
 		BEFD403A66E0BD1ADE15A861 /* FSRS in Frameworks */ = {isa = PBXBuildFile; productRef = 68140154486ACE69A85FB310 /* FSRS */; };
 		BFE1DD56614BD5CC5F1B0868 /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
+		C05588B72E29A79CB6DA3073 /* CaptureSelectedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D92607D1B4DAF78B5965FC /* CaptureSelectedText.swift */; };
 		C0621AE60C0FEB43019D921D /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		C28452CD2A85BB50D29C77C2 /* ClozeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13E378AD999590DBF1175E4 /* ClozeTests.swift */; };
 		C476E7C8505E0AC67E47CC75 /* WorkspaceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F508FA5FA0C9344BBF49D1A /* WorkspaceSettings.swift */; };
@@ -201,6 +223,7 @@
 		CB7FEDED82B1529F7CFE88EE /* ShareImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9014E7EA31A3F46976882E2 /* ShareImporter.swift */; };
 		CB9AC3259A8F6FCECCAED9FE /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		CC59F3835DFADF905BC78B90 /* SharedLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2303CC1C53304247379B4C3 /* SharedLookup.swift */; };
+		CC7DBD6D7A95F06EE2C067CD /* LookupVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3C633164C51F27E0E22823 /* LookupVocabulary.swift */; };
 		CE084FA56DD96DF9276F4CC4 /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E9D9FB826BBA5587A5CD41 /* VocabularyRepository.swift */; };
 		CEF0768D449BBF6D7F8A84FC /* CollocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FAB8A2D932049B24D751EA /* CollocationView.swift */; };
 		CF0050D2ED1C38E6C7D1CF1B /* VocabularyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E714B3DB3FE2835E9C353609 /* VocabularyStore.swift */; };
@@ -209,14 +232,18 @@
 		D2CA0DB4BA7CA0DB91434677 /* WordFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E8BCA8A2EA11C56FC78031 /* WordFormView.swift */; };
 		D2DCE473E67B8A5809E3A917 /* CollocationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049AA5D23859025200229D28 /* CollocationUITests.swift */; };
 		D3363F281033309CBC7BF548 /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
+		D425DC56948E17C15AD3F49E /* LibrarySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF2F62D1A3A224B43C6BC3E9 /* LibrarySync.swift */; };
 		D6B1883CE3A1296D0FAF054E /* LookupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFCD5CA80CF5E0A3945027C /* LookupViewModel.swift */; };
 		D73B1553CE190017B91D7FDF /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C5E3135AC0B3C8FF245163 /* HomeView.swift */; };
+		D7774D15A128E5BFAF336299 /* SaveVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D59BE93FCC55225D979EEBC /* SaveVocabulary.swift */; };
 		D96B9DC25A19AE3028E58A1A /* SenseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F92B0B94EACF12D89B2EFA3 /* SenseEditor.swift */; };
 		DBA26C6EDCADFA3A0D7B0662 /* Dictionary.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = ECB4BA129C9F1C2D9EA47FB0 /* Dictionary.sqlite */; };
 		DD04F40E0CA9B6BE10586422 /* LookupVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3C633164C51F27E0E22823 /* LookupVocabulary.swift */; };
 		DD71498AEA23EEC2E0EAB350 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D0678BF964DFB67D8BBD60 /* LibraryView.swift */; };
 		DD7479B880CE02C1FCD0365B /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7C47293594BAFCC8C1712 /* ProgressRecord.swift */; };
 		DE99280CF7E836E2D9E74A54 /* LookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD3DE0808F22E83B2DAF8AF /* LookupView.swift */; };
+		E0794FE651133544BD8C6633 /* FSRS in Frameworks */ = {isa = PBXBuildFile; productRef = C2391E9253B484794B5A3F86 /* FSRS */; };
+		E0A3A8EA0EB89B32BA3437E1 /* DailyLearningPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF35D4D8A92D3A405ED77C9 /* DailyLearningPlan.swift */; };
 		E0FC0D46C4FD4AD3D27E85F7 /* SenseEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C0FEABA410E41DF02DDF9 /* SenseEdit.swift */; };
 		E3F4AB9482ECDD0693445772 /* StudyActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F641A501E5C7378851E47E /* StudyActivity.swift */; };
 		E4F060142D85168DD0AA2EAD /* LexiFlowTranslation.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = 212F7CE4B12C973933BF11A9 /* LexiFlowTranslation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -228,7 +255,9 @@
 		EA918D9035D53F9DE63F1A5E /* SwiftFSRSLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = 86252E86B136D04C35D95BEB /* SwiftFSRSLicense.txt */; };
 		EAE4E07442F5FC1FE6C80D9B /* TranslationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B29328CB9B2CD5D898A300 /* TranslationProvider.swift */; };
 		EAE7B7E1A7D7C1A7C1F9DF19 /* CloudSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFA30170C4DC0E5060806A2 /* CloudSyncTests.swift */; };
+		EB0192E0FCFD77BCE35ED584 /* VocabularyQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAE828F1AAFE28D291DE31E /* VocabularyQuiz.swift */; };
 		EB0462F3FAF256712DF5C91A /* ReviewSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E5DC0480C0D642786D0124 /* ReviewSnapshot.swift */; };
+		EB46486EF9C8D7513F03DCC9 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59548D12809AEB981CDDC77 /* Library.swift */; };
 		EB5523C39D2D1CE042C19C56 /* WordRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04140E1DB58175CFE45EEFD7 /* WordRowView.swift */; };
 		EC3CB9494E7DB899EF68776F /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
 		ECB3DF43855859ECCECAC0C0 /* GlobalMouseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11E2368E4DF27C5DDADAB500 /* GlobalMouseMonitor.swift */; };
@@ -245,6 +274,7 @@
 		FA2321B29CB9FDA7A45C3417 /* EntryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3DFB0919E6537CD0D855B /* EntryRecord.swift */; };
 		FB972774F53BDE75186B3DBC /* ReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2742ECEA23C8FB40A8CF9A /* ReviewTests.swift */; };
 		FBE59571D1A3F32A32E06A5E /* SwiftFSRSLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = 86252E86B136D04C35D95BEB /* SwiftFSRSLicense.txt */; };
+		FCA196E3A4AAB474289482D6 /* SenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6ABFE4A72F27D6B9D7F76 /* SenseRecord.swift */; };
 		FCE94B114F04E5D2BB6F42BC /* StudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 827BBD45F14FBBB5C7D1778A /* StudyTests.swift */; };
 		FF78BB800A6DFB2C38672C60 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3038156DA598D725AFD9431 /* ShareViewController.swift */; };
 		FF8C573404271BBA92A4079C /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB8AD07FC3DD0AE4CD67A05 /* Review.swift */; };
@@ -461,6 +491,7 @@
 		F1D467E1FB27E1A1CD840EF2 /* LexiFlowSafari.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LexiFlowSafari.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2531A01779648F82662C3C1 /* GoalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalViews.swift; sourceTree = "<group>"; };
 		F275A2B12D649505D89EBAB3 /* status.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = status.js; sourceTree = "<group>"; };
+		F2796A17D250E139ED2CFE92 /* FlashDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashDeck.swift; sourceTree = "<group>"; };
 		F2B29328CB9B2CD5D898A300 /* TranslationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationProvider.swift; sourceTree = "<group>"; };
 		F3D92607D1B4DAF78B5965FC /* CaptureSelectedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSelectedText.swift; sourceTree = "<group>"; };
 		F97DF25734F2ADF5C2F5B130 /* ReviewWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewWidget.swift; sourceTree = "<group>"; };
@@ -471,6 +502,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		53F0B67E7279C0BB0B1C5BBF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0794FE651133544BD8C6633 /* FSRS in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6880A5C9233A88853115DAF3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1043,6 +1082,7 @@
 		ED8285BB8129BF755915FC29 /* Share */ = {
 			isa = PBXGroup;
 			children = (
+				F2796A17D250E139ED2CFE92 /* FlashDeck.swift */,
 				719C3CF661EB769C80579326 /* SafariLookup.swift */,
 				A2303CC1C53304247379B4C3 /* SharedLookup.swift */,
 				B9014E7EA31A3F46976882E2 /* ShareImporter.swift */,
@@ -1175,6 +1215,7 @@
 			buildConfigurationList = AE329F86F85907522E9B4631 /* Build configuration list for PBXNativeTarget "LexiFlowWidget" */;
 			buildPhases = (
 				D26E249D9FFA444485922D36 /* Sources */,
+				53F0B67E7279C0BB0B1C5BBF /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1182,6 +1223,7 @@
 			);
 			name = LexiFlowWidget;
 			packageProductDependencies = (
+				C2391E9253B484794B5A3F86 /* FSRS */,
 			);
 			productName = LexiFlowWidget;
 			productReference = 6585D5B3394C982A81C5E934 /* LexiFlowWidget.appex */;
@@ -1460,6 +1502,7 @@
 				F752B45AB04A2161FE90B363 /* EntryRecord.swift in Sources */,
 				CA3E26BED09E5CE7EF424F30 /* ErrorMessage.swift in Sources */,
 				A0A1972C4FD005F3CE3423B4 /* FSRS.swift in Sources */,
+				9559B79772E86F930FD7C104 /* FlashDeck.swift in Sources */,
 				439D5877D76FA9C53039C4FB /* GeminiVocabulary.swift in Sources */,
 				D73B1553CE190017B91D7FDF /* HomeView.swift in Sources */,
 				56659BD7ED8AB09EE89133A0 /* LearningHistory.swift in Sources */,
@@ -1539,8 +1582,36 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C05588B72E29A79CB6DA3073 /* CaptureSelectedText.swift in Sources */,
+				962EDEF139FB26FF88ECBB40 /* ClozeExercise.swift in Sources */,
+				9E3456657E9DF4B62BF67956 /* CollocationPractice.swift in Sources */,
+				B32706FC9BB4988E06EA0480 /* ContextRecord.swift in Sources */,
+				E0A3A8EA0EB89B32BA3437E1 /* DailyLearningPlan.swift in Sources */,
+				8F3715292CDCEBC49056BCC3 /* EntryRecord.swift in Sources */,
+				4757DC78395B0F80C1F249F3 /* FSRS.swift in Sources */,
+				B163EFA08195C0456A2F20A9 /* FlashDeck.swift in Sources */,
+				7AD3816B73AA8DFE3BBFC638 /* LearningHistory.swift in Sources */,
+				EB46486EF9C8D7513F03DCC9 /* Library.swift in Sources */,
+				D425DC56948E17C15AD3F49E /* LibrarySync.swift in Sources */,
+				45148CF7B882288091221287 /* LocalVocabulary.swift in Sources */,
+				CC7DBD6D7A95F06EE2C067CD /* LookupVocabulary.swift in Sources */,
+				642D41FC2A6F9251AE4D0893 /* PracticeRecord.swift in Sources */,
+				9AADC9C952C0A174EB820950 /* ProgressRecord.swift in Sources */,
+				69A56C8EDC6A1FDF2677A427 /* Review.swift in Sources */,
+				385CFA561EAAA5D97781276D /* ReviewRecord.swift in Sources */,
+				48DE2CF96B3BE0456DBD817C /* ReviewRepository.swift in Sources */,
 				AEEA83AE0299CE05C8C4301C /* ReviewSnapshot.swift in Sources */,
 				9AB3AC8D7BA394A91CDCB69D /* ReviewWidget.swift in Sources */,
+				D7774D15A128E5BFAF336299 /* SaveVocabulary.swift in Sources */,
+				3C05C7D50AC9563E63BB2DC6 /* SenseEdit.swift in Sources */,
+				FCA196E3A4AAB474289482D6 /* SenseRecord.swift in Sources */,
+				76A56B33D557DB6A31441C8F /* StudyActivity.swift in Sources */,
+				2032851202F79907DAE34C88 /* SubmitReview.swift in Sources */,
+				9C24AA16E844DE4A0BDF7964 /* SwiftFSRSScheduler.swift in Sources */,
+				55B4C1D1AD9E6BB1BED06466 /* Vocabulary.swift in Sources */,
+				EB0192E0FCFD77BCE35ED584 /* VocabularyQuiz.swift in Sources */,
+				5316DA5E1C64C9F44DDAC7E3 /* VocabularyRepository.swift in Sources */,
+				95F6A4A1B59887F9132FE360 /* VocabularyStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1900,7 +1971,7 @@
 		28ABA88AE446A323CA2A708E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Widget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Lookup.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LexiFlow;
@@ -1920,7 +1991,7 @@
 		29B3495D329CA96E71894CFF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Widget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Lookup.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LexiFlow;
@@ -2284,6 +2355,11 @@
 			productName = FSRS;
 		};
 		68140154486ACE69A85FB310 /* FSRS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E8AD4C41BDBC1158315E7120 /* XCRemoteSwiftPackageReference "swift-fsrs" */;
+			productName = FSRS;
+		};
+		C2391E9253B484794B5A3F86 /* FSRS */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E8AD4C41BDBC1158315E7120 /* XCRemoteSwiftPackageReference "swift-fsrs" */;
 			productName = FSRS;

@@ -68,23 +68,9 @@ struct MainTabs: View {
             .tabItem { Label("Cài đặt", systemImage: "gearshape") }.tag(MobileTab.settings)
         }
         .onChange(of: model.savedRevision, initial: true) {
-            guard model.savedRevision > 0, let file = ReviewSnapshot.file else { return }
-            let now = Date()
-            let queue = GetDueReviews(model.items, at: now)
-            let upcoming = model.items.filter { ($0.review?.due ?? now) > now }
-            let candidates = (queue.due + queue.fresh + upcoming).map {
-                ReviewSnapshot.Word(lemma: $0.entry.lemma, meaning: $0.explanation.meaningVI,
-                                    phonetic: $0.explanation.phonetic)
-            }
-            let snapshot = ReviewSnapshot(model.items.map { $0.review?.due }, candidates: candidates)
-            do {
-                let data = try JSONEncoder().encode(snapshot)
-                guard data != (try? Data(contentsOf: file)) else { return }
-                try data.write(to: file, options: .atomic)
-                WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)
-            } catch {
-                print("Widget update failed: \(error)")
-            }
+            guard model.savedRevision > 0 else { return }
+            do { try FlashDeck.publish(model.items) }
+            catch { print("Widget update failed: \(error)") }
         }
     }
 }
