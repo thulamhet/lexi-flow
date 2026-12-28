@@ -75,8 +75,7 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     nonisolated let scheduler: any ReviewScheduler = SwiftFSRSScheduler()
 
     static func makeContainer(configuration: ModelConfiguration) throws -> ModelContainer {
-        try ModelContainer(for: EntryRecord.self, SenseRecord.self, ContextRecord.self,
-                           ReviewRecord.self, ProgressRecord.self, PracticeRecord.self, configurations: configuration)
+        try VocabularyStore.open(configuration)
     }
 
     private let url: URL?
@@ -100,40 +99,16 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
         let config = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }
             ?? ModelConfiguration("LexiFlow", cloudKitDatabase: LibrarySync.enabled ? .private(LibrarySync.identifier) : .none)
         let store = try Self.makeContainer(configuration: config)
+        #if os(iOS)
+        if url == nil { VocabularyStore.publish(config, sync: LibrarySync.enabled) }
+        #endif
         container = store
         return ModelContext(store)
     }
 
     func save(_ explanation: Explanation, selection: CapturedText) throws {
         let db = try context()
-        let key = SaveVocabulary.key(explanation.lemma)
-        let entries = try db.fetch(FetchDescriptor<EntryRecord>(predicate: #Predicate { $0.key == key }))
-        let entry = entries.min { $0.id.uuidString < $1.id.uuidString } ?? EntryRecord(explanation.lemma)
-        if entry.modelContext == nil { db.insert(entry) }
-        let entryID = entry.id
-        let part = SaveVocabulary.key(explanation.partOfSpeech)
-        let meaning = SaveVocabulary.key(explanation.meaningVI)
-        let entryIDs = entries.map(\.id)
-        let matches = try db.fetch(FetchDescriptor<SenseRecord>(predicate: #Predicate {
-            entryIDs.contains($0.entryID) && $0.part == part && $0.meaning == meaning
-        }))
-        let existing = matches.min { $0.id.uuidString < $1.id.uuidString }
-        let sense = try existing ?? SenseRecord(explanation, entryID: entryID, payload: JSONEncoder().encode(explanation))
-        if existing == nil { db.insert(sense) }
-        let senseID = sense.id
-        let senseIDs = matches.map(\.id)
-        let sources = try db.fetch(FetchDescriptor<ContextRecord>(predicate: #Predicate { senseIDs.contains($0.senseID) }))
-        if existing != nil, !matches.contains(where: { $0.manuallyEdited == true }), !explanation.example.isEmpty,
-           try JSONDecoder().decode(Explanation.self, from: sense.payload).example.isEmpty {
-            sense.payload = try JSONEncoder().encode(explanation)
-        }
-        guard !sources.contains(where: {
-            $0.application == selection.source && $0.sentence == selection.sentence &&
-            SaveVocabulary.key($0.text) == SaveVocabulary.key(selection.text)
-        }) else { try db.save(); return }
-        db.insert(ContextRecord(selection, senseID: senseID))
-        entry.updated = Date()
-        sense.updated = entry.updated
+        try VocabularyStore.insert(explanation, selection: selection, into: db)
         try db.save()
     }
 
