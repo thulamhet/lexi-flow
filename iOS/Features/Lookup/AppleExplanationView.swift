@@ -3,6 +3,7 @@ import SwiftUI
 struct AppleExplanationView: View {
     let request: CapturedText
     let entries: [DictionaryEntry]
+    var expand: (() -> Void)? = nil
     let save: @MainActor (Explanation) async throws -> Void
     @State private var lookup = LookupVocabulary(provider: AppleVocabulary(), cache: MemoryCache())
     @State private var availability = AppleVocabulary.availability
@@ -43,6 +44,7 @@ struct AppleExplanationView: View {
             } else {
                 Button("Giải thích bằng AI", systemImage: "sparkles") {
                     message = nil
+                    expand?()
                     run = UUID()
                 }
             }
@@ -61,7 +63,7 @@ struct AppleExplanationView: View {
                 explanation = value.grounded(in: entries)
             } catch {
                 guard !Task.isCancelled, token == run else { return }
-                message = "Không tạo được giải thích. Thử lại hoặc bổ sung câu ngữ cảnh."
+                message = AppleVocabulary.availability ?? "Không tạo được giải thích. Hãy thử lại."
             }
             run = nil
         }

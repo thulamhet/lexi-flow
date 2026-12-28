@@ -10,10 +10,17 @@ import Foundation
         var failed = false
         do {
             let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-            for url in files where url.pathExtension == "json" {
+            for url in files where ["json", "explanation"].contains(url.pathExtension) {
                 do {
                     let data = try Data(contentsOf: url)
                     let decoder = JSONDecoder()
+                    if url.pathExtension == "explanation" {
+                        let item = try decoder.decode(SharedExplanation.self, from: data)
+                        let selection = CapturedText(text: item.text, source: "LexiFlow Translate", method: .manual)
+                        try await model.save(item.value, selection: selection)
+                        try FileManager.default.removeItem(at: url)
+                        continue
+                    }
                     var pending = try (try? decoder.decode([SharedLookup].self, from: data))
                         ?? [decoder.decode(SharedLookup.self, from: data)]
                     while let item = pending.last {

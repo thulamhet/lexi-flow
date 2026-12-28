@@ -24,10 +24,14 @@ actor ExtensionVocabulary {
 
     func save(_ explanation: Explanation, selection: CapturedText) throws {
         let value = try explanation.validated()
-        let db = try ModelContext(container())
-        db.autosaveEnabled = false
-        try VocabularyStore.insert(value, selection: selection, into: db)
-        try db.save()
+        do {
+            let db = try ModelContext(container())
+            db.autosaveEnabled = false
+            try VocabularyStore.insert(value, selection: selection, into: db)
+            try db.save()
+        } catch {
+            try SharedExplanation(text: selection.text, value: value).enqueue()
+        }
     }
 
     private func container() throws -> ModelContainer {

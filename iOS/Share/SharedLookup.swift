@@ -29,3 +29,15 @@ struct SharedLookup: Codable {
         try data.write(to: url, options: .atomic)
     }
 }
+
+struct SharedExplanation: Codable {
+    let text: String
+    let value: Explanation
+
+    func enqueue() throws {
+        guard let folder = SharedLookup.inbox else { throw LookupFailure.unavailable }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(UUID().uuidString).appendingPathExtension("explanation")
+        try JSONEncoder().encode(self).write(to: url, options: .atomic)
+    }
+}
