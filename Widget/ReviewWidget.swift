@@ -4,6 +4,7 @@ import WidgetKit
 struct ReviewEntry: TimelineEntry {
     let date: Date
     let snapshot: ReviewSnapshot?
+    var recent = RecentLookups()
 }
 
 struct ReviewProvider: TimelineProvider {
@@ -18,7 +19,7 @@ struct ReviewProvider: TimelineProvider {
         let snapshot = ReviewSnapshot.file.flatMap { url in
             try? JSONDecoder().decode(ReviewSnapshot.self, from: Data(contentsOf: url))
         }
-        return ReviewEntry(date: .now, snapshot: snapshot)
+        return ReviewEntry(date: .now, snapshot: snapshot, recent: .load())
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ReviewEntry) -> Void) {
@@ -33,7 +34,7 @@ struct ReviewProvider: TimelineProvider {
             let slot = floor(first.date.timeIntervalSince1970 / step)
             for offset in 1...24 {
                 let date = Date(timeIntervalSince1970: (slot + Double(offset)) * step)
-                entries.append(ReviewEntry(date: date, snapshot: first.snapshot))
+                entries.append(ReviewEntry(date: date, snapshot: first.snapshot, recent: first.recent))
             }
             completion(Timeline(entries: entries, policy: .atEnd))
             return
@@ -52,7 +53,7 @@ struct LockScreenWords: View {
     let entry: ReviewEntry
 
     var body: some View {
-        let words = entry.snapshot?.pair(at: entry.date) ?? []
+        let words = entry.recent.pair(at: entry.date, library: entry.snapshot)
         VStack(alignment: .leading, spacing: 3) {
             if words.isEmpty {
                 Label("LexiFlow", systemImage: "rectangle.stack").font(.headline)
