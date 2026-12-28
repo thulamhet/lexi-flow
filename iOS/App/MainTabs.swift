@@ -28,6 +28,11 @@ struct MainTabs: View {
                     } header: { Text("Mục tiêu trên iPhone") } footer: {
                         Text("Từ mới được tính khi bạn chấm thẻ lần đầu. Ôn một thẻ bất kỳ mỗi ngày để duy trì chuỗi.")
                     }
+                    NavigationLink {
+                        GeminiSettings()
+                    } label: {
+                        Label("Gemini", systemImage: "sparkles")
+                    }
                     ReminderSection()
                     Section("Tra từ khi đọc sách") {
                         if #available(iOS 18.4, *) {
@@ -72,6 +77,42 @@ struct MainTabs: View {
             } catch {
                 print("Widget update failed: \(error)")
             }
+        }
+    }
+}
+
+private struct GeminiSettings: View {
+    @State private var key = ""
+    @State private var configured = GeminiKey.read() != nil
+    @State private var message: String?
+
+    var body: some View {
+        Form {
+            Section {
+                Link("Tạo API key trên Google AI Studio", destination: URL(string: "https://aistudio.google.com/apikey")!)
+                SecureField(configured ? "Nhập key mới để thay thế" : "Gemini API key", text: $key)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                Button("Lưu API key") { update(key) }
+                    .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if configured {
+                    Label("Đã lưu key trên iPhone này", systemImage: "checkmark.circle")
+                    Button("Xóa API key", role: .destructive) { update(nil) }
+                }
+                if let message { Text(message).foregroundStyle(.red) }
+            } footer: {
+                Text("Khi có key, LexiFlow dùng Gemini 3.1 Flash-Lite trong app và bảng dịch. Chỉ khi bạn nhấn Giải thích bằng Gemini, từ đã chọn, câu ngữ cảnh nếu có và gợi ý từ điển mới được gửi đến Google. Phí và hạn mức tùy tài khoản Google. Xóa key để quay lại Apple Intelligence trên máy hỗ trợ.")
+            }
+        }.navigationTitle("Gemini")
+    }
+
+    private func update(_ value: String?) {
+        do {
+            try GeminiKey.update(value)
+            configured = GeminiKey.read() != nil
+            key = ""
+            message = nil
+        } catch {
+            message = "Không cập nhật được API key. Kiểm tra lại key và thử lại."
         }
     }
 }
