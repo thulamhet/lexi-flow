@@ -15,6 +15,15 @@ struct LookupView: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Bool
 
+    private let fromClipboard: Bool
+    @State private var opened = false
+
+    init(model: LibraryViewModel, copiedText: String? = nil) {
+        self.model = model
+        fromClipboard = copiedText != nil
+        _word = State(initialValue: copiedText ?? "")
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -85,7 +94,18 @@ struct LookupView: View {
             }
             .navigationTitle("Tra từ")
             .toolbar { Button("Xong") { dismiss() } }
-            .onAppear { if request == nil { focused = true } }
+            .onAppear {
+                guard !opened else { return }
+                opened = true
+                if fromClipboard && valid {
+                    search()
+                } else {
+                    if fromClipboard && word.isEmpty {
+                        error = "Hãy sao chép một từ tiếng Anh hoặc dán vào ô tra từ."
+                    }
+                    focused = true
+                }
+            }
             .onDisappear { speaker.stop() }
             .onChange(of: word) { reset() }
             .onChange(of: sentence) { reset() }
