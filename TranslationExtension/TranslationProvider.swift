@@ -16,7 +16,7 @@ private struct SelectedTextLookup: View {
 
     var body: some View {
         let selection = String((context.inputText ?? "").characters)
-        ShareLookupView(text: selection) {
+        ShareLookupView(text: selection, embedded: true) {
             context.finish(translation: nil)
         }
         .id(selection)

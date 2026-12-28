@@ -7,60 +7,79 @@ struct ShareLookupView: View {
     @State private var message: String?
     @State private var loading = false
     @State private var saved = false
+    @State private var resultTerm = ""
+    let embedded: Bool
     let finish: () -> Void
 
-    init(text: String, finish: @escaping () -> Void) {
+    init(text: String, embedded: Bool = false, finish: @escaping () -> Void) {
         _term = State(initialValue: SharedLookup.term(text))
+        self.embedded = embedded
         self.finish = finish
     }
 
     var body: some View {
         NavigationStack {
             List {
-                if saved {
-                    ContentUnavailableView("Đã lưu trên iPhone", systemImage: "checkmark.circle.fill",
-                        description: Text("Mở LexiFlow để nhập từ vào thư viện."))
-                } else {
-                    TextField("Từ hoặc cụm từ tiếng Anh", text: $term)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    if loading { ProgressView() }
-                    if let message { Text(message).foregroundStyle(.secondary) }
-                    ForEach(entries, id: \.self) { entry in
-                        Section {
-                            ForEach(entry.meanings, id: \.self) { meaning in
-                                Button {
-                                    do {
-                                        try SharedLookup(text: SharedLookup.term(term), entry: entry, meaning: meaning).enqueue()
-                                        saved = true
-                                    } catch {
-                                        message = "Không lưu được từ. Hãy thử lại."
-                                    }
-                                } label: {
-                                    Label(meaning, systemImage: "plus.circle")
-                                }
+                TextField("Từ hoặc cụm từ tiếng Anh", text: $term)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                if loading { ProgressView() }
+                if let message { Text(message).foregroundStyle(.secondary) }
+                ForEach(entries, id: \.self) { entry in
+                    Section {
+                        ForEach(entry.meanings, id: \.self) { meaning in
+                            Button {
+                                save([SharedLookup(text: resultTerm, entry: entry, meaning: meaning)])
+                            } label: {
+                                Label(meaning, systemImage: "plus.circle")
                             }
-                        } header: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(entry.lemma).font(.title3.bold()).foregroundStyle(.primary)
-                                    Text([entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
-                                }
-                                Spacer()
-                                Button("Phát âm", systemImage: "speaker.wave.2.fill") { speaker.play(entry.lemma) }
-                                    .labelStyle(.iconOnly).frame(width: 44, height: 44)
-                            }.textCase(nil)
                         }
-                    }
-                    if !entries.isEmpty {
-                        Text("Chạm vào nghĩa để lưu. Từ điển thichhoc.com · CC BY-SA 4.0").font(.caption)
+                    } header: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(entry.lemma).font(.title3.bold()).foregroundStyle(.primary)
+                                Text([entry.part, entry.ipa].filter { !$0.isEmpty }.joined(separator: " · "))
+                            }
+                            Spacer()
+                            Button("Phát âm", systemImage: "speaker.wave.2.fill") { speaker.play(entry.lemma) }
+                                .labelStyle(.iconOnly).frame(width: 44, height: 44)
+                        }.textCase(nil)
                     }
                 }
+                if !entries.isEmpty {
+                    Text("Save để lưu tất cả, hoặc chạm + để lưu từng nghĩa. Từ điển thichhoc.com · CC BY-SA 4.0").font(.caption)
+                }
             }
-            .navigationTitle("LexiFlow")
+            .navigationTitle(embedded ? "" : "LexiFlow")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Xong", action: finish) }
+            .toolbar {
+                if !embedded {
+                    ToolbarItem(placement: .cancellationAction) { Button("Hủy", action: finish) }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        save(entries.flatMap { entry in
+                            entry.meanings.map { SharedLookup(text: resultTerm, entry: entry, meaning: $0) }
+                        })
+                    }
+                    .accessibilityLabel("Lưu tất cả nghĩa")
+                    .disabled(!entries.contains { !$0.meanings.isEmpty })
+                }
+            }
+            .disabled(saved)
             .onDisappear { speaker.stop() }
             .task(id: term) { await search() }
+        }
+    }
+
+    private func save(_ items: [SharedLookup]) {
+        guard !saved, resultTerm == SharedLookup.term(term) else { return }
+        do {
+            try SharedLookup.enqueue(items)
+            saved = true
+            speaker.stop()
+            finish()
+        } catch {
+            message = "Không lưu được từ. Hãy thử lại."
         }
     }
 
@@ -81,6 +100,7 @@ struct ShareLookupView: View {
             try await Task.sleep(for: .milliseconds(180))
             let matches = try await dictionary.entries(for: key)
             try Task.checkCancellation()
+            resultTerm = key
             entries = matches
             if matches.isEmpty { message = "Không tìm thấy từ. Bạn có thể sửa nội dung ở trên." }
         } catch {
