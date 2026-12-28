@@ -113,8 +113,17 @@ actor LocalVocabulary: VocabularyRepository, ReviewRepository {
     }
 
     func save(_ explanation: Explanation, selection: CapturedText) throws {
+        try saveAll([explanation], selection: selection)
+    }
+
+    func saveAll(_ values: [Explanation], selection: CapturedText) throws {
+        guard !values.isEmpty else { throw LookupFailure.invalid }
         let db = try context()
-        try VocabularyStore.insert(explanation, selection: selection, into: db)
+        db.autosaveEnabled = false
+        for value in values {
+            try VocabularyStore.insert(value, selection: selection, into: db)
+            db.processPendingChanges()
+        }
         try db.save()
     }
 

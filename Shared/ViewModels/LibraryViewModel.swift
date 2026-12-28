@@ -54,6 +54,14 @@ import SwiftUI
         if revision > 0 { await refresh() } else { savedRevision += 1 }
     }
 
+    func saveAllMeanings(_ entries: [DictionaryEntry], selection: CapturedText) async throws {
+        let values = entries.flatMap { entry in
+            entry.meanings.filter { !SaveVocabulary.key($0).isEmpty }.map { entry.card($0) }
+        }
+        try await repository.saveAll(values, selection: selection)
+        if revision > 0 { await refresh() } else { savedRevision += 1 }
+    }
+
     func refreshAfterImport() async {
         activity = nil
         await refresh()
