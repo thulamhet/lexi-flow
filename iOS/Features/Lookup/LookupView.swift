@@ -48,7 +48,9 @@ struct LookupView: View {
                     if entries.isEmpty && error == nil {
                         Text("Không tìm thấy “\(request.text)” trong từ điển.").foregroundStyle(.secondary)
                     }
-                    AppleExplanationView(request: request, entries: entries, model: model)
+                    AppleExplanationView(request: request, entries: entries) { value in
+                        try await model.save(value, selection: request)
+                    }
                         .id(request.capturedAt)
                     ForEach(entries, id: \.self) { entry in
                         Section {

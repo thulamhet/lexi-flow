@@ -3,7 +3,7 @@ import SwiftUI
 struct AppleExplanationView: View {
     let request: CapturedText
     let entries: [DictionaryEntry]
-    let model: LibraryViewModel
+    let save: @MainActor (Explanation) async throws -> Void
     @State private var lookup = LookupVocabulary(provider: AppleVocabulary(), cache: MemoryCache())
     @State private var availability = AppleVocabulary.availability
     @State private var run: UUID?
@@ -29,7 +29,7 @@ struct AppleExplanationView: View {
                     Task {
                         defer { saving = false }
                         do {
-                            try await model.save(explanation, selection: request)
+                            try await save(explanation)
                             saved = true
                             message = nil
                         } catch { message = "Không lưu được giải thích." }
@@ -46,7 +46,7 @@ struct AppleExplanationView: View {
                     run = UUID()
                 }
             }
-            if let message { ErrorMessage(message: message) }
+            if let message { Text(message).foregroundStyle(.red) }
         }
         .onChange(of: phase) {
             if phase == .active { availability = AppleVocabulary.availability }
