@@ -9,6 +9,7 @@ struct MainTabs: View {
     @Binding var tab: MobileTab
     @AppStorage("dailyNewWordTarget") private var target = DailyGoal.standard
     @State private var settings = false
+    @State private var recentLookups = RecentLookups.enabled
 
     var body: some View {
         TabView(selection: $tab) {
@@ -36,6 +37,13 @@ struct MainTabs: View {
                     ReminderSection()
                     Section("Tra từ khi đọc sách") {
                         if #available(iOS 18.4, *) {
+                            Toggle("Ưu tiên từ vừa tra trên màn hình khóa", isOn: $recentLookups)
+                                .onChange(of: recentLookups) {
+                                    RecentLookups.setEnabled(recentLookups)
+                                    WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)
+                                }
+                            Text("Widget luân phiên tối đa 12 từ tra trong 24 giờ qua từ bảng Dịch của iOS, kể cả từ chưa lưu. Tắt để xóa danh sách và chỉ hiện từ trong thư viện.")
+                                .font(.footnote).foregroundStyle(.secondary)
                             DisclosureGroup("Dịch ngay trong Sách") {
                                 Text("Trong Cài đặt của iPhone, mở Ứng dụng → Ứng dụng mặc định → Dịch thuật rồi chọn LexiFlow.")
                                 Text("Trong Sách, chọn một từ hoặc cụm từ tiếng Anh rồi chạm Dịch. Nếu chưa thấy nút Dịch, chạm mũi tên trên menu.")

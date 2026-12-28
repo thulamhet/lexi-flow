@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 struct ShareLookupView<Extra: View>: View {
     @State private var speaker = Pronunciation()
@@ -8,12 +9,14 @@ struct ShareLookupView<Extra: View>: View {
     @State private var loading = false
     @State private var saving = false
     @State private var resultTerm = ""
+    let initialTerm: String
     let embedded: Bool
     let finish: () -> Void
     let extra: (String, [DictionaryEntry]) -> Extra
 
     init(text: String, embedded: Bool = false, finish: @escaping () -> Void,
          @ViewBuilder extra: @escaping (String, [DictionaryEntry]) -> Extra = { _, _ in EmptyView() }) {
+        initialTerm = SharedLookup.term(text)
         self.extra = extra
         _term = State(initialValue: SharedLookup.term(text))
         self.embedded = embedded
@@ -84,11 +87,20 @@ struct ShareLookupView<Extra: View>: View {
         Task {
             do {
                 try await ExtensionVocabulary.shared.save(items)
+                if embedded, let item = items.first {
+                    Self.remember(item.entry, meaning: item.meaning)
+                }
                 finish()
             } catch {
                 saving = false
                 message = "Không lưu được từ. Hãy thử lại."
             }
+        }
+    }
+
+    private static func remember(_ entry: DictionaryEntry, meaning: String) {
+        if RecentLookups.record(.init(lemma: entry.lemma, meaning: meaning, phonetic: entry.ipa)) {
+            WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)
         }
     }
 
@@ -112,6 +124,9 @@ struct ShareLookupView<Extra: View>: View {
             try Task.checkCancellation()
             resultTerm = key
             entries = matches
+            if embedded, key == initialTerm, let entry = matches.first, let meaning = entry.meanings.first {
+                Self.remember(entry, meaning: meaning)
+            }
             if matches.isEmpty { message = "Không tìm thấy từ. Bạn có thể sửa nội dung ở trên." }
         } catch {
             guard !Task.isCancelled else { return }
