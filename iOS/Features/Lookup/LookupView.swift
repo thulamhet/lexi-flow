@@ -12,6 +12,9 @@ struct LookupView: View {
     @State private var error: String?
     @State private var saved: [SavedMeaning] = []
     @State private var saving = false
+    @State private var explanation: Explanation?
+    @State private var showContext = false
+    @State private var saveFailed = false
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Bool
 
@@ -28,15 +31,24 @@ struct LookupView: View {
         NavigationStack {
             List {
                 Section {
-                    TextField("Từ hoặc cụm từ tiếng Anh", text: $word)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .focused($focused).submitLabel(.search).onSubmit(search)
-                    TextField("Câu ngữ cảnh (tùy chọn)", text: $sentence, axis: .vertical)
-                        .lineLimit(1...4)
-                    Button(action: search) {
-                        Label("Tra từ", systemImage: "magnifyingglass")
-                            .frame(maxWidth: .infinity)
-                    }.buttonStyle(.borderedProminent).disabled(!valid || loading)
+                    HStack(spacing: 8) {
+                        TextField("Từ hoặc cụm từ tiếng Anh", text: $word)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .focused($focused).submitLabel(.search).onSubmit(search)
+                        if !word.isEmpty {
+                            Button("Xóa", systemImage: "xmark.circle.fill") {
+                                word = ""
+                                focused = true
+                            }.foregroundStyle(.secondary)
+                        }
+                        Button("Tra từ", systemImage: "magnifyingglass", action: search)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .foregroundStyle(.primary).disabled(!valid || loading)
+                    }.labelStyle(.iconOnly).buttonStyle(.borderless)
+                    if showContext {
+                        TextField("Câu ngữ cảnh (tùy chọn)", text: $sentence, axis: .vertical)
+                            .lineLimit(1...4)
+                    }
                 } footer: {
                     if word.count > 150 || sentence.count > 500 {
                         Text("Tối đa 150 ký tự cho từ và 500 ký tự cho câu.")
@@ -48,10 +60,6 @@ struct LookupView: View {
                     if entries.isEmpty && error == nil {
                         Text("Không tìm thấy “\(request.text)” trong từ điển.").foregroundStyle(.secondary)
                     }
-                    AppleExplanationView(request: request, entries: entries) { value in
-                        try await model.save(value, selection: request)
-                    }
-                        .id(request.capturedAt)
                     ForEach(entries, id: \.self) { entry in
                         Section {
                             HStack {
@@ -70,18 +78,19 @@ struct LookupView: View {
                                     SaveVocabulary.key($0.lemma) == SaveVocabulary.key(entry.lemma) &&
                                     SaveVocabulary.key($0.meaning) == SaveVocabulary.key(meaning)
                                 }
-                                Button {
-                                    save(request) { try await model.saveDictionary(entry, meaning: meaning, selection: request) }
-                                } label: {
-                                    HStack {
-                                        Text(meaning).foregroundStyle(.primary)
-                                        Spacer()
-                                        Image(systemName: known ? "checkmark.circle.fill" : "plus.circle")
+                                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                    Text(String(index + 1)).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                                    Text(verbatim: meaning).frame(maxWidth: .infinity, alignment: .leading)
+                                    if known {
+                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                                            .accessibilityLabel("Đã lưu")
                                     }
-                                }.disabled(saving).accessibilityHint(known ? "Lưu thêm ngữ cảnh" : "Lưu vào thư viện")
+                                }.padding(.vertical, 4)
                             }
                         }
                     }
+                    AppleExplanationView(request: request, entries: entries, onExplanation: { explanation = $0 })
+                        .id(request.capturedAt)
                 }
                 Section {
                     NavigationLink("Từ điển Thích Học · CC BY-SA 4.0") {
@@ -95,7 +104,34 @@ struct LookupView: View {
                 }
             }
             .navigationTitle("Tra từ")
-            .toolbar { Button("Xong") { dismiss() } }
+            .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Đóng", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Câu ngữ cảnh", systemImage: showContext ? "text.bubble.fill" : "text.bubble") {
+                        showContext.toggle()
+                    }.disabled(!sentence.isEmpty)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if let request, !loading, !entries.isEmpty || explanation != nil {
+                    VStack(spacing: 6) {
+                        if saveFailed { ErrorMessage(message: "Chưa lưu được. Hãy thử lại.") }
+                        Button {
+                            saveAll(request)
+                        } label: {
+                            Label(saving ? "Đang lưu…" : entries.isEmpty ? "Lưu giải thích" : "Lưu tất cả nghĩa",
+                                  systemImage: "bookmark.fill")
+                                .font(.headline).frame(maxWidth: .infinity, minHeight: 32)
+                        }.buttonStyle(.borderedProminent).controlSize(.large).tint(StudyStyle.ink)
+                    }.padding(.horizontal, 20).padding(.vertical, 10).background(.bar)
+                }
+            }
+            .disabled(saving)
+            .interactiveDismissDisabled(saving)
             .onAppear {
                 guard !opened else { return }
                 opened = true
@@ -139,6 +175,8 @@ struct LookupView: View {
         request = nil
         entries = []
         saved = []
+        explanation = nil
+        saveFailed = false
         loading = false
         error = nil
         speaker.stop()
@@ -159,15 +197,18 @@ struct LookupView: View {
         if request?.capturedAt == item.capturedAt { saved = values ?? [] }
     }
 
-    private func save(_ item: CapturedText, action: @escaping @MainActor () async throws -> Void) {
+    private func saveAll(_ item: CapturedText) {
+        guard !saving else { return }
         saving = true
-        Task {
+        saveFailed = false
+        speaker.stop()
+        Task { [entries, explanation] in
             defer { saving = false }
             do {
-                try await action()
-                await refreshSaved(item)
+                try await model.saveAllMeanings(entries, explanation: explanation, selection: item)
+                dismiss()
             } catch {
-                if request?.capturedAt == item.capturedAt { self.error = "Không lưu được nghĩa này." }
+                saveFailed = true
             }
         }
     }

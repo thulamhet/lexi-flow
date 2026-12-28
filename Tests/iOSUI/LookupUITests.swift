@@ -13,7 +13,8 @@ final class LookupUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText("jellyfish\n")
-        let result = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "sứa")).firstMatch
+        let result = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "sứa")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Lưu tất cả nghĩa"].exists)
     }
 }

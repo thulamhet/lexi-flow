@@ -4,7 +4,8 @@ struct AppleExplanationView: View {
     let request: CapturedText
     let entries: [DictionaryEntry]
     var expand: (() -> Void)? = nil
-    let save: @MainActor (Explanation) async throws -> Void
+    var onExplanation: ((Explanation?) -> Void)? = nil
+    var save: (@MainActor (Explanation) async throws -> Void)? = nil
     @State private var gemini = GeminiKey.read() != nil
     @State private var cache = MemoryCache()
     @State private var availability = AppleVocabulary.availability
@@ -26,17 +27,19 @@ struct AppleExplanationView: View {
                 Text(explanation.exampleTranslation).foregroundStyle(.secondary)
                 Text("Cụm từ · " + explanation.collocations.joined(separator: ", "))
                 Text("Đồng nghĩa · " + explanation.synonyms.joined(separator: ", "))
-                Button(saved ? "Đã lưu" : "Lưu giải thích") {
-                    saving = true
-                    Task {
-                        defer { saving = false }
-                        do {
-                            try await save(explanation)
-                            saved = true
-                            message = nil
-                        } catch { message = "Không lưu được giải thích." }
-                    }
-                }.disabled(saved || saving)
+                if let save {
+                    Button(saved ? "Đã lưu" : "Lưu giải thích") {
+                        saving = true
+                        Task {
+                            defer { saving = false }
+                            do {
+                                try await save(explanation)
+                                saved = true
+                                message = nil
+                            } catch { message = "Không lưu được giải thích." }
+                        }
+                    }.disabled(saved || saving)
+                }
             } else if !gemini, let availability {
                 Text(availability).font(.footnote).foregroundStyle(.secondary)
                 Text("Bạn có thể thêm API key trong LexiFlow → Cài đặt → Gemini.").font(.footnote)
@@ -59,6 +62,7 @@ struct AppleExplanationView: View {
                 if gemini != enabled {
                     run = nil
                     explanation = nil
+                    onExplanation?(nil)
                     message = nil
                     saved = false
                     gemini = enabled
@@ -75,6 +79,7 @@ struct AppleExplanationView: View {
                 let value = try await lookup(input, model: gemini ? GeminiVocabulary.name : AppleVocabulary.name)
                 guard !Task.isCancelled, token == run else { return }
                 explanation = value.grounded(in: entries)
+                onExplanation?(explanation)
             } catch {
                 guard !Task.isCancelled, token == run else { return }
                 if let failure = error as? GeminiVocabulary.Failure {

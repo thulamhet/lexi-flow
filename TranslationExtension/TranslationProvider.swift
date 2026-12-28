@@ -21,13 +21,13 @@ private struct SelectedTextLookup: View {
             context.finish(translation: nil)
         } extra: { term, entries in
             let request = CapturedText(text: term, source: "LexiFlow Translate", method: .manual)
-            AppleExplanationView(request: request, entries: entries, expand: { context.expandSheet() }) { explanation in
+            AppleExplanationView(request: request, entries: entries, expand: { context.expandSheet() }, save: { explanation in
                 try await ExtensionVocabulary.shared.save(explanation, selection: request)
                 if RecentLookups.record(.init(lemma: explanation.lemma, meaning: explanation.meaningVI, phonetic: explanation.phonetic)) {
                     WidgetCenter.shared.reloadTimelines(ofKind: ReviewSnapshot.kind)
                 }
                 context.finish(translation: nil)
-            }
+            })
         }
         .id(selection)
     }
